@@ -178,6 +178,15 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
       },
+      {
+        path: "/dashboard/marketplace/:productId/edit",
+        errorElement: <ErrorFallback />,
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <ProductsNew />
+          </Suspense>
+        ),
+      },
       
     ],
   },

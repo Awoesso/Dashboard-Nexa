@@ -18,6 +18,7 @@ interface Props {
   images: ProductImage[];
   digitalFile: File | null;
   isCreating: boolean;
+  isEditing: boolean;
   onClose: () => void;
   onCreate: () => void;
 }
@@ -27,6 +28,7 @@ const ProductReviewModal = ({
   images,
   digitalFile,
   isCreating,
+  isEditing,
   onClose,
   onCreate,
 }: Props) => {
@@ -65,7 +67,9 @@ const ProductReviewModal = ({
             </h2>
 
             <p className="mt-1! text-[11px]! font-medium! text-gray-500!">
-              Check your product before creating it.
+              {isEditing
+                ? "Vérifiez les changements avant de les enregistrer."
+                : "Check your product before creating it."}
             </p>
           </div>
 
@@ -397,12 +401,12 @@ const ProductReviewModal = ({
             {isCreating ? (
               <>
                 <span className="h-3.5! w-3.5! animate-spin! rounded-full! border-2! border-white/30! border-t-white!" />
-                Creating...
+                {isEditing ? "Enregistrement..." : "Creating..."}
               </>
             ) : (
               <>
                 <Check size={14} />
-                Créer le produit
+                {isEditing ? "Enregistrer les modifications" : "Créer le produit"}
               </>
             )}
           </button>

@@ -63,6 +63,7 @@ const STATUS_LABELS: Record<string, string> = {
   shipped: "Expédiée",
   delivered: "Livrée",
   cancelled: "Annulée",
+  returned: "Retour reçu",
 };
 
 const PAYMENT_LABELS: Record<string, string> = {
@@ -79,6 +80,15 @@ const STATUS_STYLES: Record<string, string> = {
   shipped: "bg-indigo-50 text-indigo-700 border-indigo-200",
   delivered: "bg-emerald-50 text-emerald-700 border-emerald-200",
   cancelled: "bg-rose-50 text-rose-700 border-rose-200",
+  returned: "bg-violet-50 text-violet-700 border-violet-200",
+};
+
+const NEXT_ORDER_STATUSES: Record<string, OrderStatus[]> = {
+  pending: ["confirmed", "cancelled"],
+  confirmed: ["processing", "cancelled"],
+  processing: ["shipped", "cancelled"],
+  shipped: ["delivered"],
+  delivered: ["returned"],
 };
 
 const PAYMENT_STYLES: Record<string, string> = {
@@ -776,16 +786,7 @@ const OrderPage = () => {
 
                 {showOrderStatus && (
                   <div className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-gray-200 bg-white p-1 shadow-lg">
-                    {(
-                      [
-                        "pending",
-                        "confirmed",
-                        "processing",
-                        "shipped",
-                        "delivered",
-                        "cancelled",
-                      ] as OrderStatus[]
-                    ).map((status) => (
+                    {(NEXT_ORDER_STATUSES[order.order_status] ?? []).map((status) => (
                       <button
                         key={status}
                         type="button"

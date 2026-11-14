@@ -331,6 +331,8 @@ const Field = ({
         <input
           id={id}
           type={type}
+          min={type === "number" ? 0 : undefined}
+          step={type === "number" ? 1 : undefined}
           inputMode={
             type === "number"
               ? "numeric"

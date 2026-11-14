@@ -10,7 +10,8 @@ export type OrderStatus =
   | "processing"
   | "shipped"
   | "delivered"
-  | "cancelled";
+  | "cancelled"
+  | "returned";
 
 export type PaymentStatus =
   | "pending"

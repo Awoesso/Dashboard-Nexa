@@ -18,35 +18,43 @@ interface ProductImagesProps {
   onChange: (
     images: ProductImage[],
   ) => void;
+  onError: (message: string | null) => void;
 }
 
 const MAX_IMAGES = 8;
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+]);
 
 const ProductImages = ({
   images,
   fileInputRef,
   errors,
   onChange,
+  onError,
 }: ProductImagesProps) => {
-  const handleFiles = (
-    event: ChangeEvent<HTMLInputElement>,
-  ) => {
-    const files = Array.from(
-      event.target.files || [],
-    );
-
-    if (!files.length) {
-      return;
-    }
-
+  const addFiles = (files: File[]) => {
     const remainingSlots =
       MAX_IMAGES - images.length;
 
-    const selectedFiles = files
-      .filter((file) =>
-        file.type.startsWith("image/"),
-      )
-      .slice(0, remainingSlots);
+    const invalidFiles = files.filter(
+      (file) =>
+        !ALLOWED_IMAGE_TYPES.has(file.type) ||
+        file.size > MAX_IMAGE_SIZE,
+    );
+    const validFiles = files.filter(
+      (file) =>
+        ALLOWED_IMAGE_TYPES.has(file.type) &&
+        file.size <= MAX_IMAGE_SIZE,
+    );
+    const selectedFiles = validFiles.slice(
+      0,
+      Math.max(remainingSlots, 0),
+    );
 
     const nextImages: ProductImage[] =
       selectedFiles.map((file) => ({
@@ -64,6 +72,21 @@ const ProductImages = ({
       ]);
     }
 
+    if (invalidFiles.length || validFiles.length > selectedFiles.length) {
+      onError(
+        `Images refusées : JPG, PNG, WEBP ou GIF, 5 Mo maximum et ${MAX_IMAGES} images au total.`,
+      );
+    } else {
+      onError(null);
+    }
+  };
+
+  const handleFiles = (
+    event: ChangeEvent<HTMLInputElement>,
+  ) => {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    addFiles(files);
     event.target.value = "";
   };
 
@@ -74,7 +97,7 @@ const ProductImages = ({
       (image) => image.id === imageId,
     );
 
-    if (imageToRemove) {
+    if (imageToRemove?.file) {
       URL.revokeObjectURL(
         imageToRemove.preview,
       );
@@ -85,13 +108,15 @@ const ProductImages = ({
         (image) => image.id !== imageId,
       ),
     );
+    onError(null);
   };
 
   const handleClearAll = () => {
     images.forEach((image) => {
-      URL.revokeObjectURL(image.preview);
+      if (image.file) URL.revokeObjectURL(image.preview);
     });
     onChange([]);
+    onError(null);
   };
 
   const handleDrop = (
@@ -99,38 +124,7 @@ const ProductImages = ({
   ) => {
     event.preventDefault();
 
-    const files = Array.from(
-      event.dataTransfer.files || [],
-    );
-
-    if (!files.length) {
-      return;
-    }
-
-    const remainingSlots =
-      MAX_IMAGES - images.length;
-
-    const selectedFiles = files
-      .filter((file) =>
-        file.type.startsWith("image/"),
-      )
-      .slice(0, remainingSlots);
-
-    const nextImages: ProductImage[] =
-      selectedFiles.map((file) => ({
-        id: `${Date.now()}-${Math.random()
-          .toString(36)
-          .slice(2)}`,
-        file,
-        preview: URL.createObjectURL(file),
-      }));
-
-    if (nextImages.length > 0) {
-      onChange([
-        ...images,
-        ...nextImages,
-      ]);
-    }
+    addFiles(Array.from(event.dataTransfer.files || []));
   };
 
   const openPicker = () => {
@@ -255,7 +249,7 @@ const ProductImages = ({
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/png,image/jpeg,image/webp"
+        accept="image/png,image/jpeg,image/webp,image/gif"
         multiple
         onChange={handleFiles}
         className="hidden!"

@@ -36,7 +36,8 @@ type StatusFilter =
   | "processing"
   | "shipped"
   | "delivered"
-  | "cancelled";
+  | "cancelled"
+  | "returned";
 
 const STATUS_LABELS: Record<string, string> = {
   pending: "En attente",
@@ -45,6 +46,7 @@ const STATUS_LABELS: Record<string, string> = {
   shipped: "Expédiée",
   delivered: "Livrée",
   cancelled: "Annulée",
+  returned: "Retour reçu",
 };
 
 const STATUS_STYLES: Record<string, string> = {
@@ -54,6 +56,7 @@ const STATUS_STYLES: Record<string, string> = {
   shipped: "bg-indigo-50 text-indigo-700",
   delivered: "bg-emerald-50 text-emerald-700",
   cancelled: "bg-rose-50 text-rose-700",
+  returned: "bg-violet-50 text-violet-700",
 };
 
 const ITEMS_PER_PAGE = 6;

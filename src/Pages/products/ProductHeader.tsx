@@ -7,6 +7,7 @@ import type { ProductStatus } from "./ProductsNew";
 
 interface ProductHeaderProps {
   status: ProductStatus;
+  isEditing?: boolean;
   loading?: boolean;
 }
 
@@ -34,6 +35,7 @@ const ProductHeaderSkeleton = () => {
 
 const ProductHeader = ({
   status,
+  isEditing = false,
   loading = false,
 }: ProductHeaderProps) => {
   if (loading) {
@@ -65,14 +67,16 @@ const ProductHeader = ({
               <h1
             className="app-page-title text-gray-800!"
               >
-                Nouveau produit
+                {isEditing ? "Modifier le produit" : "Nouveau produit"}
               </h1>
 
             
             </div>
 
             <p className="app-page-description mt-1! text-gray-500!">
-              Créez et configurez votre produit.
+              {isEditing
+                ? "Modifiez les informations, le stock et les images du produit."
+                : "Créez et configurez votre produit."}
             </p>
           </div>
         </div>

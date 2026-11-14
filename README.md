@@ -4,6 +4,10 @@
 
 Apply the migrations in order with `supabase db push`. The onboarding migration expects the existing `stores` and `store_settings` tables; it creates profiles for new users and initializes a store and store settings in the same database transaction. Account deletion archives the store and preserves order/product history.
 
+The product inventory migration adds `product_type`, `track_inventory`, and non-negative integer stock to products, and configures owner-scoped product-image access. Existing products start with inventory tracking disabled; enable it in the product form to begin enforcing quantities. New physical products track inventory by default. Stock is deducted atomically when a store order is confirmed, restored when it is cancelled before shipping, and restored on the `returned` status after the seller confirms receipt. Returns currently apply to the full store order, not individual lines.
+
+Product editing currently persists the fields supported by the product schema and images. Brand, SKU, shipping dimensions, options, and digital-file persistence are not yet backed by this save flow. Editing a product does not overwrite its stock quantity unless the seller explicitly changes that field.
+
 In Supabase Auth settings:
 
 - Configure the signup email template to display `{{ .Token }}` so users receive the six-digit code used by `/signup`.

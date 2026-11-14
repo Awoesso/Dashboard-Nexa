@@ -68,6 +68,15 @@ const ProductPublication = ({
           description="Le produit est visible dans votre boutique."
           onClick={() => onChange("published")}
         />
+        {status === "archived" && (
+          <PublicationOption
+            active
+            icon={<Lock size={15} strokeWidth={1.9} />}
+            title="Archivé"
+            description="Le produit reste indisponible dans votre boutique."
+            onClick={() => onChange("archived")}
+          />
+        )}
       </div>
     </section>
   );

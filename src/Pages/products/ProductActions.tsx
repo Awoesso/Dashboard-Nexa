@@ -10,12 +10,14 @@ import Button from "@/components/ui/Button";
 interface Props {
   loading?: boolean;
   isCreating?: boolean;
+  isEditing?: boolean;
   onReview: () => void;
 }
 
 const ProductActions = ({
   loading = false,
   isCreating = false,
+  isEditing = false,
   onReview,
 }: Props) => {
   /* =========================================================
@@ -57,8 +59,8 @@ const ProductActions = ({
           )}
 
           {isCreating
-            ? "Création en cours…"
-            : "Vérifier le produit"}
+            ? isEditing ? "Enregistrement..." : "Création en cours…"
+            : isEditing ? "Vérifier les modifications" : "Vérifier le produit"}
         </Button>
 
         {/* CANCEL */}

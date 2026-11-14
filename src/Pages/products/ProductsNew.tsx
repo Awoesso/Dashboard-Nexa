@@ -1,15 +1,19 @@
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
   type FormEvent,
 } from "react";
 import { AlertCircle, Store } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import {
   createProductWithAssets,
+  getProductForEdit,
   StoreSetupRequiredError,
+  updateProductWithAssets,
+  type EditableProduct,
 } from "@/services/productsService";
 
 import ProductHeader from "@/Pages/products/ProductHeader";
@@ -35,11 +39,13 @@ export type ProductType =
 
 export type ProductStatus =
   | "published"
-  | "draft";
+  | "draft"
+  | "archived";
 
 export interface ProductImage {
   id: string;
-  file: File;
+  file?: File;
+  storagePath?: string;
   preview: string;
 }
 
@@ -109,6 +115,8 @@ const INITIAL_FORM: ProductFormData = {
 
 const ProductsNew = () => {
   const navigate = useNavigate();
+  const { productId } = useParams<{ productId: string }>();
+  const isEditing = Boolean(productId);
 
   /* =======================================================
      REFS
@@ -122,13 +130,23 @@ const ProductsNew = () => {
 
   const imagesRef =
     useRef<ProductImage[]>([]);
+  const inventoryEdits = useRef({
+    trackInventory: false,
+    stock: false,
+  });
 
   /* =======================================================
      UI STATE
   ======================================================= */
 
-  const [isLoading, setIsLoading] =
-    useState(true);
+  const [loadedProductId, setLoadedProductId] =
+    useState<string | null>(null);
+  const [loadFailure, setLoadFailure] =
+    useState<{ productId: string; message: string } | null>(null);
+  const loadError =
+    loadFailure?.productId === productId ? loadFailure.message : null;
+  const isLoading =
+    Boolean(productId && loadedProductId !== productId && !loadError);
 
   const [showReview, setShowReview] =
     useState(false);
@@ -166,26 +184,70 @@ const ProductsNew = () => {
     );
 
   /* =======================================================
-     INITIAL LOADING
-  ======================================================= */
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsLoading(false);
-    }, 650);
-
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, []);
-
-  /* =======================================================
      KEEP IMAGE REF UPDATED
   ======================================================= */
 
   useEffect(() => {
     imagesRef.current = images;
   }, [images]);
+
+  const applyEditableProduct = useCallback((product: EditableProduct) => {
+    inventoryEdits.current = {
+      trackInventory: false,
+      stock: false,
+    };
+    setForm({
+      ...INITIAL_FORM,
+      productType: product.product_type,
+      productName: product.name,
+      category: product.category ?? "",
+      description: product.description ?? "",
+      price: String(product.price),
+      comparePrice:
+        product.compare_price === null
+          ? ""
+          : String(product.compare_price),
+      status: product.status,
+      trackInventory: product.track_inventory,
+      stock: String(product.stock_quantity),
+    });
+    setImages(
+      product.images.map((image) => ({
+        id: image.id,
+        storagePath: image.storage_path,
+        preview: image.public_url,
+      })),
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!productId) return;
+
+    let active = true;
+    void getProductForEdit(productId)
+      .then((product) => {
+        if (active) {
+          applyEditableProduct(product);
+          setLoadedProductId(productId);
+          setLoadFailure(null);
+        }
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setLoadFailure({
+            productId,
+            message:
+              error instanceof Error
+                ? error.message
+                : "Impossible de charger ce produit.",
+          });
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [applyEditableProduct, productId]);
 
   /* =======================================================
      CLEANUP PREVIEW URLS
@@ -195,9 +257,7 @@ const ProductsNew = () => {
     return () => {
       imagesRef.current.forEach(
         (image) => {
-          URL.revokeObjectURL(
-            image.preview,
-          );
+          if (image.file) URL.revokeObjectURL(image.preview);
         },
       );
     };
@@ -213,6 +273,13 @@ const ProductsNew = () => {
     key: K,
     value: ProductFormData[K],
   ) => {
+    if (key === "trackInventory" || key === "productType") {
+      inventoryEdits.current.trackInventory = true;
+    }
+    if (key === "stock") {
+      inventoryEdits.current.stock = true;
+    }
+
     setForm((current) => ({
       ...current,
       [key]: value,
@@ -313,10 +380,7 @@ const ProductsNew = () => {
 
     /* ---------------- Inventory ---------------- */
 
-    if (
-      form.productType === "physical" &&
-      form.trackInventory
-    ) {
+    if (form.productType === "physical") {
       if (form.stock === "") {
         nextErrors.stock =
           "Stock is required.";
@@ -326,13 +390,18 @@ const ProductsNew = () => {
         );
 
         if (
-          !Number.isFinite(stock) ||
-          stock < 0
+          !Number.isSafeInteger(stock) ||
+          stock < 0 ||
+          stock > 2147483647
         ) {
           nextErrors.stock =
-            "Enter a valid stock quantity.";
+            "Le stock doit être un entier compris entre 0 et 2147483647.";
         }
       }
+    }
+
+    if (errors.images) {
+      nextErrors.images = errors.images;
     }
 
     /* ---------------- Options ---------------- */
@@ -359,6 +428,7 @@ const ProductsNew = () => {
 
     if (
       form.productType === "digital" &&
+      !isEditing &&
       !digitalFile
     ) {
       nextErrors.digitalFile =
@@ -450,23 +520,6 @@ const ProductsNew = () => {
         ),
       );
 
-      /* ---------------------------------------------
-         ONLY SEND DB-SUPPORTED PRODUCT FIELDS
-         
-         Current products table supports:
-         name
-         slug
-         description
-         category
-         price
-         compare_price
-         currency
-         status
-         sales_count
-         view_count
-         created_at
-      --------------------------------------------- */
-
       const comparePrice =
         form.comparePrice.trim()
           ? Number(
@@ -496,32 +549,53 @@ const ProductsNew = () => {
         currency: "XOF",
 
         status: form.status,
+        product_type: form.productType,
+        ...(!isEditing || inventoryEdits.current.trackInventory
+          ? {
+              track_inventory:
+                form.productType === "physical" && form.trackInventory,
+            }
+          : {}),
+        ...(!isEditing || inventoryEdits.current.stock
+          ? {
+              stock_quantity:
+                form.productType === "physical"
+                  ? Number(form.stock)
+                  : 0,
+            }
+          : {}),
       };
 
-      /* ---------------------------------------------
-         CREATE PRODUCT + ASSETS
-      --------------------------------------------- */
+      const assets = {
+        images: images.flatMap((image) =>
+          image.file ? [image.file] : [],
+        ),
+        keepImageStoragePaths: images.flatMap((image) =>
+          image.storagePath ? [image.storagePath] : [],
+        ),
+        digitalFile:
+          form.productType === "digital"
+            ? digitalFile
+            : null,
+      };
 
-      const createdProduct =
-        await createProductWithAssets(
+      if (productId) {
+        const result = await updateProductWithAssets(
+          productId,
           productData,
-          {
-            images: images.map(
-              (image) => image.file,
-            ),
-
-            digitalFile:
-              form.productType ===
-              "digital"
-                ? digitalFile
-                : null,
-          },
+          assets,
         );
 
-      console.log(
-        "Product created successfully:",
-        createdProduct,
-      );
+        if (result.warning) {
+          setErrors({ submit: result.warning });
+          setShowReview(false);
+          const refreshedProduct = await getProductForEdit(productId);
+          applyEditableProduct(refreshedProduct);
+          return;
+        }
+      } else {
+        await createProductWithAssets(productData, assets);
+      }
 
       /* ---------------------------------------------
          SUCCESS
@@ -534,7 +608,7 @@ const ProductsNew = () => {
       );
     } catch (error) {
       console.error(
-        "Create product failed:",
+        "Save product failed:",
         error,
       );
 
@@ -578,6 +652,18 @@ const ProductsNew = () => {
     });
   };
 
+  const handleImageError = (message: string | null) => {
+    setErrors((current) => {
+      const next = { ...current };
+      if (message) {
+        next.images = message;
+      } else {
+        delete next.images;
+      }
+      return next;
+    });
+  };
+
   /* =======================================================
      DIGITAL FILE
   ======================================================= */
@@ -612,6 +698,22 @@ const ProductsNew = () => {
     );
   }
 
+  if (loadError) {
+    return (
+      <section className="mx-auto max-w-xl p-6" role="alert">
+        <h1 className="text-sm font-semibold text-gray-900">Produit indisponible</h1>
+        <p className="mt-2 text-xs text-gray-600">{loadError}</p>
+        <button
+          type="button"
+          onClick={() => navigate("/dashboard/marketplace")}
+          className="mt-4 rounded-lg bg-gray-900 px-4 py-2 text-xs font-semibold text-white"
+        >
+          Retour au catalogue
+        </button>
+      </section>
+    );
+  }
+
   /* =======================================================
      PAGE
   ======================================================= */
@@ -641,6 +743,7 @@ const ProductsNew = () => {
 
           <ProductHeader
             status={form.status}
+            isEditing={isEditing}
           />
 
           {/* =================================================
@@ -780,6 +883,7 @@ const ProductsNew = () => {
                 onChange={
                   handleImagesChange
                 }
+                onError={handleImageError}
               />
 
               {/* DIGITAL FILE */}
@@ -848,6 +952,7 @@ const ProductsNew = () => {
                 isCreating={
                   isCreating
                 }
+                isEditing={isEditing}
                 onReview={
                   handleReview
                 }
@@ -871,6 +976,7 @@ const ProductsNew = () => {
           isCreating={
             isCreating
           }
+          isEditing={isEditing}
           onClose={() => {
             if (!isCreating) {
               setShowReview(
