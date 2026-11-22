@@ -73,7 +73,7 @@ const AccountSecurityActions = () => {
     showResult("");
     const { data, error: enrollError } = await supabase.auth.mfa.enroll({
       factorType: "totp",
-      friendlyName: "Nexa Authenticator",
+      friendlyName: "VendorShell Authenticator",
     });
     setBusy(false);
     if (enrollError) {
@@ -105,7 +105,7 @@ const AccountSecurityActions = () => {
       showResult(verifyError.message, true);
       return;
     }
-    setFactors((current) => [...current, { id: factorId, friendly_name: "Nexa Authenticator" }]);
+    setFactors((current) => [...current, { id: factorId, friendly_name: "VendorShell Authenticator" }]);
     setFactorId("");
     setQrCode("");
     setSecret("");

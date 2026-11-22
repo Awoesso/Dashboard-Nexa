@@ -35,7 +35,7 @@ interface UsePushNotificationsReturn {
 
   /**
    * Demande la permission uniquement quand
-   * l'UI Nexa décide de l'appeler.
+   * l'UI VendorShell décide de l'appeler.
    */
   enable: () => Promise<boolean>;
 
@@ -160,7 +160,7 @@ export const usePushNotifications =
 
     /* =========================================================
        ENABLE
-       Appelé uniquement par notre UI Nexa.
+       Appelé uniquement par notre UI VendorShell.
     ========================================================= */
 
     const enable = useCallback(

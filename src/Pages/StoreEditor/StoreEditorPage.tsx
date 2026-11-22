@@ -59,7 +59,7 @@ export const StoreEditorPage = ({ slug }: StoreEditorPageProps) => {
               className="inline-flex h-9 items-center gap-2 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50"
             >
               <ArrowLeft size={14} />
-              Nexa
+              VendorShell
             </Link>
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-slate-900">{store.name}</p>

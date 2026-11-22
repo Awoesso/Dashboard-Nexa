@@ -262,7 +262,7 @@ export function subscribeToOrders(
   onDelete?: (storeOrderId: string) => void
 ) {
   const channel = supabase
-    .channel("nexa-orders")
+    .channel("VendorShell-orders")
     .on(
       "postgres_changes",
       {

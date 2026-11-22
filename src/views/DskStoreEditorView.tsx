@@ -8,7 +8,7 @@ interface DskStoreEditorViewProps {
 }
 
 /**
- * Vue principale qui intègre l'atelier DSK-Shop dans Nexa.
+ * Vue principale qui intègre l'atelier DSK-Shop dans VendorShell.
  * StoreResolver s'occupe de :
  *  1. Récupérer la boutique et ses réglages (store_settings) depuis Supabase.
  *  2. Injecter le StoreContext et StoreCartContext.

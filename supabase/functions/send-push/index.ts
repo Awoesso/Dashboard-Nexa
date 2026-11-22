@@ -209,7 +209,7 @@ Deno.serve(async (req: Request) => {
   }
 
   webPush.setVapidDetails(
-    "mailto:hello@nexa.app",
+    "mailto:hello@VendorShell.app",
     publicKey,
     privateKey
   );

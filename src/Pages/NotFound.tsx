@@ -52,7 +52,7 @@ const NotFound = () => {
           {" "}
           <p className="text-xs text-slate-400">
             {" "}
-            Nexa Digital Asset Platform{" "}
+            VendorShell Digital Asset Platform{" "}
           </p>{" "}
         </div>{" "}
       </div>{" "}

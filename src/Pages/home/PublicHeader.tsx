@@ -42,7 +42,7 @@ const PublicHeader = () => {
           className="relative text-xl font-semibold text-gray-900"
           onClick={closeMenu}
         >
-          Nexa
+          VendorShell
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden gap-8 lg:flex">
@@ -67,7 +67,7 @@ const PublicHeader = () => {
             Connexion
           </Link>
           <Link to="/signup">
-            <Btncomponents label="Essayez Nexa gratuitement" />
+            <Btncomponents label="Essayez VendorShell gratuitement" />
           </Link>
         </div>
 

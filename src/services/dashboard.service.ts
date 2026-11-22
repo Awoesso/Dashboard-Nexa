@@ -1532,7 +1532,7 @@ export const subscribeToDashboard = (
   onChange: () => void
 ): (() => void) => {
   const channelTopic =
-    `nexa-dashboard-${Date.now()}-${dashboardChannelSequence++}`;
+    `VendorShell-dashboard-${Date.now()}-${dashboardChannelSequence++}`;
 
   const channel = supabase
     .channel(channelTopic)

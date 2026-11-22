@@ -15,7 +15,7 @@ self.addEventListener("push", (event) => {
     typeof payload.title === "string" &&
     payload.title.trim()
       ? payload.title
-      : "Nexa";
+      : "VendorShell";
 
   const body =
     typeof payload.body === "string" &&

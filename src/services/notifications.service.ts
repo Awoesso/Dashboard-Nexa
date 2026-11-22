@@ -242,7 +242,7 @@ export function subscribeToNotifications(
   callbacks: NotificationCallbacks
 ): () => void {
   const channelTopic =
-    `nexa-notifications-${Date.now()}-${notificationChannelSequence++}`;
+    `VendorShell-notifications-${Date.now()}-${notificationChannelSequence++}`;
 
   const channel = supabase
     .channel(channelTopic)
