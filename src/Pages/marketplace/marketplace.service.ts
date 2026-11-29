@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { fetchProductImagePreview } from "@/services/productImageAccess";
 
 /* =========================================================
    TYPES
@@ -26,6 +27,7 @@ export interface MarketplaceProduct {
 }
 
 interface MarketplaceProductImageRecord {
+  id: string;
   storage_path: string | null;
   sort_order: number | null;
 }
@@ -49,29 +51,14 @@ interface MarketplaceProductRecord {
    IMAGE URL
 ========================================================= */
 
-const getCoverUrl = (
-  storagePath: string | null,
-) => {
-  if (!storagePath) {
-    return null;
-  }
-
-  const { data } =
-    supabase.storage
-      .from("product-covers")
-      .getPublicUrl(storagePath);
-
-  return data.publicUrl || null;
-};
-
 /* =========================================================
    MAP PRODUCT
 ========================================================= */
 
-const mapProduct = (
+const mapProduct = async (
   product: MarketplaceProductRecord,
   deliveredSales: number,
-): MarketplaceProduct => {
+): Promise<MarketplaceProduct> => {
   const firstImage =
     Array.isArray(
       product.product_images,
@@ -82,6 +69,15 @@ const mapProduct = (
             (b.sort_order ?? 0),
         )[0]
       : null;
+
+  let imageUrl: string | null = null;
+  if (firstImage?.id) {
+    try {
+      imageUrl = await fetchProductImagePreview(firstImage.id);
+    } catch (error) {
+      console.error(`Unable to load Marketplace image for product ${product.id}:`, error);
+    }
+  }
 
   return {
     id: product.id,
@@ -117,12 +113,7 @@ const mapProduct = (
     view_count:
       Number(product.view_count) || 0,
 
-    image_url:
-      firstImage?.storage_path
-        ? getCoverUrl(
-            firstImage.storage_path,
-          )
-        : null,
+    image_url: imageUrl,
 
     created_at:
       product.created_at,
@@ -221,12 +212,12 @@ export const getMarketplaceProducts =
     const deliveredSalesByProduct =
       await getDeliveredSalesByProduct();
 
-    return (data ?? []).map((product) =>
+    return Promise.all((data ?? []).map((product) =>
       mapProduct(
         product,
         deliveredSalesByProduct[product.id] ?? 0,
       ),
-    );
+    ));
   };
 
 /* =========================================================

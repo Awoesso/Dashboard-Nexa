@@ -22,7 +22,7 @@ interface ProductImagesProps {
 }
 
 const MAX_IMAGES = 8;
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 3 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = new Set([
   "image/jpeg",
   "image/png",
@@ -74,7 +74,7 @@ const ProductImages = ({
 
     if (invalidFiles.length || validFiles.length > selectedFiles.length) {
       onError(
-        `Images refusées : JPG, PNG, WEBP ou GIF, 5 Mo maximum et ${MAX_IMAGES} images au total.`,
+        `Images refusées : JPG, PNG, WEBP ou GIF, 3 Mio maximum et ${MAX_IMAGES} images au total.`,
       );
     } else {
       onError(null);
@@ -97,7 +97,7 @@ const ProductImages = ({
       (image) => image.id === imageId,
     );
 
-    if (imageToRemove?.file) {
+    if (imageToRemove?.preview.startsWith("blob:")) {
       URL.revokeObjectURL(
         imageToRemove.preview,
       );
@@ -113,7 +113,9 @@ const ProductImages = ({
 
   const handleClearAll = () => {
     images.forEach((image) => {
-      if (image.file) URL.revokeObjectURL(image.preview);
+      if (image.preview.startsWith("blob:")) {
+        URL.revokeObjectURL(image.preview);
+      }
     });
     onChange([]);
     onError(null);

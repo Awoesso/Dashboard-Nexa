@@ -144,8 +144,7 @@ interface PublicRouteProps {
 }
 
 export const PublicRoute = ({ children }: PublicRouteProps) => {
-  const { session, isLoading } = UserAuth();
-  if (isLoading) return <LoadingState />;
+  const { session } = UserAuth();
   if (session) return <Navigate to="/dashboard" replace />;
   return <>{children}</>;
 };

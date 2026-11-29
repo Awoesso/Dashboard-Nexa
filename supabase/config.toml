@@ -3,3 +3,18 @@ verify_jwt = false
 
 [functions.delete-account]
 verify_jwt = true
+
+[functions.send-notification-email]
+verify_jwt = false
+
+[functions.serve-product-image]
+verify_jwt = false
+
+[auth.email.smtp]
+enabled = true
+host = "smtp.resend.com"
+port = 465
+user = "resend"
+pass = "env(RESEND_API_KEY)"
+admin_email = "env(RESEND_AUTH_FROM_EMAIL)"
+sender_name = "VendorShell"

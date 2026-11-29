@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import Btncomponents from "./Btncomponents";
@@ -39,9 +39,17 @@ const PublicHeader = () => {
       <div className="flex items-center gap-10">
         <Link
           to="/"
-          className="relative text-xl font-semibold text-gray-900"
+          className="relative flex items-center gap-2 text-xl font-semibold text-gray-900"
           onClick={closeMenu}
         >
+          <img
+            src="/favicon.png"
+            alt=""
+            aria-hidden="true"
+            width={32}
+            height={32}
+            className="h-8 w-8 object-contain"
+          />
           VendorShell
         </Link>
 
@@ -66,9 +74,7 @@ const PublicHeader = () => {
           >
             Connexion
           </Link>
-          <Link to="/signup">
-            <Btncomponents label="Essayez VendorShell gratuitement" />
-          </Link>
+          <Btncomponents to="/signup" label="Essayez VendorShell gratuitement" />
         </div>
 
         <button
@@ -80,7 +86,11 @@ const PublicHeader = () => {
           className="relative z-100 flex h-11 w-11 items-center justify-center rounded-full   text-gray-900 lg:hidden"
         >
           <span className="flex">
-            {isOpen ? <X size={21} /> : <Menu size={21} />}
+            {isOpen ? (
+              <X size={21} />
+            ) : (
+              <img src="/Burger.svg" alt="" aria-hidden="true" width={21} height={21} />
+            )}
           </span>
         </button>
       </div>
@@ -98,14 +108,14 @@ const PublicHeader = () => {
             >
               <div className="mx-auto flex min-h-[calc(100svh-4.25rem)] w-full max-w-7xl flex-col justify-center px-7 pb-10 pt-10 sm:px-12 lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-20 lg:px-24 lg:py-20">
                 <div className="mb-12 lg:mb-0">
-                  <p className="mt-5 max-w-sm text-sm leading-6 text-white/65">
+                  <p className="mt-5 max-w-sm text-sm leading-6 text-gray-600">
                     Accédez à votre espace ou créez votre compte pour commencer.
                   </p>
                   <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                     <Link
                       to="/signin"
                       onClick={closeMenu}
-                      className="text-sm font-medium text-white hover:text-blue-300"
+                      className="text-sm font-medium text-gray-700 hover:text-blue-900"
                     >
                       Connexion
                     </Link>

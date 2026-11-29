@@ -6,18 +6,51 @@ Apply the migrations in order with `supabase db push`. The onboarding migration 
 
 The product inventory migration adds `product_type`, `track_inventory`, and non-negative integer stock to products, and configures owner-scoped product-image access. Existing products start with inventory tracking disabled; enable it in the product form to begin enforcing quantities. New physical products track inventory by default. Stock is deducted atomically when a store order is confirmed, restored when it is cancelled before shipping, and restored on the `returned` status after the seller confirms receipt. Returns currently apply to the full store order, not individual lines.
 
-Product editing currently persists the fields supported by the product schema and images. Brand, SKU, shipping dimensions, options, and digital-file persistence are not yet backed by this save flow. Editing a product does not overwrite its stock quantity unless the seller explicitly changes that field.
+The product details migration adds persistence for brand, SKU, shipping weight and dimensions, options, and private digital-file metadata/storage. Existing products retain empty values for these optional fields. Digital files are accessible to their store owner; customer delivery/download after purchase is not implemented yet. Editing a product does not overwrite its stock quantity unless the seller explicitly changes that field.
+
+### Supabase Auth emails (Resend SMTP)
+
+Signup confirmation and password recovery are sent by Supabase Auth, not by an Edge Function. In the hosted Supabase Dashboard, open **Authentication → SMTP Settings**, enable custom SMTP, then set:
+
+- Host: `smtp.resend.com`
+- Port: `465` (implicit TLS) or `587` (STARTTLS)
+- Username: `resend`
+- Password: your Resend API key
+- Sender: an address on a domain verified in Resend
+
+The same SMTP values are available for local Supabase through `supabase/config.toml`; provide `RESEND_API_KEY` and the plain sender address as `RESEND_AUTH_FROM_EMAIL` in the local environment. Never put either value in a `VITE_` variable or commit it.
 
 In Supabase Auth settings:
 
 - Configure the signup email template to display `{{ .Token }}` so users receive the six-digit code used by `/signup`.
+- Keep the password recovery template's `{{ .ConfirmationURL }}` link so it returns through `/reset-password`.
 - Set an appropriate short OTP expiry and add the deployed app URL plus `/reset-password` and `/dashboard/settings` to the redirect URL allowlist.
 - Enable Google and configure its provider callback URL in the provider console. Disable GitHub as an auth provider in Supabase if it was previously enabled.
 - Configure Supabase Auth's server-side rate limits and password-strength requirements for the project. The application's in-memory rate limiter is only a user-interface safeguard and can be bypassed; it is not a security boundary.
 - Enable secure email changes to require confirmation at both the old and new email addresses.
 - Enable TOTP MFA if users should be able to activate authenticator-app verification from Security settings.
 
-Deploy account deletion with `supabase functions deploy delete-account`. Configure the Edge Function secrets `RESEND_API_KEY` and `ACCOUNT_DELETION_FROM_EMAIL` to send the farewell email. The function also requires the standard Supabase URL, anon key, and service-role key available to Edge Functions. Without the mail secrets, deletion still succeeds but the response reports that no farewell email was sent.
+### Transactional and custom emails (Resend API)
+
+The `notifications_resend_email_trigger` queues an Edge Function call for each new `order` or `payment` notification. `send-notification-email` resolves the notification recipient from Supabase Auth and sends the notification using Resend; the existing account-deletion function also sends its farewell email through Resend.
+
+Configure these Edge Function secrets in the Supabase Dashboard (or with `supabase secrets set`):
+
+- `RESEND_API_KEY`: Resend API key with permission to send from your verified domain.
+- `RESEND_FROM_EMAIL`: verified sender, for example `VendorShell <notifications@example.com>`.
+- `RESEND_WEBHOOK_SECRET`: long random secret used to authenticate database-triggered Edge Function calls.
+
+The notification migration also reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `RESEND_WEBHOOK_SECRET` from Supabase Vault. Store the project URL, publishable key, and the same webhook secret there; retain the existing URL and publishable-key secrets used by Push notifications. Edge Functions receive `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from Supabase automatically. Do not expose the Resend API key, webhook secret, or service-role key to the browser.
+
+Configure the Edge Function secrets and Vault values first. Deploy the function before applying the migration so the database trigger never points at a missing endpoint:
+
+```sh
+supabase functions deploy send-notification-email
+supabase functions deploy delete-account
+supabase db push
+```
+
+Order-email delivery is asynchronous and does not roll back an order or its in-app notification if Resend is unavailable. The account-deletion email is best-effort; deletion still succeeds if Resend is not configured.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

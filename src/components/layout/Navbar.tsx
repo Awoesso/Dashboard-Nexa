@@ -7,13 +7,15 @@ import {
   Menu,
 } from "lucide-react";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useEffect, useRef, useState } from "react";
 import NotificationCenter from "@/components/Notifications/NotificationCenter";
+import { UserAuth } from "@/Context/Authcontext";
+import { useProfile } from "@/Context/useProfile";
 
 interface UserMenuPillProps {
-  avatarUrl: string;
+  avatarUrl: string | null;
   altText?: string;
   className?: string;
 }
@@ -24,9 +26,32 @@ const UserMenuPill = ({
   className = "",
 }: UserMenuPillProps) => {
   const [open, setOpen] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
 
   const dropdownRef =
     useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const { signOut } = UserAuth();
+
+  const handleSignOut = async () => {
+    setIsSigningOut(true);
+    setSignOutError(null);
+    try {
+      await signOut();
+      setOpen(false);
+      navigate("/signin", { replace: true });
+    } catch (error) {
+      console.error("Unable to sign out:", error);
+      setSignOutError(
+        error instanceof Error
+          ? error.message
+          : "Impossible de se déconnecter. Réessayez.",
+      );
+    } finally {
+      setIsSigningOut(false);
+    }
+  };
 
   useEffect(() => {
     const handleClickOutside = (
@@ -94,19 +119,17 @@ const UserMenuPill = ({
           ${className}
         `}
       >
-        <img
-          src={avatarUrl}
-          alt={altText}
-          className="
-            h-7!
-            w-7!
-            rounded-full!
-            object-cover!
-
-            sm:h-8!
-            sm:w-8!
-          "
-        />
+        {avatarUrl ? (
+          <img
+            src={avatarUrl}
+            alt={altText}
+            className="h-7! w-7! rounded-full! object-cover! sm:h-8! sm:w-8!"
+          />
+        ) : (
+          <span className="flex h-7! w-7! items-center! justify-center! rounded-full! bg-gray-100! text-gray-500! sm:h-8! sm:w-8!">
+            <User size={16} aria-hidden="true" />
+          </span>
+        )}
 
         <ChevronDown
           size={15}
@@ -147,8 +170,9 @@ const UserMenuPill = ({
         >
           {/* Profile */}
 
-          <button
-            type="button"
+          <Link
+            to="/dashboard/settings"
+            onClick={() => setOpen(false)}
             className="
               flex!
               w-full!
@@ -174,13 +198,13 @@ const UserMenuPill = ({
             />
 
             <span>Profil</span>
-          </button>
+          </Link>
 
           {/* Settings */}
 
           <Link
-          to="/dashboard/settings"
-            type="button"
+            to="/dashboard/settings"
+            onClick={() => setOpen(false)}
             className="
               flex!
               w-full!
@@ -214,6 +238,8 @@ const UserMenuPill = ({
 
           <button
             type="button"
+            onClick={() => void handleSignOut()}
+            disabled={isSigningOut}
             className="
               flex!
               w-full!
@@ -228,6 +254,8 @@ const UserMenuPill = ({
               text-red-500!
               transition-colors!
               hover:bg-red-50!
+              disabled:cursor-wait!
+              disabled:opacity-60!
 
               sm:px-3!
               sm:text-sm!
@@ -238,8 +266,13 @@ const UserMenuPill = ({
               className="shrink-0!"
             />
 
-            <span>Se déconnecter</span>
+            <span>{isSigningOut ? "Déconnexion…" : "Se déconnecter"}</span>
           </button>
+          {signOutError && (
+            <p className="px-2.5 py-2 text-xs text-red-600" role="alert">
+              {signOutError}
+            </p>
+          )}
         </div>
       )}
     </div>
@@ -253,6 +286,8 @@ interface NavbarProps {
 const Navbar = ({
   onMenuClick,
 }: NavbarProps) => {
+  const { profile } = useProfile();
+
   return (
     <header
       className="
@@ -360,7 +395,8 @@ const Navbar = ({
         {/* ================= USER ================= */}
 
         <UserMenuPill
-          avatarUrl="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250"
+          avatarUrl={profile?.avatar_url ?? null}
+          altText="Photo de profil"
         />
 
         {/* ================= ADD PRODUCT ================= */}

@@ -31,8 +31,8 @@ self.addEventListener("push", (event) => {
 
   const options = {
     body,
-    icon: payload.icon || "/favicon.ico",
-    badge: payload.badge || "/favicon.ico",
+    icon: payload.icon || "/favicon.png",
+    badge: payload.badge || "/favicon.png",
     data: internalData,
   };
 

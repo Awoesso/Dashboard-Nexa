@@ -223,7 +223,8 @@ const Sidebar = ({
             <div className="flex! items-center! gap-2.5!">
               <img
                 src="/favicon.png"
-                alt="Orion"
+                alt=""
+                aria-hidden="true"
                 className="
                   h-7!
                   w-7!
@@ -241,7 +242,7 @@ const Sidebar = ({
                   text-gray-900!
                 "
               >
-                Orion
+                VendorShell
               </span>
             </div>
 
@@ -477,7 +478,8 @@ const Sidebar = ({
             <>
               <img
                 src="/favicon.png"
-                alt="Orion"
+                alt=""
+                aria-hidden="true"
                 className="
                   h-7!
                   w-7!
@@ -487,7 +489,7 @@ const Sidebar = ({
               />
 
               <span className="font-heading! text-[15px]! font-semibold! tracking-tight! text-gray-900!">
-                
+                VendorShell
               </span>
             </>
           )}

@@ -5,20 +5,25 @@ import {
 } from "lucide-react";
 
 import type { RefObject } from "react";
+import type { ProductFileRecord } from "@/services/productsService";
 
 interface Props {
   file: File | null;
+  existingFile?: ProductFileRecord | null;
   inputRef: RefObject<HTMLInputElement | null>;
   error?: string;
   onChange: (file: File | null) => void;
+  onRemoveExisting?: () => void;
   loading?: boolean;
 }
 
 const DigitalFileUpload = ({
   file,
+  existingFile = null,
   inputRef,
   error,
   onChange,
+  onRemoveExisting,
   loading = false,
 }: Props) => {
   /* =========================================================
@@ -69,7 +74,7 @@ const DigitalFileUpload = ({
           </h2>
 
           <p className="mt-0.5! truncate! text-[10px]! font-medium! text-gray-500! sm:text-[11px]!">
-            Fichier remis au client après l’achat.
+            Fichier associé au produit numérique.
           </p>
         </div>
       </div>
@@ -95,7 +100,38 @@ const DigitalFileUpload = ({
           EMPTY STATE
       ===================================================== */}
 
-      {!file ? (
+      {!file && existingFile ? (
+        <div className="mt-4! flex! min-w-0! items-center! justify-between! gap-3! rounded-2xl! border! border-gray-200! bg-[#fafafa]! p-3!">
+          <div className="flex! min-w-0! flex-1! items-center! gap-3!">
+            <div className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-xl! border! border-gray-200! bg-white! text-blue-600! shadow-sm!">
+              <FileText size={16} aria-hidden="true" />
+            </div>
+            <div className="min-w-0! flex-1!">
+              <p className="truncate! text-[11px]! font-semibold! text-gray-900!">
+                {existingFile.file_name}
+              </p>
+              <p className="mt-0.5! text-[9px]! font-medium! text-gray-400! sm:text-[10px]!">
+                {formatFileSize(existingFile.file_size)}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            className="rounded-lg! px-2! py-1.5! text-[10px]! font-semibold! text-blue-700! hover:bg-blue-50!"
+          >
+            Remplacer
+          </button>
+          <button
+            type="button"
+            onClick={onRemoveExisting}
+            aria-label="Retirer le fichier numérique enregistré"
+            className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-xl! text-gray-400! hover:bg-red-50! hover:text-red-500!"
+          >
+            <X size={14} aria-hidden="true" />
+          </button>
+        </div>
+      ) : !file ? (
         <button
           type="button"
           onClick={() => inputRef.current?.click()}

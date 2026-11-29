@@ -7,10 +7,13 @@ import DashboardLayout from "./layouts/DashboardLayout";
 import { ProtectedRoute, PublicRoute } from "./components/ProtectedRoute";
 import {
   ForgotPassword,
+  FinancePage,
+  HelpPage,
   Leaderboard,
   Marketplace,
   MarketplaceProductDetails,
   MyStore,
+  NotificationsPage,
   OrderPage,
   ProductsNew,
   PublicHome,
@@ -104,6 +107,33 @@ export const router = createBrowserRouter([
           const { default: DashboardPage } = await import("./Pages/dashboard/Dashboard");
           return { Component: DashboardPage };
         },
+      },
+      {
+        path: "finance",
+        errorElement: <ErrorFallback />,
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <FinancePage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "help",
+        errorElement: <ErrorFallback />,
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <HelpPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "notifications",
+        errorElement: <ErrorFallback />,
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <NotificationsPage />
+          </Suspense>
+        ),
       },
 {
   path: "products/new",

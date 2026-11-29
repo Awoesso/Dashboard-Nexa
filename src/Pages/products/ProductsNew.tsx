@@ -14,6 +14,8 @@ import {
   StoreSetupRequiredError,
   updateProductWithAssets,
   type EditableProduct,
+  type ProductImageBucket,
+  type ProductFileRecord,
 } from "@/services/productsService";
 
 import ProductHeader from "@/Pages/products/ProductHeader";
@@ -46,6 +48,7 @@ export interface ProductImage {
   id: string;
   file?: File;
   storagePath?: string;
+  storageBucket?: ProductImageBucket;
   preview: string;
 }
 
@@ -166,6 +169,10 @@ const ProductsNew = () => {
 
   const [digitalFile, setDigitalFile] =
     useState<File | null>(null);
+  const [existingDigitalFile, setExistingDigitalFile] =
+    useState<ProductFileRecord | null>(null);
+  const [removeExistingDigitalFile, setRemoveExistingDigitalFile] =
+    useState(false);
 
   /* =======================================================
      ERRORS
@@ -192,14 +199,21 @@ const ProductsNew = () => {
   }, [images]);
 
   const applyEditableProduct = useCallback((product: EditableProduct) => {
+    imagesRef.current.forEach((image) => {
+      if (image.preview.startsWith("blob:")) {
+        URL.revokeObjectURL(image.preview);
+      }
+    });
     inventoryEdits.current = {
       trackInventory: false,
       stock: false,
     };
+    const [optionName, optionValues] = Object.entries(product.options)[0] ?? [];
     setForm({
       ...INITIAL_FORM,
       productType: product.product_type,
       productName: product.name,
+      brand: product.brand ?? "",
       category: product.category ?? "",
       description: product.description ?? "",
       price: String(product.price),
@@ -207,15 +221,27 @@ const ProductsNew = () => {
         product.compare_price === null
           ? ""
           : String(product.compare_price),
+      sku: product.sku ?? "",
+      weight: product.weight === null ? "" : String(product.weight),
+      length: product.length === null ? "" : String(product.length),
+      width: product.width === null ? "" : String(product.width),
+      height: product.height === null ? "" : String(product.height),
+      hasOptions: Boolean(optionName && optionValues?.length),
+      optionName: optionName || INITIAL_FORM.optionName,
+      optionValues: optionValues?.length ? optionValues : INITIAL_FORM.optionValues,
       status: product.status,
       trackInventory: product.track_inventory,
       stock: String(product.stock_quantity),
     });
+    setExistingDigitalFile(product.digital_file);
+    setRemoveExistingDigitalFile(false);
+    setDigitalFile(null);
     setImages(
       product.images.map((image) => ({
         id: image.id,
         storagePath: image.storage_path,
-        preview: image.public_url,
+        storageBucket: image.storage_bucket,
+        preview: image.preview_url,
       })),
     );
   }, []);
@@ -257,7 +283,9 @@ const ProductsNew = () => {
     return () => {
       imagesRef.current.forEach(
         (image) => {
-          if (image.file) URL.revokeObjectURL(image.preview);
+          if (image.preview.startsWith("blob:")) {
+            URL.revokeObjectURL(image.preview);
+          }
         },
       );
     };
@@ -400,6 +428,20 @@ const ProductsNew = () => {
       }
     }
 
+    for (const [field, label, value] of [
+      ["weight", "Poids", form.weight],
+      ["length", "Longueur", form.length],
+      ["width", "Largeur", form.width],
+      ["height", "Hauteur", form.height],
+    ] as const) {
+      if (value.trim()) {
+        const dimension = Number(value);
+        if (!Number.isFinite(dimension) || dimension < 0) {
+          nextErrors[field] = `${label} doit être un nombre positif ou nul.`;
+        }
+      }
+    }
+
     if (errors.images) {
       nextErrors.images = errors.images;
     }
@@ -428,8 +470,8 @@ const ProductsNew = () => {
 
     if (
       form.productType === "digital" &&
-      !isEditing &&
-      !digitalFile
+      !digitalFile &&
+      (!isEditing || !existingDigitalFile || removeExistingDigitalFile)
     ) {
       nextErrors.digitalFile =
         "Veuillez sélectionner un fichier numérique.";
@@ -530,8 +572,16 @@ const ProductsNew = () => {
             )
           : null;
 
+      const dimensionValue = (value: string) =>
+        value.trim() ? Number(value) : null;
+      const optionValues = form.optionValues
+        .map((value) => value.trim())
+        .filter(Boolean);
+
       const productData = {
         name: form.productName.trim(),
+        brand: form.brand.trim() || null,
+        sku: form.sku.trim() || null,
 
         description:
           form.description.trim() ||
@@ -545,6 +595,14 @@ const ProductsNew = () => {
 
         compare_price:
           comparePrice,
+
+        weight: dimensionValue(form.weight),
+        length: dimensionValue(form.length),
+        width: dimensionValue(form.width),
+        height: dimensionValue(form.height),
+        options: form.hasOptions
+          ? { [form.optionName.trim()]: optionValues }
+          : {},
 
         currency: "XOF",
 
@@ -577,6 +635,8 @@ const ProductsNew = () => {
           form.productType === "digital"
             ? digitalFile
             : null,
+        removeDigitalFile:
+          form.productType !== "digital" || removeExistingDigitalFile,
       };
 
       if (productId) {
@@ -672,6 +732,9 @@ const ProductsNew = () => {
     file: File | null,
   ) => {
     setDigitalFile(file);
+    if (file) {
+      setRemoveExistingDigitalFile(false);
+    }
 
     setErrors((current) => {
       if (!current.digitalFile) {
@@ -855,6 +918,7 @@ const ProductsNew = () => {
 
                   <ProductShipping
                     form={form}
+                    errors={errors}
                     updateForm={
                       updateForm
                     }
@@ -894,6 +958,9 @@ const ProductsNew = () => {
                   file={
                     digitalFile
                   }
+                  existingFile={
+                    removeExistingDigitalFile ? null : existingDigitalFile
+                  }
                   inputRef={
                     digitalFileInputRef
                   }
@@ -903,6 +970,7 @@ const ProductsNew = () => {
                   onChange={
                     handleDigitalFileChange
                   }
+                  onRemoveExisting={() => setRemoveExistingDigitalFile(true)}
                 />
               )}
             </div>

@@ -1,13 +1,15 @@
+import { Link } from "react-router-dom";
+
 interface BtncomponentsProps {
   label: string;
+  to: string;
 }
 
-const Btncomponents = ({ label }: BtncomponentsProps) => {
+const Btncomponents = ({ label, to }: BtncomponentsProps) => {
   return (
-    <button
-      type="button"
+    <Link
+      to={to}
       className="public-cta inline-flex h-11 w-fit shrink-0 cursor-pointer items-center justify-center rounded-full bg-black px-5 text-sm whitespace-nowrap text-white"
-      aria-label={label}
     >
       <span className="relative overflow-hidden">
         <span className="public-cta-label block" aria-hidden="true">
@@ -17,7 +19,7 @@ const Btncomponents = ({ label }: BtncomponentsProps) => {
           {label}
         </span>
       </span>
-    </button>
+    </Link>
   );
 };
 

@@ -14,8 +14,8 @@ const PublicHero = () => {
         </p>
 
         <div className="flex flex-wrap gap-4">
-          <Btncomponents label="Créer votre compte" />
-          <Btncomponents label="Découvrir les fonctionnalités" />
+          <Btncomponents to="/signup" label="Créer votre compte" />
+          <Btncomponents to="/#fonctionnalites" label="Découvrir les fonctionnalités" />
         </div>
       </div>
       <div>

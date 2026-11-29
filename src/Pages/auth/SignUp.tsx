@@ -260,7 +260,9 @@ const SignUp = () => {
           {/* ================= LOGO ================= */}
 
           <div className="mb-6 flex justify-center sm:mb-7">
-           
+            <Link to="/" aria-label="VendorShell - accueil">
+              <img src="/favicon.png" alt="VendorShell" width={48} height={48} className="h-12 w-12 object-contain" />
+            </Link>
           </div>
 
           {/* ================= HEADER ================= */}
@@ -394,7 +396,9 @@ const SignUp = () => {
         {/* ================= LOGO ================= */}
 
         <div className="mb-6 flex justify-center sm:mb-7">
-        
+          <Link to="/" aria-label="VendorShell - accueil">
+            <img src="/favicon.png" alt="VendorShell" width={48} height={48} className="h-12 w-12 object-contain" />
+          </Link>
         </div>
 
         {/* ================= HEADER ================= */}

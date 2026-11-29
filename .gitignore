@@ -14,6 +14,12 @@ dist-ssr/
 .next/
 .turbo/
 
+# Supabase production exports and local state
+supabase/baseline_prod_schema.sql
+supabase/baseline_prod_data.sql
+supabase/*.dump
+supabase/.temp/
+
 # Environment Variables 
 .env
 .env.*

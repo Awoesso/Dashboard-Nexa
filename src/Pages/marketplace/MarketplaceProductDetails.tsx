@@ -130,6 +130,15 @@ const MarketplaceProductDetails = () => {
     };
   }, [productId]);
 
+  useEffect(
+    () => () => {
+      if (product?.image_url?.startsWith("blob:")) {
+        URL.revokeObjectURL(product.image_url);
+      }
+    },
+    [product?.image_url],
+  );
+
   if (isLoading) {
     return <ProductDetailsSkeleton />;
   }

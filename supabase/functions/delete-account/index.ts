@@ -81,7 +81,9 @@ Deno.serve(async (request: Request) => {
 
   let farewellEmailSent = false;
   const resendApiKey = Deno.env.get("RESEND_API_KEY");
-  const fromEmail = Deno.env.get("ACCOUNT_DELETION_FROM_EMAIL");
+  const fromEmail =
+    Deno.env.get("RESEND_FROM_EMAIL") ??
+    Deno.env.get("ACCOUNT_DELETION_FROM_EMAIL");
   if (resendApiKey && fromEmail && userEmail) {
     try {
       const emailResponse = await fetch("https://api.resend.com/emails", {

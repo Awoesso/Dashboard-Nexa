@@ -1,8 +1,4 @@
 
-@import "tailwindcss";
-
-
-
 .public-home {
   /* Palette Bleu (100 -> 900) + Blanc */
   --blue-100: #dbeafe;

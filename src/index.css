@@ -11,52 +11,52 @@
   --font-mono: var(--font-platform);
 
   /* GRAY */
-  --color-gray-50: #f8fafc;
-  --color-gray-100: #f1f5f9;
-  --color-gray-200: #e2e8f0;
-  --color-gray-300: #cbd5e1;
-  --color-gray-400: #94a3b8;
-  --color-gray-500: #64748b;
-  --color-gray-600: #475569;
-  --color-gray-700: #334155;
-  --color-gray-800: #1e293b;
-  --color-gray-900: #0f172a;
+  --app-gray-50: #f8fafc;
+  --app-gray-100: #f1f5f9;
+  --app-gray-200: #e2e8f0;
+  --app-gray-300: #cbd5e1;
+  --app-gray-400: #94a3b8;
+  --app-gray-500: #64748b;
+  --app-gray-600: #475569;
+  --app-gray-700: #334155;
+  --app-gray-800: #1e293b;
+  --app-gray-900: #0f172a;
 
   /* PRIMARY */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
+  --app-primary-50: #eff6ff;
+  --app-primary-100: #dbeafe;
+  --app-primary-200: #bfdbfe;
+  --app-primary-300: #93c5fd;
+  --app-primary-400: #60a5fa;
+  --app-primary-500: #3b82f6;
+  --app-primary-600: #2563eb;
+  --app-primary-700: #1d4ed8;
+  --app-primary-800: #1e40af;
+  --app-primary-900: #1e3a8a;
 
   /* GREEN */
-  --color-green-50: #f0fdf4;
-  --color-green-100: #dcfce7;
-  --color-green-200: #bbf7d0;
-  --color-green-300: #86efac;
-  --color-green-400: #4ade80;
-  --color-green-500: #22c55e;
-  --color-green-600: #16a34a;
-  --color-green-700: #15803d;
-  --color-green-800: #166534;
-  --color-green-900: #14532d;
+  --app-green-50: #f0fdf4;
+  --app-green-100: #dcfce7;
+  --app-green-200: #bbf7d0;
+  --app-green-300: #86efac;
+  --app-green-400: #4ade80;
+  --app-green-500: #22c55e;
+  --app-green-600: #16a34a;
+  --app-green-700: #15803d;
+  --app-green-800: #166534;
+  --app-green-900: #14532d;
 
   /* ORANGE */
-  --color-orange-50: #fff7ed;
-  --color-orange-100: #ffedd5;
-  --color-orange-200: #fed7aa;
-  --color-orange-300: #fdba74;
-  --color-orange-400: #fb923c;
-  --color-orange-500: #f97316;
-  --color-orange-600: #ea580c;
-  --color-orange-700: #c2410c;
-  --color-orange-800: #9a3412;
-  --color-orange-900: #7c2d12;
+  --app-orange-50: #fff7ed;
+  --app-orange-100: #ffedd5;
+  --app-orange-200: #fed7aa;
+  --app-orange-300: #fdba74;
+  --app-orange-400: #fb923c;
+  --app-orange-500: #f97316;
+  --app-orange-600: #ea580c;
+  --app-orange-700: #c2410c;
+  --app-orange-800: #9a3412;
+  --app-orange-900: #7c2d12;
 
   /* BACKGROUND / TEXT */
   --background: #f8fafc;
@@ -78,49 +78,49 @@
 
   --color-white: var(--card);
 
-  --color-gray-50: var(--color-gray-50);
-  --color-gray-100: var(--color-gray-100);
-  --color-gray-200: var(--color-gray-200);
-  --color-gray-300: var(--color-gray-300);
-  --color-gray-400: var(--color-gray-400);
-  --color-gray-500: var(--color-gray-500);
-  --color-gray-600: var(--color-gray-600);
-  --color-gray-700: var(--color-gray-700);
-  --color-gray-800: var(--color-gray-800);
-  --color-gray-900: var(--color-gray-900);
+  --color-gray-50: var(--app-gray-50);
+  --color-gray-100: var(--app-gray-100);
+  --color-gray-200: var(--app-gray-200);
+  --color-gray-300: var(--app-gray-300);
+  --color-gray-400: var(--app-gray-400);
+  --color-gray-500: var(--app-gray-500);
+  --color-gray-600: var(--app-gray-600);
+  --color-gray-700: var(--app-gray-700);
+  --color-gray-800: var(--app-gray-800);
+  --color-gray-900: var(--app-gray-900);
 
-  --color-primary-50: var(--color-primary-50);
-  --color-primary-100: var(--color-primary-100);
-  --color-primary-200: var(--color-primary-200);
-  --color-primary-300: var(--color-primary-300);
-  --color-primary-400: var(--color-primary-400);
-  --color-primary-500: var(--color-primary-500);
-  --color-primary-600: var(--color-primary-600);
-  --color-primary-700: var(--color-primary-700);
-  --color-primary-800: var(--color-primary-800);
-  --color-primary-900: var(--color-primary-900);
+  --color-primary-50: var(--app-primary-50);
+  --color-primary-100: var(--app-primary-100);
+  --color-primary-200: var(--app-primary-200);
+  --color-primary-300: var(--app-primary-300);
+  --color-primary-400: var(--app-primary-400);
+  --color-primary-500: var(--app-primary-500);
+  --color-primary-600: var(--app-primary-600);
+  --color-primary-700: var(--app-primary-700);
+  --color-primary-800: var(--app-primary-800);
+  --color-primary-900: var(--app-primary-900);
 
-  --color-green-50: var(--color-green-50);
-  --color-green-100: var(--color-green-100);
-  --color-green-200: var(--color-green-200);
-  --color-green-300: var(--color-green-300);
-  --color-green-400: var(--color-green-400);
-  --color-green-500: var(--color-green-500);
-  --color-green-600: var(--color-green-600);
-  --color-green-700: var(--color-green-700);
-  --color-green-800: var(--color-green-800);
-  --color-green-900: var(--color-green-900);
+  --color-green-50: var(--app-green-50);
+  --color-green-100: var(--app-green-100);
+  --color-green-200: var(--app-green-200);
+  --color-green-300: var(--app-green-300);
+  --color-green-400: var(--app-green-400);
+  --color-green-500: var(--app-green-500);
+  --color-green-600: var(--app-green-600);
+  --color-green-700: var(--app-green-700);
+  --color-green-800: var(--app-green-800);
+  --color-green-900: var(--app-green-900);
 
-  --color-orange-50: var(--color-orange-50);
-  --color-orange-100: var(--color-orange-100);
-  --color-orange-200: var(--color-orange-200);
-  --color-orange-300: var(--color-orange-300);
-  --color-orange-400: var(--color-orange-400);
-  --color-orange-500: var(--color-orange-500);
-  --color-orange-600: var(--color-orange-600);
-  --color-orange-700: var(--color-orange-700);
-  --color-orange-800: var(--color-orange-800);
-  --color-orange-900: var(--color-orange-900);
+  --color-orange-50: var(--app-orange-50);
+  --color-orange-100: var(--app-orange-100);
+  --color-orange-200: var(--app-orange-200);
+  --color-orange-300: var(--app-orange-300);
+  --color-orange-400: var(--app-orange-400);
+  --color-orange-500: var(--app-orange-500);
+  --color-orange-600: var(--app-orange-600);
+  --color-orange-700: var(--app-orange-700);
+  --color-orange-800: var(--app-orange-800);
+  --color-orange-900: var(--app-orange-900);
 }
 /* =========================================================
    BASE
@@ -136,7 +136,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   font-family: var(--font-platform);
-  background: var(--color-gray-100);
+  background: var(--app-gray-100);
   color: var(--foreground);
 }
 
@@ -227,7 +227,7 @@ small {
   font-size: 0.75rem;
   line-height: 1.5;
   font-weight: 400;
-  color: var(--color-gray-500);
+  color: var(--app-gray-500);
 }
 
 /* Labels */
@@ -237,7 +237,7 @@ label {
   font-size: 0.8125rem;
   line-height: 1.4;
   font-weight: 500;
-  color: var(--color-gray-700);
+  color: var(--app-gray-700);
 }
 
 /* Buttons */
@@ -276,8 +276,8 @@ b {
    ========================================================= */
 
 ::selection {
-  background: var(--color-primary-200);
-  color: var(--color-primary-900);
+  background: var(--app-primary-200);
+  color: var(--app-primary-900);
 }
 
 /* =========================================================
@@ -294,12 +294,12 @@ b {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-gray-300);
+  background: var(--app-gray-300);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gray-400);
+  background: var(--app-gray-400);
 }
 
 /* ================= SKELETON LOADING ================= */

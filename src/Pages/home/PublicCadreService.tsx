@@ -48,7 +48,7 @@ const reasons = [
 
 export default function VendorShellReasons() {
   return (
-    <section className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 py-15">
+    <section id="fonctionnalites" className="grid grid-cols-1 gap-2 py-15 sm:grid-cols-2 lg:grid-cols-3">
       {reasons.map(({ icon: Icon, title, description }) => (
         <article
           key={title}

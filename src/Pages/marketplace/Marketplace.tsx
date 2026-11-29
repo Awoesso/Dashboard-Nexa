@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -30,6 +31,7 @@ const Marketplace = () => {
   const [products, setProducts] = useState<
     MarketplaceProduct[]
   >([]);
+  const imageUrlsRef = useRef<string[]>([]);
 
   const [isLoading, setIsLoading] =
     useState(true);
@@ -74,6 +76,12 @@ const Marketplace = () => {
         const data =
           await getMarketplaceProducts();
 
+        imageUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+        imageUrlsRef.current = data.flatMap((product) =>
+          product.image_url?.startsWith("blob:")
+            ? [product.image_url]
+            : [],
+        );
         setProducts(data);
       } catch (err) {
         console.error(
@@ -100,6 +108,13 @@ const Marketplace = () => {
       void loadProducts();
     });
   }, [loadProducts]);
+
+  useEffect(
+    () => () => {
+      imageUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+    },
+    [],
+  );
 
   useEffect(() => {
     let refreshTimer: ReturnType<typeof setTimeout> | null = null;

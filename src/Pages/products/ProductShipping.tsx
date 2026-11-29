@@ -7,6 +7,7 @@ import type { ProductFormData } from "@/Pages/products/ProductsNew";
 
 interface ProductShippingProps {
   form: ProductFormData;
+  errors: Record<string, string>;
   updateForm: <K extends keyof ProductFormData>(
     key: K,
     value: ProductFormData[K],
@@ -15,6 +16,7 @@ interface ProductShippingProps {
 
 const ProductShipping = ({
   form,
+  errors,
   updateForm,
 }: ProductShippingProps) => {
   return (
@@ -53,6 +55,8 @@ const ProductShipping = ({
             min="0"
             step="0.01"
             value={form.weight}
+            aria-invalid={Boolean(errors.weight)}
+            aria-describedby={errors.weight ? "product-weight-error" : undefined}
             onChange={(event) =>
               updateForm(
                 "weight",
@@ -84,6 +88,7 @@ const ProductShipping = ({
             kg
           </span>
         </div>
+        {errors.weight && <p id="product-weight-error" className="mt-1 text-xs text-red-600">{errors.weight}</p>}
       </div>
 
       {/* DIMENSIONS */}
@@ -116,6 +121,8 @@ const ProductShipping = ({
               min="0"
               step="0.1"
               value={form.length}
+              aria-invalid={Boolean(errors.length)}
+              aria-describedby={errors.length ? "product-length-error" : undefined}
               onChange={(event) =>
                 updateForm(
                   "length",
@@ -141,6 +148,7 @@ const ProductShipping = ({
                  focus:border-gray-300!                                            focus:ring-2!                                                             focus:ring-gray-900/5!
               "
             />
+            {errors.length && <p id="product-length-error" className="mt-1 text-xs text-red-600">{errors.length}</p>}
           </div>
 
           {/* WIDTH */}
@@ -154,6 +162,8 @@ const ProductShipping = ({
               min="0"
               step="0.1"
               value={form.width}
+              aria-invalid={Boolean(errors.width)}
+              aria-describedby={errors.width ? "product-width-error" : undefined}
               onChange={(event) =>
                 updateForm(
                   "width",
@@ -179,6 +189,7 @@ const ProductShipping = ({
                  focus:border-gray-300!                                            focus:ring-2!                                                             focus:ring-gray-900/5!
               "
             />
+            {errors.width && <p id="product-width-error" className="mt-1 text-xs text-red-600">{errors.width}</p>}
           </div>
 
           {/* HEIGHT */}
@@ -192,6 +203,8 @@ const ProductShipping = ({
               min="0"
               step="0.1"
               value={form.height}
+              aria-invalid={Boolean(errors.height)}
+              aria-describedby={errors.height ? "product-height-error" : undefined}
               onChange={(event) =>
                 updateForm(
                   "height",
@@ -217,6 +230,7 @@ const ProductShipping = ({
                  focus:border-gray-300!                                            focus:ring-2!                                                             focus:ring-gray-900/5!
               "
             />
+            {errors.height && <p id="product-height-error" className="mt-1 text-xs text-red-600">{errors.height}</p>}
           </div>
         </div>
       </div>
