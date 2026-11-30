@@ -1,6 +1,8 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { DashboardTopProduct } from "@/services/dashboard.service";
+import { fetchProductImagePreview } from "@/services/productImageAccess";
 
 type DocPerformanceProps = {
   products: DashboardTopProduct[];
@@ -18,6 +20,59 @@ const formatCurrency = (value: number, currency: string) =>
   `${value.toLocaleString("fr-FR")} ${currency}`;
 
 const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
+  const imageIds = Array.from(new Set(
+    products.flatMap((product) =>
+      product.coverImageId ? [product.coverImageId] : [],
+    ),
+  ));
+  const imageRequestKey = imageIds.join("|");
+  const imageRequestKeyRef = useRef(imageRequestKey);
+  const [imageUrls, setImageUrls] = useState<{
+    requestKey: string;
+    urls: ReadonlyMap<string, string>;
+  }>({ requestKey: "", urls: new Map() });
+
+  useLayoutEffect(() => {
+    imageRequestKeyRef.current = imageRequestKey;
+  }, [imageRequestKey]);
+
+  useEffect(() => {
+    let active = true;
+    const createdUrls = new Set<string>();
+
+    for (const imageId of imageRequestKey.split("|").filter(Boolean)) {
+      void fetchProductImagePreview(imageId)
+        .then((url) => {
+          if (!active || imageRequestKeyRef.current !== imageRequestKey) {
+            URL.revokeObjectURL(url);
+            return;
+          }
+
+          createdUrls.add(url);
+          setImageUrls((current) => {
+            const urls = current.requestKey === imageRequestKey
+              ? new Map(current.urls)
+              : new Map<string, string>();
+            urls.set(imageId, url);
+            return { requestKey: imageRequestKey, urls };
+          });
+        })
+        .catch((error: unknown) => {
+          if (active && imageRequestKeyRef.current === imageRequestKey) {
+            console.error(
+              `Unable to load Dashboard image ${imageId}:`,
+              error,
+            );
+          }
+        });
+    }
+
+    return () => {
+      active = false;
+      createdUrls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [imageRequestKey]);
+
   return (
     <section className="rounded-2xl border border-gray-200 bg-white p-4">
 
@@ -98,9 +153,11 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
                
                 className="h-7 w-7 shrink-0 overflow-hidden rounded-md bg-gray-100">
 
-                  {product.coverImageUrl ? (
+                  {imageUrls.requestKey === imageRequestKey &&
+                  product.coverImageId &&
+                  imageUrls.urls.has(product.coverImageId) ? (
                     <img
-                      src={product.coverImageUrl}
+                      src={imageUrls.urls.get(product.coverImageId)}
                       alt={product.name}
                       className="h-full w-full object-cover"
                     />

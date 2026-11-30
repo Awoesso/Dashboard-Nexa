@@ -182,7 +182,9 @@ Deno.serve(async (request: Request) => {
 
   const isOwner = userId !== null && store.owner_id === userId;
   const isPubliclyVisible =
-    product.status === "published" && store.status === "active";
+    image.storage_bucket === "product-covers" &&
+    product.status === "published" &&
+    store.status === "active";
   if (!isOwner && !isPubliclyVisible) {
     return errorResponse(404, "Image not found");
   }

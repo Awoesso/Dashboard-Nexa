@@ -61,7 +61,7 @@ export interface DashboardTopProduct {
   earnings: number;
   currency: string;
   status: string | null;
-  coverImageUrl: string | null;
+  coverImageId: string | null;
 }
 
 export type DashboardActivityType =
@@ -134,8 +134,11 @@ interface DashboardProductRow {
   price: number | string;
   currency: string;
   status: string;
-  cover_image_url: string | null;
   created_at: string;
+  product_images: Array<{
+    id: string;
+    sort_order: number | null;
+  }> | null;
 }
 
 interface DashboardNotificationRow {
@@ -606,8 +609,11 @@ const getDashboardProducts = async (): Promise<DashboardProductRow[]> => {
         price,
         currency,
         status,
-        cover_image_url,
-        created_at
+        created_at,
+        product_images (
+          id,
+          sort_order
+        )
       )
     `)
     .eq("owner_id", user.id)
@@ -619,6 +625,15 @@ const getDashboardProducts = async (): Promise<DashboardProductRow[]> => {
 
   return ((data as DashboardStoreProductsRow | null)?.products ?? [])
     .sort((left, right) => right.created_at.localeCompare(left.created_at));
+};
+
+const getDashboardProductImageId = (
+  product: DashboardProductRow | null | undefined,
+): string | null => {
+  const firstImage = [...(product?.product_images ?? [])]
+    .sort((left, right) => (left.sort_order ?? 0) - (right.sort_order ?? 0))[0];
+
+  return firstImage?.id ?? null;
 };
 
 const getDashboardSnapshot = async (): Promise<DashboardSnapshot> => {
@@ -1164,8 +1179,7 @@ export const getTopSellingProducts = async (
           product?.currency ??
           item.currency,
         status: product?.status ?? null,
-        coverImageUrl:
-          product?.cover_image_url ?? null,
+        coverImageId: getDashboardProductImageId(product),
       };
     });
 };
@@ -1427,7 +1441,7 @@ export const getDashboardData = async (
     }
   }
 
-  let topProducts = Array.from(
+  let topProducts: DashboardTopProduct[] = Array.from(
     productsMap.values()
   )
     .sort((a, b) => {
@@ -1438,7 +1452,7 @@ export const getDashboardData = async (
       return b.earnings - a.earnings;
     })
     .slice(0, 2)
-    .map((item): DashboardTopProduct => {
+    .map((item) => {
       const product =
         !item.id.startsWith("item:")
           ? snapshot.products.find(
@@ -1459,8 +1473,7 @@ export const getDashboardData = async (
           product?.currency ??
           item.currency,
         status: product?.status ?? null,
-        coverImageUrl:
-          product?.cover_image_url ?? null,
+        coverImageId: getDashboardProductImageId(product),
       };
     });
 
@@ -1471,7 +1484,7 @@ export const getDashboardData = async (
           safeNumber(b.price) - safeNumber(a.price)
       )
       .slice(0, 2)
-      .map((product): DashboardTopProduct => ({
+      .map((product) => ({
         id: product.id,
         name: product.name,
         price: safeNumber(product.price),
@@ -1479,7 +1492,7 @@ export const getDashboardData = async (
         earnings: 0,
         currency: product.currency ?? stats.currency,
         status: product.status,
-        coverImageUrl: product.cover_image_url,
+        coverImageId: getDashboardProductImageId(product),
       }));
   }
 

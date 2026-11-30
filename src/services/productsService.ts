@@ -132,26 +132,39 @@ const copyProductImage = async (
   const { data: sourceInfo, error: sourceInfoError } = await supabase.storage
     .from(sourceBucket)
     .info(storagePath);
-  if (sourceInfoError) {
-    throw new Error(`Unable to verify the source product image: ${sourceInfoError.message}`);
+  if (sourceInfoError || !sourceInfo) {
+    throw new Error(
+      `Unable to verify the source product image: ${sourceInfoError?.message ?? "No source object found."}`,
+    );
   }
 
   const { error: copyError } = await supabase.storage
     .from(sourceBucket)
     .copy(storagePath, storagePath, { destinationBucket });
+  if (copyError) {
+    throw new Error(`Unable to copy product image: ${copyError.message}`);
+  }
+
+  const removeFailedCopy = async (message: string): Promise<never> => {
+    const { error: cleanupError } = await supabase.storage
+      .from(destinationBucket)
+      .remove([storagePath]);
+    if (cleanupError) {
+      throw new Error(`${message} Cleanup also failed: ${cleanupError.message}`);
+    }
+    throw new Error(message);
+  };
 
   const { data: destinationInfo, error: destinationInfoError } = await supabase.storage
     .from(destinationBucket)
     .info(storagePath);
   if (destinationInfoError || !destinationInfo) {
-    throw new Error(
-      copyError
-        ? `Unable to copy product image: ${copyError.message}`
-        : `Product image copy could not be verified: ${destinationInfoError?.message ?? "No destination object found."}`,
+    return removeFailedCopy(
+      `Product image copy could not be verified: ${destinationInfoError?.message ?? "No destination object found."}`,
     );
   }
   if (destinationInfo.size !== sourceInfo.size) {
-    throw new Error("Product image copy size does not match the source.");
+    return removeFailedCopy("Product image copy size does not match the source.");
   }
 };
 
