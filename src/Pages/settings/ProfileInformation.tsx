@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
+import { getOwnedAvatarObjectPath } from "@/lib/avatarStorage";
 import { UserAuth } from "@/Context/Authcontext";
 import { useProfile } from "@/Context/useProfile";
 
@@ -264,7 +265,7 @@ const ProfileStoreSettings = () => {
           filePath,
           file,
           {
-            upsert: true,
+            upsert: false,
             contentType: file.type,
           },
         );
@@ -371,6 +372,15 @@ const ProfileStoreSettings = () => {
       setSaveSuccess(false);
       setSaveError("");
 
+      const previousAvatarPath = getOwnedAvatarObjectPath(
+        profile?.avatar_url || "",
+        session.user.id,
+      );
+      const nextAvatarPath = getOwnedAvatarObjectPath(
+        avatarUrl.trim(),
+        session.user.id,
+      );
+
       const {
         error: updateError,
       } = await supabase
@@ -404,6 +414,25 @@ const ProfileStoreSettings = () => {
 
       if (updateError) {
         throw updateError;
+      }
+
+      if (
+        previousAvatarPath &&
+        nextAvatarPath &&
+        previousAvatarPath !== nextAvatarPath
+      ) {
+        const { data: deletedAvatars, error: deleteAvatarError } = await supabase.storage
+          .from("avatars")
+          .remove([previousAvatarPath]);
+
+        if (deleteAvatarError || deletedAvatars.length === 0) {
+          setSaveError(
+            `Profile saved, but the previous avatar could not be deleted: ${
+              deleteAvatarError?.message ??
+              "Storage removed no object. Check the avatars bucket SELECT and DELETE policies."
+            }`,
+          );
+        }
       }
 
       localStorage.setItem(
