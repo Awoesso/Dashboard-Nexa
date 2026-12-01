@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
+    "test:products-new-render": "node scripts/test-products-new-render.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

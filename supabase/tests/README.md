@@ -3,6 +3,9 @@
 Ces tests ne ciblent que la stack locale et utilisent exclusivement des données
 fictives. Ne passez pas `--remote` à Supabase CLI.
 
+Le test SSR ciblé du rendu de création produit se lance avec
+`npm run test:products-new-render`.
+
 1. Démarrer la stack: `npx supabase start`
 2. Vérifier les deux projets TypeScript et ESLint: `npm run typecheck` et
    `npm run lint`.

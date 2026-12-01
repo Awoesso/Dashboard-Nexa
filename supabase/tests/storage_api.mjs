@@ -42,7 +42,20 @@ async function createActor(label) {
   if (error || !data.session) {
     throw new Error(`Local sign-in (${label}) failed: ${error?.message ?? "No session"}`);
   }
-  return clientFor(anonKey, data.session.access_token);
+  const actor = clientFor(anonKey, data.session.access_token);
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const { data: store, error: storeError } = await actor
+      .from("stores")
+      .select("id")
+      .eq("owner_id", created.user.id)
+      .maybeSingle();
+    if (storeError) {
+      throw new Error(`Local store onboarding (${label}) failed: ${storeError.message}`);
+    }
+    if (store) return actor;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error(`Local store onboarding (${label}) did not finish.`);
 }
 
 const expectError = async (label, action, matcher = null) => {
@@ -344,10 +357,63 @@ async function main() {
 
   const avatar = stored.get("avatars");
   if (avatar) {
+    await expectError(
+      "avatars: upsert=true refuse le remplacement",
+      () => merchantA.storage.from("avatars").upload(
+        avatar.path,
+        new Blob([new Uint8Array([1, 2, 3])], { type: "image/png" }),
+        { contentType: "image/png", upsert: true },
+      ),
+    );
+    const secondAvatarPath =
+      `${authA.user.id}/avatar-${randomUUID()}.png`;
+    const secondAvatar = await expectSuccess(
+      "avatars: second INSERT propriétaire avec upsert=false",
+      () => merchantA.storage.from("avatars").upload(
+        secondAvatarPath,
+        new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], { type: "image/png" }),
+        { contentType: "image/png", upsert: false },
+      ),
+    );
+    const avatarList = await merchantB.storage
+      .from("avatars")
+      .list(authA.user.id);
+    record(
+      "avatars: marchand B ne peut pas lister les objets du dossier A",
+      Boolean(avatarList.error) || (avatarList.data?.length ?? 0) === 0,
+      avatarList.error?.message ?? `objets listés=${avatarList.data?.length ?? 0}`,
+    );
+    await expectError(
+      "avatars: chemin vers le dossier B refusé",
+      () => merchantA.storage.from("avatars").upload(
+        `${authB.user.id}/avatar-${randomUUID()}.png`,
+        new Blob([new Uint8Array([1, 2, 3])], { type: "image/png" }),
+        { contentType: "image/png", upsert: false },
+      ),
+    );
     await expectSuccess(
       "avatars public: lecture anonyme d’une URL publique",
       () => anon.storage.from("avatars").download(avatar.path),
     );
+    if (secondAvatar) {
+      const publicAvatarUrl = anon.storage
+        .from("avatars")
+        .getPublicUrl(secondAvatarPath).data.publicUrl;
+      try {
+        const response = await fetch(publicAvatarUrl);
+        record(
+          "avatars public: lecture anonyme par URL publique après second envoi",
+          response.ok,
+          `HTTP ${response.status}`,
+        );
+      } catch (error) {
+        record(
+          "avatars public: lecture anonyme par URL publique après second envoi",
+          false,
+          error instanceof Error ? error.message : String(error),
+        );
+      }
+    }
     await expectError(
       "avatars: marchand B ne peut pas téléverser dans le dossier A",
       () => merchantB.storage.from("avatars").upload(
@@ -372,10 +438,11 @@ async function main() {
       ),
     );
     const ownAvatarRemove = await merchantA.storage.from("avatars").remove([avatar.path]);
+    const deletedAvatar = await merchantA.storage.from("avatars").download(avatar.path);
     record(
       "avatars: propriétaire DELETE",
-      !ownAvatarRemove.error,
-      ownAvatarRemove.error?.message ?? "suppression autorisée",
+      !ownAvatarRemove.error && Boolean(deletedAvatar.error) && !deletedAvatar.data,
+      ownAvatarRemove.error?.message ?? deletedAvatar.error?.message ?? "suppression autorisée",
     );
   }
 
