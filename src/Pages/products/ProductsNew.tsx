@@ -147,7 +147,9 @@ const ProductsNew = () => {
   const [loadFailure, setLoadFailure] =
     useState<{ productId: string; message: string } | null>(null);
   const loadError =
-    loadFailure?.productId === productId ? loadFailure.message : null;
+    loadFailure && loadFailure.productId === productId
+      ? loadFailure.message
+      : null;
   const isLoading =
     Boolean(productId && loadedProductId !== productId && !loadError);
 
