@@ -1,34 +1,29 @@
 # React + TypeScript + Vite
 
-## Supabase Auth Setup
+## Supabase local development
 
-Apply the migrations in order with `supabase db push`. The onboarding migration expects the existing `stores` and `store_settings` tables; it creates profiles for new users and initializes a store and store settings in the same database transaction. Account deletion archives the store and preserves order/product history.
+Only migrations in `supabase/migrations/` are active; `supabase/migrations_archive/`
+is historical and is not applied. Start the local stack with `npx supabase start`
+and rebuild its local database with `npx supabase db reset`. In CLI 3.4.0,
+database commands target the local stack by default; remote access requires an
+explicit `--remote` flag. The reset deletes local database data.
 
-The product inventory migration adds `product_type`, `track_inventory`, and non-negative integer stock to products, and configures owner-scoped product-image access. Existing products start with inventory tracking disabled; enable it in the product form to begin enforcing quantities. New physical products track inventory by default. Stock is deducted atomically when a store order is confirmed, restored when it is cancelled before shipping, and restored on the `returned` status after the seller confirms receipt. Returns currently apply to the full store order, not individual lines.
+Local Auth emails are delivered to Inbucket and use the versioned confirmation
+template at `supabase/templates/confirmation.html`. No Resend SMTP configuration
+is used by local Auth. Configure SMTP separately in the hosted project's Auth
+settings; never put SMTP credentials in this repository or a `VITE_` variable.
 
-The product details migration adds persistence for brand, SKU, shipping weight and dimensions, options, and private digital-file metadata/storage. Existing products retain empty values for these optional fields. Digital files are accessible to their store owner; customer delivery/download after purchase is not implemented yet. Editing a product does not overwrite its stock quantity unless the seller explicitly changes that field.
+Run `npm run typecheck` to check both TypeScript projects and `npm run lint` for
+ESLint.
 
-### Supabase Auth emails (Resend SMTP)
+## Staging and production
 
-Signup confirmation and password recovery are sent by Supabase Auth, not by an Edge Function. In the hosted Supabase Dashboard, open **Authentication → SMTP Settings**, enable custom SMTP, then set:
-
-- Host: `smtp.resend.com`
-- Port: `465` (implicit TLS) or `587` (STARTTLS)
-- Username: `resend`
-- Password: your Resend API key
-- Sender: an address on a domain verified in Resend
-
-The same SMTP values are available for local Supabase through `supabase/config.toml`; provide `RESEND_API_KEY` and the plain sender address as `RESEND_AUTH_FROM_EMAIL` in the local environment. Never put either value in a `VITE_` variable or commit it.
-
-In Supabase Auth settings:
-
-- Configure the signup email template to display `{{ .Token }}` so users receive the six-digit code used by `/signup`.
-- Keep the password recovery template's `{{ .ConfirmationURL }}` link so it returns through `/reset-password`.
-- Set an appropriate short OTP expiry and add the deployed app URL plus `/reset-password` and `/dashboard/settings` to the redirect URL allowlist.
-- Enable Google and configure its provider callback URL in the provider console. Disable GitHub as an auth provider in Supabase if it was previously enabled.
-- Configure Supabase Auth's server-side rate limits and password-strength requirements for the project. The application's in-memory rate limiter is only a user-interface safeguard and can be bypassed; it is not a security boundary.
-- Enable secure email changes to require confirmation at both the old and new email addresses.
-- Enable TOTP MFA if users should be able to activate authenticator-app verification from Security settings.
+Keep local, staging, and production Supabase projects separate. Review each
+forward-only migration and its local tests before preparing a staging release;
+apply it to staging only through the approved release process, then verify the
+application and database there. Promote the same reviewed migration set to
+production only after staging sign-off and backup/rollback review. Never use a
+local reset against staging or production.
 
 ### Transactional and custom emails (Resend API)
 
@@ -42,12 +37,21 @@ Configure these Edge Function secrets in the Supabase Dashboard (or with `supaba
 
 The notification migration also reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `RESEND_WEBHOOK_SECRET` from Supabase Vault. Store the project URL, publishable key, and the same webhook secret there; retain the existing URL and publishable-key secrets used by Push notifications. Edge Functions receive `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from Supabase automatically. Do not expose the Resend API key, webhook secret, or service-role key to the browser.
 
-Configure the Edge Function secrets and Vault values first. Deploy the function before applying the migration so the database trigger never points at a missing endpoint:
+Configure the Edge Function secrets and Vault values in the target hosted
+project first. These commands are only for an explicitly selected hosted release,
+not local Auth/database setup. Deploy the function before applying its migration
+so the database trigger never points at a missing endpoint:
 
 ```sh
-supabase functions deploy send-notification-email
-supabase functions deploy delete-account
-supabase db push
+# Staging, after review and approval
+supabase functions deploy send-notification-email --remote=STAGING_PROJECT_REF
+supabase functions deploy delete-account --remote=STAGING_PROJECT_REF
+supabase db push --remote=STAGING_PROJECT_REF
+
+# Production, only after staging sign-off
+supabase functions deploy send-notification-email --remote=PRODUCTION_PROJECT_REF
+supabase functions deploy delete-account --remote=PRODUCTION_PROJECT_REF
+supabase db push --remote=PRODUCTION_PROJECT_REF
 ```
 
 Order-email delivery is asynchronous and does not roll back an order or its in-app notification if Resend is unavailable. The account-deletion email is best-effort; deletion still succeeds if Resend is not configured.

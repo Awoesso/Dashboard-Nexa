@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    visualizer({ open: true, filename: "bundle-analysis.html" }),
+    visualizer({ open: false, filename: "stats/bundle-analysis.html" }),
   ],
   build: {
     rolldownOptions: {

@@ -41,11 +41,23 @@ interface MarketplaceProductRecord {
   price: number | string | null;
   compare_price: number | string | null;
   currency: string | null;
-  status: MarketplaceProductStatus | null;
+  status: string | null;
   view_count: number | string | null;
   created_at: string;
   product_images?: MarketplaceProductImageRecord[] | null;
 }
+
+const normalizeMarketplaceProductStatus = (
+  status: string | null,
+): MarketplaceProductStatus => {
+  if (status === "draft" || status === "published" || status === "archived") {
+    return status;
+  }
+  if (status === null) {
+    return "draft";
+  }
+  throw new Error(`Unsupported marketplace product status: ${status}`);
+};
 
 /* =========================================================
    IMAGE URL
@@ -104,8 +116,7 @@ const mapProduct = async (
     currency:
       product.currency || "XOF",
 
-    status:
-      product.status || "draft",
+    status: normalizeMarketplaceProductStatus(product.status),
 
     sales_count:
       deliveredSales,
@@ -118,6 +129,7 @@ const mapProduct = async (
     created_at:
       product.created_at,
   };
+
 };
 
 

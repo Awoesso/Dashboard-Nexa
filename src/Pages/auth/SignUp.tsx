@@ -134,9 +134,7 @@ const SignUp = () => {
       if (!result?.success) {
         setError({
           title: "Création du compte impossible",
-          message: result?.error
-            ? `Supabase : ${result.error}`
-            : "Nous ne pouvons pas créer votre compte pour le moment. Veuillez réessayer dans quelques instants.",
+          message: "Nous ne pouvons pas créer ce compte. Vérifiez les informations saisies ou réessayez plus tard.",
         });
         return;
       }

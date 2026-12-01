@@ -124,6 +124,24 @@ const getImageBucketForStatus = (
 ): ProductImageBucket =>
   status === "published" ? IMAGE_BUCKET : DRAFT_IMAGE_BUCKET;
 
+const normalizeProductStatus = (
+  status: string,
+): NonNullable<CreateProductData["status"]> => {
+  if (status === "draft" || status === "published" || status === "archived") {
+    return status;
+  }
+  throw new Error(`Unsupported product status: ${status}`);
+};
+
+const normalizeProductType = (
+  productType: string,
+): NonNullable<CreateProductData["product_type"]> => {
+  if (productType === "physical" || productType === "digital") {
+    return productType;
+  }
+  throw new Error(`Unsupported product type: ${productType}`);
+};
+
 const copyProductImage = async (
   storagePath: string,
   sourceBucket: ProductImageBucket,
@@ -553,8 +571,8 @@ export const getProductForEdit = async (
     options: normalizeProductOptions(data.options),
     digital_file: digitalFile,
     currency: data.currency || "XOF",
-    status: data.status,
-    product_type: data.product_type ?? "physical",
+    status: normalizeProductStatus(data.status),
+    product_type: normalizeProductType(data.product_type),
     track_inventory: data.track_inventory ?? false,
     stock_quantity: data.stock_quantity ?? 0,
     images,
@@ -759,7 +777,7 @@ export const updateProductWithAssets = async (
   }
 
   const targetImageBucket = getImageBucketForStatus(
-    product.status ?? existingProduct.status,
+    product.status ?? normalizeProductStatus(existingProduct.status),
   );
   const keptImages = (currentImages ?? []).filter((image) =>
     requestedPaths.includes(image.storage_path),

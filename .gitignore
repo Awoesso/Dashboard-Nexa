@@ -13,6 +13,8 @@ dist/
 dist-ssr/
 .next/
 .turbo/
+stats/
+bundle-analysis.html
 
 # Supabase production exports and local state
 supabase/baseline_prod_schema.sql
