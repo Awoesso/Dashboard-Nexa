@@ -6,6 +6,7 @@ import DocPerformance from "./DOCPERFORMANCE";
 import DashWallet from "./DahWallet";
 import RecentActivities from "./RecentActivities";
 import { useProfile } from "@/Context/useProfile";
+import Button from "@/components/ui/Button";
 
 const DashChart = lazy(() => import("./DashChart"));
 
@@ -220,16 +221,17 @@ const Dashboard = () => {
           <p className="mt-1 text-xs text-gray-500">
             {profileError ?? dashboardError}
           </p>
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={() => {
               void refreshProfile();
               void refreshDashboard();
             }}
-            className="mt-4 rounded-lg bg-blue-600 px-3 py-2 text-xs font-medium text-white hover:bg-blue-700"
+            className="mt-4!"
           >
             Réessayer
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -253,17 +255,17 @@ const Dashboard = () => {
           <p className="app-page-description text-gray-500">
             {currentMessage.subtitle}
           </p>
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={() =>
               setMessageIndex((index) => (index + 1) % WELCOME_MESSAGES.length)
             }
             aria-label="Afficher un autre message de bienvenue"
-            className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-medium text-blue-700 transition-colors hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
           >
             <RotateCw size={12} />
             Changer
-          </button>
+          </Button>
         </div>
       </section>
 

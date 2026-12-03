@@ -8,6 +8,7 @@ import {
   ShoppingCart,
 } from "lucide-react";
 import usePushNotifications from "@/hooks/usePushNotifications";
+import Button from "@/components/ui/Button";
 
 type NotificationPreferences = {
   orders: boolean;
@@ -239,29 +240,11 @@ const NotificationSettings = () => {
       ===================================================== */}
 
       <div className="mt-5! flex! justify-end!">
-        <button
+        <Button
+          variant="primary"
           type="button"
           onClick={handleSave}
-          className="
-            inline-flex!
-            h-10!
-            w-full!
-            items-center!
-            justify-center!
-            gap-1.5!
-            rounded-xl!
-            bg-blue-600!
-            px-4!
-            text-[10px]!
-            font-semibold!
-            text-white!
-            transition-all!
-            duration-150!
-            hover:bg-blue-700!
-            active:scale-[0.99]!
-            sm:w-auto!
-            sm:text-[11px]!
-          "
+          className="w-full! sm:w-auto!"
         >
           <Check
             size={13}
@@ -269,7 +252,7 @@ const NotificationSettings = () => {
           />
 
           Save preferences
-        </button>
+        </Button>
       </div>
     </section>
   );

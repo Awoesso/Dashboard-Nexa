@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Home } from "lucide-react";
+import Button from "@/components/ui/Button";
 const NotFound = () => {
   const navigate = useNavigate();
   return (
@@ -31,14 +32,13 @@ const NotFound = () => {
         {/* Actions */}{" "}
         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           {" "}
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={() => navigate(-1)}
-            className=" inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] "
           >
             {" "}
             <ArrowLeft size={16} strokeWidth={2} /> Retour{" "}
-          </button>{" "}
+          </Button>{" "}
           <Link
             to="/dashboard"
             className=" inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm  text-white! transition hover:bg-slate-800 active:scale-[0.98] "

@@ -1,6 +1,9 @@
 import {
   Hash,
 } from "lucide-react";
+import {
+  formControlClassName,
+} from "@/components/ui/formControlStyles";
 
 import type {
   ProductFormData,
@@ -22,6 +25,7 @@ const ProductInventorySkeleton = () => {
       className="
         overflow-hidden!
         rounded-2xl!
+        app-form-squircle
         border!
         border-gray-200!
         bg-white!
@@ -66,6 +70,7 @@ const ProductInventory = ({
       className="
         overflow-hidden!
         rounded-2xl!
+        app-form-squircle
         border!
         border-gray-200!
         bg-white!
@@ -341,41 +346,26 @@ const Field = ({
           value={value}
           placeholder={placeholder}
           disabled={disabled}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
           onChange={(event) =>
             onChange(
               event.target.value,
             )
           }
           className={`
-            h-10!
-            w-full!
-            min-w-0!
-            rounded-lg!
-            border!
-            border-gray-200!
-            bg-white!
+            ${formControlClassName}
             ${
               icon
-                ? "pl-8! pr-3!"
-                : "px-3!"
+                ? "pl-8 pr-3"
+                : ""
             }
-            text-[11px]!
-            font-medium!
-            text-gray-900!
-            outline-none!
-            transition-all!
-            duration-150!
-            placeholder:text-gray-400!
-            focus:border-gray-300!                                            focus:ring-2!                                                             focus:ring-gray-900/5!
-            disabled:cursor-not-allowed!
-            disabled:bg-gray-50!
-            disabled:text-gray-400!
           `}
         />
       </div>
 
       {error && (
-        <p className="mt-1.5! text-[9px]! font-medium! text-red-500!">
+        <p id={`${id}-error`} className="mt-1.5! text-[9px]! font-medium! text-red-500!">
           {error}
         </p>
       )}

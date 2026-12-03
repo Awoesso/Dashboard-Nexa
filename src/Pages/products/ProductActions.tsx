@@ -6,6 +6,7 @@ import {
 import { Link } from "react-router-dom";
 
 import Button from "@/components/ui/Button";
+import Skeleton from "@/components/ui/Skeleton";
 
 interface Props {
   loading?: boolean;
@@ -28,8 +29,8 @@ const ProductActions = ({
     return (
       <section className="w-full! min-w-0! rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! sm:p-5!">
         <div className="animate-pulse! space-y-2.5!">
-          <div className="skeleton h-10! w-full! rounded-xl!" />
-          <div className="skeleton h-10! w-full! rounded-xl!" />
+          <Skeleton className="h-10! w-full! rounded-xl!" />
+          <Skeleton className="h-10! w-full! rounded-xl!" />
         </div>
       </section>
     );
@@ -41,10 +42,11 @@ const ProductActions = ({
         {/* REVIEW */}
 
         <Button
+          variant="primary"
           type="button"
           disabled={isCreating}
           onClick={onReview}
-          className="inline-flex! h-10! w-full! items-center! justify-center! gap-2! rounded-xl! text-[11px]! font-semibold! transition-all! duration-150! active:scale-[0.99]!"
+          className="w-full!"
         >
           {isCreating ? (
             <Loader2

@@ -9,6 +9,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
     "test:products-new-render": "node scripts/test-products-new-render.mjs",
+    "test:product-images": "node scripts/test-product-images.mjs",
+    "test:realtime-strictmode": "node scripts/test-realtime-strictmode.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

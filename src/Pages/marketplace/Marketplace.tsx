@@ -12,7 +12,6 @@ import MarketplaceList from "./MarketplaceList";
 import MarketplaceEmptyState from "./MarketplaceEmptyState";
 import MarketplaceErrorState from "./MarketplaceErrorState";
 import ProductDeleteModal from "./ProductDeleteModal";
-import { supabase } from "@/lib/supabase";
 
 import type {
   MarketplaceProduct,
@@ -21,6 +20,7 @@ import type {
 import {
   deleteMarketplaceProduct,
   getMarketplaceProducts,
+  subscribeToMarketplaceSales,
 } from "./marketplace.service";
 
 /* =========================================================
@@ -129,34 +129,14 @@ const Marketplace = () => {
       }, 250);
     };
 
-    const channel = supabase
-      .channel("marketplace-delivered-sales")
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "orders",
-        },
-        scheduleRefresh,
-      )
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "order_items",
-        },
-        scheduleRefresh,
-      )
-      .subscribe();
+    const unsubscribe = subscribeToMarketplaceSales(scheduleRefresh);
 
     return () => {
       if (refreshTimer) {
         clearTimeout(refreshTimer);
       }
 
-      void supabase.removeChannel(channel);
+      unsubscribe();
     };
   }, [loadProducts]);
 

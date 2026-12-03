@@ -7,6 +7,7 @@ import {
 import {
   useEffect,
 } from "react";
+import Button from "@/components/ui/Button";
 
 interface ProductDeleteModalProps {
   productName: string;
@@ -71,6 +72,7 @@ const ProductDeleteModal = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="delete-product-title"
+      aria-describedby="delete-product-description"
     >
       {/* BACKDROP */}
 
@@ -116,7 +118,10 @@ const ProductDeleteModal = ({
                 Supprimer le produit
               </h2>
 
-              <p className="mt-1! text-[10px]! font-medium! leading-relaxed! text-gray-500! sm:text-[11px]!">
+              <p
+                id="delete-product-description"
+                className="mt-1! text-[10px]! font-medium! leading-relaxed! text-gray-500! sm:text-[11px]!"
+              >
                 Cette action est irréversible.
               </p>
             </div>
@@ -199,69 +204,21 @@ const ProductDeleteModal = ({
             sm:p-5!
           "
         >
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={onClose}
-            disabled={
-              isDeleting
-            }
-            className="
-              inline-flex!
-              h-10!
-              w-full!
-              items-center!
-              justify-center!
-              rounded-full!
-              border!
-              border-gray-200!
-              bg-white!
-              px-4!
-              text-[10px]!
-              font-semibold!
-              text-gray-600!
-              transition!
-              duration-150!
-              hover:border-gray-300!
-              hover:bg-gray-50!
-              hover:text-gray-900!
-              active:scale-[0.99]!
-              disabled:cursor-not-allowed!
-              disabled:opacity-50!
-              sm:w-auto!
-              sm:text-[11px]!
-            "
+            disabled={isDeleting}
+            className="w-full! sm:w-auto!"
           >
             Annuler
-          </button>
+          </Button>
 
-          <button
+          <Button
+            variant="danger"
             type="button"
             onClick={onConfirm}
-            disabled={
-              isDeleting
-            }
-            className="
-              inline-flex!
-              h-10!
-              w-full!
-              items-center!
-              justify-center!
-              gap-1.5!
-              rounded-full!
-              bg-red-600!
-              px-4!
-              text-[10px]!
-              font-semibold!
-              text-white!
-              transition!
-              duration-150!
-              hover:bg-red-700!
-              active:scale-[0.99]!
-              disabled:cursor-not-allowed!
-              disabled:opacity-60!
-              sm:w-auto!
-              sm:text-[11px]!
-            "
+            disabled={isDeleting}
+            className="w-full! sm:w-auto!"
           >
             {isDeleting ? (
               <>
@@ -283,7 +240,7 @@ const ProductDeleteModal = ({
                 Supprimer le produit
               </>
             )}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

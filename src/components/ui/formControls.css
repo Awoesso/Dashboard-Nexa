@@ -1,0 +1,5 @@
+@supports (corner-shape: squircle) {
+  .app-form-squircle {
+    corner-shape: squircle;
+  }
+}

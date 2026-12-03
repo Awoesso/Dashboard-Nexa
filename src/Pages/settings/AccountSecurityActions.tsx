@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { UserAuth } from "@/Context/Authcontext";
 import { supabase } from "@/lib/supabase";
+import Button from "@/components/ui/Button";
+import { formControlClassName } from "@/components/ui/formControlStyles";
 
-const inputClass = "mt-1 h-10 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10";
-const actionClass = "mt-3 h-9 rounded-lg border border-gray-200 bg-white px-3 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50";
+const inputClass = `${formControlClassName} mt-1`;
 
 const AccountSecurityActions = () => {
   const navigate = useNavigate();
@@ -160,16 +161,16 @@ const AccountSecurityActions = () => {
           <form onSubmit={changeEmail}>
             <label htmlFor="account-new-email" className="mt-3 block text-[10px] font-medium text-gray-700">Nouvelle adresse</label>
             <input id="account-new-email" type="email" autoComplete="email" required value={newEmail} onChange={(event) => setNewEmail(event.target.value)} className={inputClass} />
-            <button type="submit" disabled={busy || !newEmail.trim()} className={actionClass}>Demander le changement</button>
+            <Button variant="secondary" type="submit" disabled={busy || !newEmail.trim()} className="mt-3!">Demander le changement</Button>
           </form>
         </div>
         <div>
           <h3 className="text-xs font-semibold text-gray-900">Authentification à deux facteurs</h3>
           <p className="mt-1 text-[10px] leading-4 text-gray-500">Protégez votre compte à l’aide d’une application compatible avec le protocole TOTP.</p>
           {factors.length ? (
-            factors.map((factor) => <div key={factor.id} className="mt-2 flex items-center justify-between gap-2 text-xs"><span>{factor.friendly_name || "Application TOTP"}</span><button type="button" disabled={busy} onClick={() => void removeTotp(factor.id)} className="text-red-700 underline">Désactiver</button></div>)
+            factors.map((factor) => <div key={factor.id} className="mt-2 flex items-center justify-between gap-2 text-xs"><span>{factor.friendly_name || "Application TOTP"}</span><Button variant="danger" type="button" disabled={busy} onClick={() => void removeTotp(factor.id)}>Désactiver</Button></div>)
           ) : (
-            <button type="button" disabled={busy || Boolean(factorId)} onClick={() => void startTotp()} className={actionClass}>Configurer TOTP</button>
+            <Button variant="secondary" type="button" disabled={busy || Boolean(factorId)} onClick={() => void startTotp()} className="mt-3!">Configurer TOTP</Button>
           )}
           {qrCode && (
             <form onSubmit={verifyTotp} className="mt-3 space-y-2">
@@ -177,7 +178,7 @@ const AccountSecurityActions = () => {
               <p className="break-all text-[10px] text-gray-600">Clé manuelle : {secret}</p>
               <label htmlFor="totp-code" className="block text-[10px] font-medium">Code de l’application</label>
               <input id="totp-code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))} className={inputClass} />
-              <button type="submit" disabled={busy || otp.length !== 6} className={actionClass}>Vérifier et activer</button>
+              <Button variant="primary" type="submit" disabled={busy || otp.length !== 6} className="mt-3!">Vérifier et activer</Button>
             </form>
           )}
         </div>
@@ -186,7 +187,7 @@ const AccountSecurityActions = () => {
       <section>
         <h3 className="text-xs font-semibold text-gray-900">Sessions actives</h3>
         <p className="mt-1 text-[10px] leading-4 text-gray-500">La liste détaillée des appareils n’est pas disponible ici. Vous pouvez toutefois révoquer toutes les autres sessions.</p>
-        <button type="button" disabled={busy} onClick={() => void revokeOtherSessions()} className={actionClass}>Déconnecter les autres appareils</button>
+        <Button variant="secondary" type="button" disabled={busy} onClick={() => void revokeOtherSessions()} className="mt-3!">Déconnecter les autres appareils</Button>
       </section>
 
       {(error || message) && <p role={error ? "alert" : "status"} className={`text-xs ${error ? "text-red-700" : "text-green-700"}`}>{error || message}</p>}
@@ -197,7 +198,7 @@ const AccountSecurityActions = () => {
         <form onSubmit={deleteAccount} className="mt-3 max-w-md">
           <label htmlFor="delete-confirmation" className="block text-[10px] font-medium text-gray-700">Pour confirmer, veuillez saisir SUPPRIMER MON COMPTE</label>
           <input id="delete-confirmation" required value={confirmation} onChange={(event) => setConfirmation(event.target.value)} className={inputClass} />
-          <button type="submit" disabled={busy || confirmation !== "SUPPRIMER MON COMPTE"} className="mt-3 h-9 rounded-lg bg-red-700 px-3 text-xs font-semibold text-white disabled:opacity-50">Supprimer mon compte</button>
+          <Button variant="danger" type="submit" disabled={busy || confirmation !== "SUPPRIMER MON COMPTE"} className="mt-3!">Supprimer mon compte</Button>
         </form>
       </section>
     </div>

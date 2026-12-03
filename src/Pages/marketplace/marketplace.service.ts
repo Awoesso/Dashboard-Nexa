@@ -232,6 +232,36 @@ export const getMarketplaceProducts =
     ));
   };
 
+export const subscribeToMarketplaceSales = (
+  onChange: () => void,
+): (() => void) => {
+  const channel = supabase
+    .channel(`marketplace-delivered-sales-${crypto.randomUUID()}`)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "orders",
+      },
+      onChange,
+    )
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "order_items",
+      },
+      onChange,
+    )
+    .subscribe();
+
+  return () => {
+    void supabase.removeChannel(channel);
+  };
+};
+
 /* =========================================================
    GET PRODUCT BY ID
 ========================================================= */

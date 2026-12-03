@@ -3,6 +3,7 @@ import {
   RotateCcw,
   SearchX,
 } from "lucide-react";
+import Button from "@/components/ui/Button";
 
 type MarketplaceEmptyStateProps = {
   hasFilters?: boolean;
@@ -85,31 +86,11 @@ const MarketplaceEmptyState = ({
 
         {hasFilters &&
           onClearFilters && (
-            <button
+            <Button
+              variant="secondary"
               type="button"
               onClick={onClearFilters}
-              className="
-                mt-4!
-                inline-flex!
-                h-9!
-                items-center!
-                justify-center!
-                gap-1.5!
-                rounded-lg!
-                border!
-                border-gray-200!
-                bg-white!
-                px-3!
-                text-[10px]!
-                font-semibold!
-                text-gray-600!
-                transition-all!
-                duration-150!
-                hover:border-gray-300!
-                hover:bg-gray-50!
-                hover:text-gray-900!
-                active:scale-[0.99]!
-              "
+              className="mt-4!"
             >
               <RotateCcw
                 size={12}
@@ -117,7 +98,7 @@ const MarketplaceEmptyState = ({
               />
 
               Effacer la recherche
-            </button>
+            </Button>
           )}
       </div>
     </div>

@@ -7,6 +7,9 @@ import {
   Tag,
   Truck,
 } from "lucide-react";
+import { formSurfaceClassName } from "@/components/ui/formControlStyles";
+
+import { MAX_PRODUCT_IMAGES } from "@/lib/productImageUtils";
 
 import type {
   ProductFormData,
@@ -159,13 +162,11 @@ const ProductPreview = ({
     form.height.trim();
 
   return (
-    <section className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
+    <section className={`${formSurfaceClassName} rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!`}>
       {/* HEADER */}
       <div className="mb-4! flex! items-start! justify-between! gap-3!">
         <div className="min-w-0!">
-          <p className="text-[10px]! font-semibold! uppercase! tracking-[0.08em]! text-gray-400!">
-            Live preview
-          </p>
+         
 
           <h2 className="app-section-title mt-1! text-gray-900!">
             Product summary
@@ -410,7 +411,7 @@ const ProductPreview = ({
           label="Galerie"
         >
           <span className="text-[10px]! font-semibold! text-gray-700!">
-            {images.length} / 8
+            {images.length} / {MAX_PRODUCT_IMAGES}
           </span>
         </SummaryRow>
       </div>
@@ -534,7 +535,7 @@ const CompletionCheck = ({
 export const ProductPreviewSkeleton=
   () => {
     return (
-      <section className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
+      <section className={`${formSurfaceClassName} rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!`}>
         {/* HEADER */}
         <div className="mb-4! flex! items-start! justify-between! gap-3!">
           <div className="min-w-0!">

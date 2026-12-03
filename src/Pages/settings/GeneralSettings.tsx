@@ -13,9 +13,10 @@ import { supabase } from "@/lib/supabase";
 import { getOwnedAvatarObjectPath } from "@/lib/avatarStorage";
 import { UserAuth } from "@/Context/Authcontext";
 import { useProfile } from "@/Context/useProfile";
+import Button from "@/components/ui/Button";
+import { formControlClassName } from "@/components/ui/formControlStyles";
 
-const inputClass =
-  "h-10! w-full! min-w-0! rounded-lg! border! border-gray-200! bg-[#fafafa]! px-3! text-xs! font-medium! text-gray-900! outline-none! transition-all! duration-150! placeholder:text-gray-400! focus:border-blue-500! focus:bg-white! focus:ring-2! focus:ring-blue-500/10! disabled:cursor-not-allowed! disabled:opacity-60!";
+const inputClass = formControlClassName;
 
 const GeneralSettings = () => {
   const { session } = UserAuth();
@@ -435,33 +436,12 @@ const GeneralSettings = () => {
                   JPG, PNG, WEBP ou GIF · 5 Mo maximum
                 </p>
 
-                <button
+                <Button
+                  variant="secondary"
                   type="button"
                   onClick={handleAvatarButtonClick}
                   disabled={isUploading || isSaving}
-                  className="
-                    mt-1.5!
-                    inline-flex!
-                    h-8!
-                    items-center!
-                    gap-1.5!
-                    rounded-lg!
-                    border!
-                    border-gray-200!
-                    bg-white!
-                    px-3!
-                    text-[10px]!
-                    font-semibold!
-                    text-gray-600!
-                    transition-all!
-                    duration-150!
-                    hover:border-gray-300!
-                    hover:bg-gray-50!
-                    hover:text-gray-900!
-                    active:scale-[0.99]!
-                    disabled:cursor-not-allowed!
-                    disabled:opacity-50!
-                  "
+                  className="mt-1.5!"
                 >
                   {isUploading ? (
                     <Loader2
@@ -477,7 +457,7 @@ const GeneralSettings = () => {
                   {isUploading
                     ? "Envoi en cours…"
                     : "Modifier la photo"}
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -632,34 +612,10 @@ const GeneralSettings = () => {
       ===================================================== */}
 
       <div className="mt-5! flex! flex-col-reverse! gap-2.5! border-t! border-gray-200! pt-4! sm:flex-row! sm:justify-end!">
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           onClick={handleReset}
           disabled={isSaving || isUploading}
-          className="
-            inline-flex!
-            h-10!
-            items-center!
-            justify-center!
-            gap-1.5!
-            rounded-lg!
-            border!
-            border-gray-200!
-            bg-white!
-            px-4!
-            text-[10px]!
-            font-semibold!
-            text-gray-600!
-            transition-all!
-            duration-150!
-            hover:border-gray-300!
-            hover:bg-gray-50!
-            hover:text-gray-900!
-            active:scale-[0.99]!
-            disabled:cursor-not-allowed!
-            disabled:opacity-50!
-            sm:text-[11px]!
-          "
         >
           <RotateCcw
             size={13}
@@ -667,34 +623,15 @@ const GeneralSettings = () => {
           />
 
           Reset
-        </button>
+        </Button>
 
-        <button
+        <Button
+          variant="primary"
           type="button"
           onClick={handleSave}
           disabled={
             isSaving || isUploading
           }
-          className="
-            inline-flex!
-            h-10!
-            items-center!
-            justify-center!
-            gap-1.5!
-            rounded-lg!
-            bg-blue-600!
-            px-4!
-            text-[10px]!
-            font-semibold!
-            text-white!
-            transition-all!
-            duration-150!
-            hover:bg-blue-700!
-            active:scale-[0.99]!
-            disabled:cursor-not-allowed!
-            disabled:opacity-60!
-            sm:text-[11px]!
-          "
         >
           {isSaving ? (
             <>
@@ -713,7 +650,7 @@ const GeneralSettings = () => {
               Enregistrer les modifications
             </>
           )}
-        </button>
+        </Button>
       </div>
     </section>
   );

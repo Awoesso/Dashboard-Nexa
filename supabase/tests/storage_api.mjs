@@ -535,7 +535,16 @@ async function main() {
       for (const other of otherActors) {
         const otherClient = other.client.storage.from(bucket.name);
         const publicRead = () => otherClient.download(path);
-        if (isPublic) {
+        if (
+          bucket.name === "avatars" &&
+          owner.label === "marchand A" &&
+          other.label === "marchand B"
+        ) {
+          await expectError(
+            "avatars: marchand B ne peut pas lire A via l’API authentifiée",
+            publicRead,
+          );
+        } else if (isPublic) {
           await expectSuccess(`${bucket.name}: ${other.label} SELECT objet public`, publicRead);
         } else {
           await expectError(`${bucket.name}: ${other.label} SELECT privé de ${owner.label}`, publicRead);
@@ -561,7 +570,14 @@ async function main() {
 
     const anonPath = paths.get("marchand A");
     const anonRead = () => anon.storage.from(bucket.name).download(anonPath);
-    if (isPublic) {
+    if (bucket.name === "avatars") {
+      const anonymousList = await anon.storage.from("avatars").list(authA.user.id);
+      record(
+        "avatars: anonyme ne peut pas lister le dossier A",
+        Boolean(anonymousList.error) || (anonymousList.data?.length ?? 0) === 0,
+        anonymousList.error?.message ?? `objets listés=${anonymousList.data?.length ?? 0}`,
+      );
+    } else if (isPublic) {
       await expectSuccess(`${bucket.name}: anonyme SELECT objet public`, anonRead);
     } else {
       await expectError(`${bucket.name}: anonyme SELECT objet privé`, anonRead);

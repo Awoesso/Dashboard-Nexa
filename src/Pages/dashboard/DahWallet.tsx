@@ -10,6 +10,7 @@ import {
   getWalletSummary,
   type WalletSummary,
 } from "@/services/orders.service";
+import Button from "@/components/ui/Button";
 
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                    */
@@ -257,14 +258,15 @@ const DahWallet = () => {
           <ChevronRight size={16} />
         </Link>
         {error && (
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={retryWallet}
             disabled={loading}
-            className="mt-3 w-full text-center text-xs font-medium text-blue-700 underline disabled:cursor-wait disabled:opacity-60"
+            className="mt-3! w-full!"
           >
             {loading ? "Actualisation en cours…" : "Réessayer"}
-          </button>
+          </Button>
         )}
 
       </div>

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { UserAuth } from "@/Context/Authcontext";
 import { isStrongPassword, passwordPolicyMessage } from "@/lib/passwordPolicy";
+import Button from "@/components/ui/Button";
+import { formControlClassName } from "@/components/ui/formControlStyles";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -45,31 +47,35 @@ const ResetPassword = () => {
         <p className="mt-2 text-sm text-gray-600">{passwordPolicyMessage}</p>
         {error && <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <label htmlFor="new-password" className="block text-sm font-medium text-gray-800">Nouveau mot de passe</label>
-          <input
-            id="new-password"
-            type="password"
-            autoComplete="new-password"
-            minLength={8}
-            required
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            className="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10"
-          />
-          <label htmlFor="confirm-password" className="block text-sm font-medium text-gray-800">Confirmer le mot de passe</label>
-          <input
-            id="confirm-password"
-            type="password"
-            autoComplete="new-password"
-            minLength={8}
-            required
-            value={confirmation}
-            onChange={(event) => setConfirmation(event.target.value)}
-            className="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10"
-          />
-          <button type="submit" disabled={isSubmitting || authLoading} className="h-11 w-full rounded-lg bg-blue-900 px-4 text-sm font-semibold text-white disabled:opacity-60">
+          <div>
+            <label htmlFor="new-password" className="mb-1.5 block text-sm font-medium text-gray-800">Nouveau mot de passe</label>
+            <input
+              id="new-password"
+              type="password"
+              autoComplete="new-password"
+              minLength={8}
+              required
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              className={formControlClassName}
+            />
+          </div>
+          <div>
+            <label htmlFor="confirm-password" className="mb-1.5 block text-sm font-medium text-gray-800">Confirmer le mot de passe</label>
+            <input
+              id="confirm-password"
+              type="password"
+              autoComplete="new-password"
+              minLength={8}
+              required
+              value={confirmation}
+              onChange={(event) => setConfirmation(event.target.value)}
+              className={formControlClassName}
+            />
+          </div>
+          <Button variant="primary" type="submit" disabled={isSubmitting || authLoading} className="w-full!">
             {isSubmitting ? "Mise à jour..." : "Mettre à jour le mot de passe"}
-          </button>
+          </Button>
         </form>
         {!session && !authLoading && <Link to="/forgot-password" className="mt-5 inline-block text-sm font-medium text-blue-700 underline">Demander un nouveau lien</Link>}
       </section>

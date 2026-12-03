@@ -6,6 +6,8 @@ import {
 } from "lucide-react";
 
 import type { ProductFormData } from "@/Pages/products/ProductsNew";
+import Button from "@/components/ui/Button";
+import { formControlClassName } from "@/components/ui/formControlStyles";
 
 interface ProductOptionsProps {
   form: ProductFormData;
@@ -62,7 +64,7 @@ const ProductOptions = ({
   };
 
   return (
-    <section className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
+    <section className="app-form-squircle rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
       {/* HEADER */}
       <div className="flex! items-start! justify-between! gap-3!">
         <div className="flex! min-w-0! items-start! gap-3!">
@@ -153,13 +155,16 @@ const ProductOptions = ({
         <div className="mt-4! space-y-4!">
           {/* OPTION NAME */}
           <div>
-            <label className="mb-1.5! block! text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
+            <label htmlFor="product-option-name" className="mb-1.5! block! text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
               Nom de la déclinaison
             </label>
 
             <input
+              id="product-option-name"
               type="text"
               value={form.optionName}
+              aria-invalid={Boolean(errors.optionName)}
+              aria-describedby={errors.optionName ? "product-option-name-error" : undefined}
               onChange={(event) =>
                 updateForm(
                   "optionName",
@@ -167,29 +172,11 @@ const ProductOptions = ({
                 )
               }
               placeholder="Couleur"
-              className="
-                h-10!
-                w-full!
-                rounded-lg!
-                border!
-                border-gray-200!
-                bg-white!
-                px-3!
-                text-[12px]!
-                font-medium!
-                text-gray-900!
-                outline-none!
-                transition!
-                duration-150!
-                placeholder:text-gray-400!
-                focus:border-blue-500!
-                focus:ring-2!
-                focus:ring-blue-500/10!
-              "
+              className={formControlClassName}
             />
 
             {errors.optionName && (
-              <p className="mt-1.5! text-[10px]! font-medium! text-red-600!">
+              <p id="product-option-name-error" className="mt-1.5! text-[10px]! font-medium! text-red-600!">
                 {errors.optionName}
               </p>
             )}
@@ -198,9 +185,9 @@ const ProductOptions = ({
           {/* VALUES */}
           <div>
             <div className="mb-1.5! flex! items-center! justify-between! gap-2!">
-              <label className="text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
+              <span className="text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
                 Values
-              </label>
+              </span>
 
               <span className="text-[10px]! font-medium! text-gray-400!">
                 {form.optionValues.length}/10
@@ -214,9 +201,15 @@ const ProductOptions = ({
                     key={`option-${index}`}
                     className="flex! min-w-0! items-center! gap-2!"
                   >
+                    <label htmlFor={`product-option-value-${index}`} className="sr-only">
+                      Valeur {index + 1}
+                    </label>
                     <input
+                      id={`product-option-value-${index}`}
                       type="text"
                       value={value}
+                      aria-invalid={Boolean(errors.optionValues)}
+                      aria-describedby={errors.optionValues ? "product-option-values-error" : undefined}
                       onChange={(event) =>
                         handleOptionValueChange(
                           index,
@@ -224,26 +217,7 @@ const ProductOptions = ({
                         )
                       }
                       placeholder={`Value ${index + 1}`}
-                      className="
-                        h-10!
-                        min-w-0!
-                        flex-1!
-                        rounded-lg!
-                        border!
-                        border-gray-200!
-                        bg-white!
-                        px-3!
-                        text-[12px]!
-                        font-medium!
-                        text-gray-900!
-                        outline-none!
-                        transition!
-                        duration-150!
-                        placeholder:text-gray-400!
-                        focus:border-blue-500!
-                        focus:ring-2!
-                        focus:ring-blue-500/10!
-                      "
+                      className={`${formControlClassName} flex-1`}
                     />
 
                     <button
@@ -290,34 +264,19 @@ const ProductOptions = ({
             </div>
 
             {errors.optionValues && (
-              <p className="mt-1.5! text-[10px]! font-medium! text-red-600!">
+              <p id="product-option-values-error" className="mt-1.5! text-[10px]! font-medium! text-red-600!">
                 {errors.optionValues}
               </p>
             )}
 
-            <button
+            <Button
+              variant="secondary"
               type="button"
               onClick={handleAddValue}
               disabled={
                 form.optionValues.length >= 10
               }
-              className="
-                mt-2.5!
-                inline-flex!
-                items-center!
-                gap-1.5!
-                rounded-md!
-                px-2!
-                py-1.5!
-                text-[10px]!
-                font-semibold!
-                text-blue-600!
-                transition!
-                duration-150!
-                hover:bg-blue-50!
-                disabled:cursor-not-allowed!
-                disabled:opacity-40!
-              "
+              className="mt-2.5!"
             >
               <Plus
                 size={13}
@@ -325,7 +284,7 @@ const ProductOptions = ({
               />
 
               Add value
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -341,7 +300,7 @@ export default ProductOptions;
 
 export const ProductOptionsSkeleton = () => {
   return (
-    <section className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
+    <section className="app-form-squircle rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
       <div className="flex! items-start! gap-3!">
         <div className="skeleton! h-9! w-9! shrink-0! rounded-xl!" />
 

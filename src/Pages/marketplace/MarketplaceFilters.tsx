@@ -1,4 +1,5 @@
 import { Check, X } from "lucide-react";
+import Button from "@/components/ui/Button";
 
 export type MarketplaceFiltersState = {
   category: string;
@@ -54,20 +55,13 @@ const MarketplaceFilters = ({
         </div>
 
         {hasFilters && (
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={onClear}
-            className="
-              text-[9px]!
-              font-semibold!
-              text-gray-500!
-              transition-colors!
-              duration-150!
-              hover:text-gray-900!
-            "
           >
             Tout effacer
-          </button>
+          </Button>
         )}
       </div>
 
@@ -123,29 +117,15 @@ const MarketplaceFilters = ({
       {/* Mobile close */}
 
       {mobileOpen && (
-        <button
+        <Button
+          variant="primary"
           type="button"
           onClick={onCloseMobile}
-          className="
-            flex!
-            h-10!
-            w-full!
-            items-center!
-            justify-center!
-            gap-1.5!
-            rounded-lg!
-            bg-blue-600!
-            text-[10px]!
-            font-semibold!
-            text-white!
-            transition-colors!
-            duration-150!
-            hover:bg-blue-700!
-          "
+          className="w-full!"
         >
           <Check size={13} />
           Apply filters
-        </button>
+        </Button>
       )}
     </div>
   );

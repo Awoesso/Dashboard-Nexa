@@ -13,6 +13,7 @@ import {
   ShoppingBag,
   User,
 } from "lucide-react";
+import Button from "@/components/ui/Button";
 
 import {
   getOrderByStoreOrderId,
@@ -312,14 +313,14 @@ const OrderPage = () => {
     return (
       <section className="min-h-screen bg-[#fafafa] px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6">
         <div className="mx-auto max-w-2xl">
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={() => navigate(-1)}
-            className="mb-5 flex items-center gap-2 text-xs font-semibold text-gray-600 transition hover:text-gray-900"
+            className="mb-5!"
           >
             <ArrowLeft size={15} />
             Retour aux commandes
-          </button>
+          </Button>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center sm:p-8">
             <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-rose-50 text-rose-600">
@@ -335,22 +336,22 @@ const OrderPage = () => {
             </p>
 
             <div className="mt-5 flex flex-wrap justify-center gap-2">
-              <button
+              <Button
+                variant="primary"
                 type="button"
                 onClick={() => void loadOrder()}
-                className="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-gray-800"
               >
                 <RefreshCw size={14} />
                 Réessayer
-              </button>
+              </Button>
 
-              <button
+              <Button
+                variant="secondary"
                 type="button"
                 onClick={() => navigate(-1)}
-                className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50"
               >
                 Retour
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -409,15 +410,16 @@ const OrderPage = () => {
             </div>
           </div>
 
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={() => void loadOrder()}
             disabled={loading}
-            className="flex shrink-0 items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-2 text-[10px] font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50 sm:text-xs"
+            className="shrink-0!"
           >
             <RefreshCw size={13} />
             Actualiser
-          </button>
+          </Button>
         </header>
 
         {/* ---------------------------------------------------------------- */}
@@ -428,13 +430,14 @@ const OrderPage = () => {
           <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-700">
             <span className="min-w-0">{error}</span>
 
-            <button
+            <Button
+              variant="secondary"
               type="button"
               onClick={() => setError(null)}
-              className="shrink-0 font-semibold"
+              className="shrink-0!"
             >
               Fermer
-            </button>
+            </Button>
           </div>
         )}
 

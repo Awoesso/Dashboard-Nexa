@@ -2,6 +2,7 @@ import {
   AlertCircle,
   RotateCcw,
 } from "lucide-react";
+import Button from "@/components/ui/Button";
 
 type MarketplaceErrorStateProps = {
   message?: string;
@@ -72,31 +73,11 @@ const MarketplaceErrorState = ({
         </p>
 
         {onRetry && (
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={onRetry}
-            className="
-              mt-4!
-              inline-flex!
-              h-9!
-              items-center!
-              justify-center!
-              gap-1.5!
-              rounded-lg!
-              border!
-              border-gray-200!
-              bg-white!
-              px-3!
-              text-[10px]!
-              font-semibold!
-              text-gray-600!
-              transition-all!
-              duration-150!
-              hover:border-gray-300!
-              hover:bg-gray-50!
-              hover:text-gray-900!
-              active:scale-[0.99]!
-            "
+            className="mt-4!"
           >
             <RotateCcw
               size={12}
@@ -104,7 +85,7 @@ const MarketplaceErrorState = ({
             />
 
             Réessayer
-          </button>
+          </Button>
         )}
       </div>
     </div>

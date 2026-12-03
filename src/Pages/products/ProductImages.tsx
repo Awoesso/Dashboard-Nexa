@@ -10,10 +10,16 @@ import {
 } from "lucide-react";
 
 import type { ProductImage } from "@/Pages/products/ProductsNew";
+import {
+  MAX_PRODUCT_IMAGES,
+  selectProductImageFiles,
+} from "@/lib/productImageUtils";
+import Button from "@/components/ui/Button";
 
 interface ProductImagesProps {
   images: ProductImage[];
   fileInputRef: RefObject<HTMLInputElement>;
+  validationTargetRef: (element: HTMLElement | null) => void;
   errors: Record<string, string>;
   onChange: (
     images: ProductImage[],
@@ -21,43 +27,22 @@ interface ProductImagesProps {
   onError: (message: string | null) => void;
 }
 
-const MAX_IMAGES = 8;
-const MAX_IMAGE_SIZE = 3 * 1024 * 1024;
-const ALLOWED_IMAGE_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/gif",
-]);
-
 const ProductImages = ({
   images,
   fileInputRef,
+  validationTargetRef,
   errors,
   onChange,
   onError,
 }: ProductImagesProps) => {
   const addFiles = (files: File[]) => {
-    const remainingSlots =
-      MAX_IMAGES - images.length;
-
-    const invalidFiles = files.filter(
-      (file) =>
-        !ALLOWED_IMAGE_TYPES.has(file.type) ||
-        file.size > MAX_IMAGE_SIZE,
-    );
-    const validFiles = files.filter(
-      (file) =>
-        ALLOWED_IMAGE_TYPES.has(file.type) &&
-        file.size <= MAX_IMAGE_SIZE,
-    );
-    const selectedFiles = validFiles.slice(
-      0,
-      Math.max(remainingSlots, 0),
+    const selection = selectProductImageFiles(
+      images.length,
+      files,
     );
 
     const nextImages: ProductImage[] =
-      selectedFiles.map((file) => ({
+      selection.acceptedFiles.map((file) => ({
         id: `${Date.now()}-${Math.random()
           .toString(36)
           .slice(2)}`,
@@ -72,13 +57,7 @@ const ProductImages = ({
       ]);
     }
 
-    if (invalidFiles.length || validFiles.length > selectedFiles.length) {
-      onError(
-        `Images refusées : JPG, PNG, WEBP ou GIF, 3 Mio maximum et ${MAX_IMAGES} images au total.`,
-      );
-    } else {
-      onError(null);
-    }
+    onError(selection.error);
   };
 
   const handleFiles = (
@@ -134,12 +113,20 @@ const ProductImages = ({
   };
 
   return (
-    <section className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
+    <section
+      ref={validationTargetRef}
+      tabIndex={-1}
+      aria-labelledby="product-images-heading"
+      className="rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! focus:outline-none! focus:ring-2! focus:ring-blue-500/40! focus:ring-offset-2! sm:p-5!"
+    >
       {/* HEADER */}
       <div className="mb-4! flex! items-start! justify-between! gap-3!">
         <div className="flex! min-w-0! items-start! gap-3!">
           <div className="min-w-0!">
-            <h2 className="app-section-title text-gray-900!">
+            <h2
+              id="product-images-heading"
+              className="app-section-title text-gray-900!"
+            >
               Product images
             </h2>
 
@@ -151,31 +138,18 @@ const ProductImages = ({
 
         <div className="flex! items-center! gap-2.5!">
           {images.length > 0 && (
-            <button
+            <Button
+              variant="danger"
               type="button"
               onClick={handleClearAll}
-              className="
-                flex!
-                items-center!
-                gap-1!
-                rounded-md!
-                px-2!
-                py-1!
-                text-[10px]!
-                font-semibold!
-                text-red-600!
-                transition!
-                duration-150!
-                hover:bg-red-50!
-              "
             >
               <Trash2 size={12} strokeWidth={2} />
               Delete all
-            </button>
+            </Button>
           )}
 
           <span className="shrink-0! text-[10px]! font-semibold! text-gray-400!">
-            {images.length}/{MAX_IMAGES}
+            {images.length}/{MAX_PRODUCT_IMAGES}
           </span>
         </div>
       </div>
@@ -205,44 +179,27 @@ const ProductImages = ({
             hover:bg-blue-50/40!
           "
         >
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={(event) => {
               event.stopPropagation();
               openPicker();
             }}
-            className="
-              mt-3!
-              inline-flex!
-              items-center!
-              gap-1.5!
-              rounded-lg!
-              border!
-              border-gray-200!
-              bg-white!
-              px-3!
-              py-2!
-              text-[10px]!
-              font-semibold!
-              text-gray-700!
-              transition!
-              duration-150!
-              hover:border-blue-200!
-              hover:text-blue-600!
-            "
+            className="mt-3!"
           >
             <Upload
               size={13}
               strokeWidth={1.9}
             />
             Choose files
-          </button>
+          </Button>
           <p className="mt-3! text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
             Cliquez pour sélectionner des images ou faites-les glisser ici.
           </p>
 
           <p className="mt-1! text-[10px]! font-medium! text-gray-400!">
-            PNG, JPG or WEBP
+            PNG, JPG ou WebP — 3 Mio maximum après compression
           </p>
         </div>
       )}
@@ -251,15 +208,22 @@ const ProductImages = ({
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/png,image/jpeg,image/webp,image/gif"
+        accept="image/png,image/jpeg,image/webp"
         multiple
+        aria-invalid={Boolean(errors.images)}
+        aria-describedby={
+          errors.images ? "product-images-error" : undefined
+        }
         onChange={handleFiles}
         className="hidden!"
       />
 
       {/* ERROR */}
       {errors.images && (
-        <p className="mt-2! text-[10px]! font-medium! text-red-600!">
+        <p
+          id="product-images-error"
+          className="mt-2! text-[10px]! font-medium! text-red-600!"
+        >
           {errors.images}
         </p>
       )}
@@ -338,33 +302,23 @@ const ProductImages = ({
       {/* INFO & ADD MORE */}
       <div className="mt-3! flex! flex-wrap! items-center! justify-between! gap-2!">
         <p className="text-[10px]! font-medium! text-gray-400!">
-          The first image will be used as the main product image.
+          {images.length >= MAX_PRODUCT_IMAGES
+            ? `Limite atteinte : ${MAX_PRODUCT_IMAGES} images maximum par produit.`
+            : "La première image sera utilisée comme couverture du produit."}
         </p>
 
         {images.length > 0 && (
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={openPicker}
             disabled={
-              images.length >= MAX_IMAGES
+              images.length >= MAX_PRODUCT_IMAGES
             }
-            className="
-              shrink-0!
-              rounded-md!
-              px-2!
-              py-1.5!
-              text-[10px]!
-              font-semibold!
-              text-blue-600!
-              transition!
-              duration-150!
-              hover:bg-blue-50!
-              disabled:cursor-not-allowed!
-              disabled:opacity-40!
-            "
+            className="shrink-0!"
           >
             Ajouter d’autres images
-          </button>
+          </Button>
         )}
       </div>
     </section>

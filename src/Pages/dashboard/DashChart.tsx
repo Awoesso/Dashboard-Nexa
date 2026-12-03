@@ -9,6 +9,8 @@ import {
   YAxis,
 } from "recharts";
 import { getDashboardAnalytics } from "@/services/dashboard.service";
+import Button from "@/components/ui/Button";
+import { formControlClassName } from "@/components/ui/formControlStyles";
 
 import type {
   DashboardAnalytics,
@@ -218,7 +220,7 @@ const DashChart = ({
               setChartState((current) => ({ ...current, error: null }));
               setSelectedPeriod(event.target.value as DashboardPeriod);
             }}
-            className="w-full rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs! font-medium text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className={`${formControlClassName} w-auto! py-1.5 font-medium`}
           >
             {periodOptions.map((option) => (
               <option key={option.key} value={option.key}>
@@ -264,13 +266,13 @@ const DashChart = ({
             <p role="alert" className="text-center text-[11px]! font-medium text-red-600">
               {chartState.error}
             </p>
-            <button
+            <Button
+              variant="secondary"
               type="button"
               onClick={() => setRetryVersion((version) => version + 1)}
-              className="rounded-full border border-gray-200 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50"
             >
               Réessayer
-            </button>
+            </Button>
           </div>
         ) : chartData.length === 0 && !chartLoading ? (
           <div className="flex h-full items-center justify-center">

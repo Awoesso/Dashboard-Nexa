@@ -236,13 +236,11 @@ type NotificationCallbacks = {
   onDelete?: (notification: Notification) => void;
 };
 
-let notificationChannelSequence = 0;
-
 export function subscribeToNotifications(
   callbacks: NotificationCallbacks
 ): () => void {
   const channelTopic =
-    `VendorShell-notifications-${Date.now()}-${notificationChannelSequence++}`;
+    `VendorShell-notifications-${crypto.randomUUID()}`;
 
   const channel = supabase
     .channel(channelTopic)

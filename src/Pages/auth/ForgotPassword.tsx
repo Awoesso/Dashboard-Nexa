@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { UserAuth } from "@/Context/Authcontext";
+import Button from "@/components/ui/Button";
+import { formControlClassName } from "@/components/ui/formControlStyles";
 
 const ForgotPassword = () => {
   const { requestPasswordReset } = UserAuth();
@@ -39,19 +41,21 @@ const ForgotPassword = () => {
           </p>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <label htmlFor="reset-email" className="block text-sm font-medium text-gray-800">Adresse e-mail</label>
-            <input
-              id="reset-email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10"
-            />
-            <button type="submit" disabled={isSubmitting} className="h-11 w-full rounded-lg bg-blue-900 px-4 text-sm font-semibold text-white disabled:opacity-60">
+            <div>
+              <label htmlFor="reset-email" className="mb-1.5 block text-sm font-medium text-gray-800">Adresse e-mail</label>
+              <input
+                id="reset-email"
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                className={formControlClassName}
+              />
+            </div>
+            <Button variant="primary" type="submit" disabled={isSubmitting} className="w-full!">
               {isSubmitting ? "Envoi..." : "Envoyer les instructions"}
-            </button>
+            </Button>
           </form>
         )}
         <Link to="/signin" className="mt-5 inline-block text-sm font-medium text-blue-700 underline">Retour à la connexion</Link>

@@ -1539,13 +1539,11 @@ export const getDashboardData = async (
    REALTIME
 ============================================================================ */
 
-let dashboardChannelSequence = 0;
-
 export const subscribeToDashboard = (
   onChange: () => void
 ): (() => void) => {
   const channelTopic =
-    `VendorShell-dashboard-${Date.now()}-${dashboardChannelSequence++}`;
+    `VendorShell-dashboard-${crypto.randomUUID()}`;
 
   const channel = supabase
     .channel(channelTopic)

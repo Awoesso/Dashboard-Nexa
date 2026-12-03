@@ -65,6 +65,30 @@ const vite = await createServer({
 const { default: ProductsNew } = await vite.ssrLoadModule(
   "/src/Pages/products/ProductsNew.tsx",
 );
+const { validateProductForm } = await vite.ssrLoadModule(
+  "/src/Pages/products/productValidation.ts",
+);
+
+const emptyProductForm = {
+  productType: "physical",
+  status: "draft",
+  productName: "",
+  brand: "",
+  category: "",
+  description: "",
+  price: "",
+  comparePrice: "",
+  sku: "",
+  trackInventory: true,
+  stock: "0",
+  weight: "",
+  length: "",
+  width: "",
+  height: "",
+  hasOptions: false,
+  optionName: "",
+  optionValues: [""],
+};
 
 function renderProductsNew(storeState) {
   const tree = createElement(
@@ -98,4 +122,88 @@ test("create page renders when the user's store exists", () => {
 
 test("create page renders while the user's store is loading", () => {
   assert.doesNotThrow(() => renderProductsNew("loading"));
+});
+
+test("product review blocks an empty form", () => {
+  const errors = validateProductForm(emptyProductForm, {
+    digitalFile: null,
+    isEditing: false,
+    existingDigitalFile: false,
+    removeExistingDigitalFile: false,
+  });
+  assert.ok(errors.productName);
+  assert.ok(errors.price);
+});
+
+test("product review reports multiple blocking fields", () => {
+  const errors = validateProductForm(
+    { ...emptyProductForm, stock: "" },
+    {
+      digitalFile: null,
+      isEditing: false,
+      existingDigitalFile: false,
+      removeExistingDigitalFile: false,
+    },
+  );
+  assert.ok(errors.productName);
+  assert.ok(errors.price);
+  assert.ok(errors.stock);
+});
+
+test("product review rejects a malformed price", () => {
+  const errors = validateProductForm(
+    { ...emptyProductForm, productName: "Produit test", price: "invalid" },
+    {
+      digitalFile: null,
+      isEditing: false,
+      existingDigitalFile: false,
+      removeExistingDigitalFile: false,
+    },
+  );
+  assert.equal(errors.price, "Saisissez un prix valide, supérieur ou égal à zéro.");
+});
+
+test("a complete physical product can be reviewed without an image", () => {
+  const errors = validateProductForm(
+    { ...emptyProductForm, productName: "Produit test", price: "1000" },
+    {
+      digitalFile: null,
+      isEditing: false,
+      existingDigitalFile: false,
+      removeExistingDigitalFile: false,
+    },
+  );
+  assert.deepEqual(errors, {});
+});
+
+test("correcting invalid fields allows the next review attempt", () => {
+  const options = {
+    digitalFile: null,
+    isEditing: false,
+    existingDigitalFile: false,
+    removeExistingDigitalFile: false,
+  };
+  const invalidErrors = validateProductForm(emptyProductForm, options);
+  assert.ok(invalidErrors.productName);
+  assert.ok(invalidErrors.price);
+
+  const correctedErrors = validateProductForm(
+    { ...emptyProductForm, productName: "Produit test", price: "1000" },
+    options,
+  );
+  assert.deepEqual(correctedErrors, {});
+});
+
+test("an image validation error prevents product review", () => {
+  const errors = validateProductForm(
+    { ...emptyProductForm, productName: "Produit test", price: "1000" },
+    {
+      imageError: "Format d’image non pris en charge.",
+      digitalFile: null,
+      isEditing: false,
+      existingDigitalFile: false,
+      removeExistingDigitalFile: false,
+    },
+  );
+  assert.match(errors.images, /Format/);
 });

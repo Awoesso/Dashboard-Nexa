@@ -2,6 +2,9 @@ import {
   Ruler,
   Weight,
 } from "lucide-react";
+import {
+  formControlClassName,
+} from "@/components/ui/formControlStyles";
 
 import type { ProductFormData } from "@/Pages/products/ProductsNew";
 
@@ -20,7 +23,7 @@ const ProductShipping = ({
   updateForm,
 }: ProductShippingProps) => {
   return (
-    <section className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
+    <section className="app-form-squircle rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
       {/* HEADER */}
       <div className="mb-4! flex! items-start! gap-3!">
        
@@ -44,13 +47,14 @@ const ProductShipping = ({
             className="text-gray-500!"
           />
 
-          <label className="text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
+          <label htmlFor="product-weight" className="text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
             Poids
           </label>
         </div>
 
         <div className="relative!">
           <input
+            id="product-weight"
             type="number"
             min="0"
             step="0.01"
@@ -64,24 +68,7 @@ const ProductShipping = ({
               )
             }
             placeholder="0"
-            className="
-              h-10!
-              w-full!
-              rounded-lg!
-              border!
-              border-gray-200!
-              bg-white!
-              px-3!
-              pr-12!
-              text-[12px]!
-              font-medium!
-              text-gray-900!
-              outline-none!
-              transition!
-              duration-150!
-              placeholder:text-gray-400!
-               focus:border-gray-300!                                            focus:ring-2!                                                             focus:ring-gray-900/5!
-            "
+            className={`${formControlClassName} pr-12`}
           />
 
           <span className="pointer-events-none! absolute! right-3! top-1/2! -translate-y-1/2! text-[10px]! font-medium! text-gray-400!">
@@ -112,11 +99,12 @@ const ProductShipping = ({
         <div className="grid! grid-cols-1! gap-2! sm:grid-cols-3!">
           {/* LENGTH */}
           <div>
-            <label className="mb-1! block! text-[10px]! font-medium! text-gray-500!">
+            <label htmlFor="product-length" className="mb-1! block! text-[10px]! font-medium! text-gray-500!">
               Longueur
             </label>
 
             <input
+              id="product-length"
               type="number"
               min="0"
               step="0.1"
@@ -130,34 +118,19 @@ const ProductShipping = ({
                 )
               }
               placeholder="0"
-              className="
-                h-10!
-                w-full!
-                rounded-lg!
-                border!
-                border-gray-200!
-                bg-white!
-                px-3!
-                text-[12px]!
-                font-medium!
-                text-gray-900!
-                outline-none!
-                transition!
-                duration-150!
-                placeholder:text-gray-400!
-                 focus:border-gray-300!                                            focus:ring-2!                                                             focus:ring-gray-900/5!
-              "
+              className={formControlClassName}
             />
             {errors.length && <p id="product-length-error" className="mt-1 text-xs text-red-600">{errors.length}</p>}
           </div>
 
           {/* WIDTH */}
           <div>
-            <label className="mb-1! block! text-[10px]! font-medium! text-gray-500!">
+            <label htmlFor="product-width" className="mb-1! block! text-[10px]! font-medium! text-gray-500!">
               Largeur
             </label>
 
             <input
+              id="product-width"
               type="number"
               min="0"
               step="0.1"
@@ -171,34 +144,19 @@ const ProductShipping = ({
                 )
               }
               placeholder="0"
-              className="
-                h-10!
-                w-full!
-                rounded-lg!
-                border!
-                border-gray-200!
-                bg-white!
-                px-3!
-                text-[12px]!
-                font-medium!
-                text-gray-900!
-                outline-none!
-                transition!
-                duration-150!
-                placeholder:text-gray-400!
-                 focus:border-gray-300!                                            focus:ring-2!                                                             focus:ring-gray-900/5!
-              "
+              className={formControlClassName}
             />
             {errors.width && <p id="product-width-error" className="mt-1 text-xs text-red-600">{errors.width}</p>}
           </div>
 
           {/* HEIGHT */}
           <div>
-            <label className="mb-1! block! text-[10px]! font-medium! text-gray-500!">
+            <label htmlFor="product-height" className="mb-1! block! text-[10px]! font-medium! text-gray-500!">
               Height
             </label>
 
             <input
+              id="product-height"
               type="number"
               min="0"
               step="0.1"
@@ -212,23 +170,7 @@ const ProductShipping = ({
                 )
               }
               placeholder="0"
-              className="
-                h-10!
-                w-full!
-                rounded-lg!
-                border!
-                border-gray-200!
-                bg-white!
-                px-3!
-                text-[12px]!
-                font-medium!
-                text-gray-900!
-                outline-none!
-                transition!
-                duration-150!
-                placeholder:text-gray-400!
-                 focus:border-gray-300!                                            focus:ring-2!                                                             focus:ring-gray-900/5!
-              "
+              className={formControlClassName}
             />
             {errors.height && <p id="product-height-error" className="mt-1 text-xs text-red-600">{errors.height}</p>}
           </div>
@@ -253,7 +195,7 @@ export default ProductShipping;
 
 export const ProductShippingSkeleton = () => {
   return (
-    <section className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
+    <section className="app-form-squircle rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
       <div className="mb-4! flex! items-start! gap-3!">
         <div className="skeleton! h-9! w-9! shrink-0! rounded-xl!" />
 

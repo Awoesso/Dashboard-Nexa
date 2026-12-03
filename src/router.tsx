@@ -7,6 +7,7 @@ import DashboardLayout from "./layouts/DashboardLayout";
 import { ProtectedRoute, PublicRoute } from "./components/ProtectedRoute";
 import {
   ForgotPassword,
+  DashboardPage,
   FinancePage,
   HelpPage,
   Leaderboard,
@@ -103,10 +104,11 @@ export const router = createBrowserRouter([
       {
         path: "home",
         errorElement: <ErrorFallback />,
-        lazy: async () => {
-          const { default: DashboardPage } = await import("./Pages/dashboard/Dashboard");
-          return { Component: DashboardPage };
-        },
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <DashboardPage />
+          </Suspense>
+        ),
       },
       {
         path: "finance",

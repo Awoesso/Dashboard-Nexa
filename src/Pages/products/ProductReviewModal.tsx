@@ -12,6 +12,7 @@ import type {
   ProductFormData,
   ProductImage,
 } from "@/Pages/products/ProductsNew";
+import Button from "@/components/ui/Button";
 
 interface Props {
   form: ProductFormData;
@@ -51,25 +52,35 @@ const ProductReviewModal = ({
 
   return (
     <div className="fixed! inset-0! z-[100]! flex! items-center! justify-center! bg-black/45! p-3! backdrop-blur-sm! sm:p-5!">
-      <div className="flex! max-h-[92vh]! w-full! max-w-3xl! flex-col! overflow-hidden! rounded-2xl! border! border-gray-200! bg-white! shadow-2xl!">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-review-title"
+        aria-describedby="product-review-description"
+        className="flex! max-h-[92vh]! w-full! max-w-3xl! flex-col! overflow-hidden! rounded-2xl! border! border-gray-200! bg-white! shadow-2xl!"
+      >
         {/* =====================================================
             HEADER
         ===================================================== */}
 
         <div className="flex! items-center! justify-between! border-b! border-gray-200! px-4! py-4! sm:px-6!">
           <div className="min-w-0!">
-            <p className="text-[10px]! font-bold! uppercase! tracking-[0.12em]! text-blue-600!">
-              Final review
-            </p>
+          
 
-            <h2 className="mt-0.5! text-base! font-bold! tracking-tight! text-gray-900! sm:text-lg!">
+            <h2
+              id="product-review-title"
+              className="mt-0.5! text-base! font-bold! tracking-tight! text-gray-900! sm:text-lg!"
+            >
               Vérifier le produit
             </h2>
 
-            <p className="mt-1! text-[11px]! font-medium! text-gray-500!">
+            <p
+              id="product-review-description"
+              className="mt-1! text-[11px]! font-medium! text-gray-500!"
+            >
               {isEditing
                 ? "Vérifiez les changements avant de les enregistrer."
-                : "Check your product before creating it."}
+                : "Vérifiez les changements avant de les enregistrer."}
             </p>
           </div>
 
@@ -77,9 +88,10 @@ const ProductReviewModal = ({
             type="button"
             onClick={onClose}
             disabled={isCreating}
+            aria-label="Fermer la vérification du produit"
             className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-lg! text-gray-400! transition-colors! hover:bg-gray-100! hover:text-gray-700! disabled:opacity-50!"
           >
-            <X size={17} />
+            <X size={17} aria-hidden="true" />
           </button>
         </div>
 
@@ -383,20 +395,21 @@ const ProductReviewModal = ({
         ===================================================== */}
 
         <div className="flex! flex-col-reverse! gap-2! border-t! border-gray-200! bg-white! p-3! sm:flex-row! sm:justify-end! sm:px-6! sm:py-4!">
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={onClose}
             disabled={isCreating}
-            className="inline-flex! h-10! items-center! justify-center! rounded-xl! border! border-gray-200! bg-white! px-5! text-xs! font-bold! text-gray-600! transition-all! hover:border-gray-300! hover:text-gray-900! disabled:opacity-50!"
+            className="w-full! sm:w-auto!"
           >
             Retour
-          </button>
+          </Button>
 
-          <button
+          <Button
+            variant="primary"
             type="button"
             onClick={onCreate}
             disabled={isCreating}
-            className="inline-flex! h-10! items-center! justify-center! gap-2! rounded-xl! bg-gray-900! px-5! text-xs! font-bold! text-white! transition-all! hover:bg-gray-800! disabled:cursor-not-allowed! disabled:opacity-60!"
+            className="w-full! sm:w-auto!"
           >
             {isCreating ? (
               <>
@@ -409,7 +422,7 @@ const ProductReviewModal = ({
                 {isEditing ? "Enregistrer les modifications" : "Créer le produit"}
               </>
             )}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

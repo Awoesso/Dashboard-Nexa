@@ -1,6 +1,7 @@
 import { lazy } from "react";
 
 export const PublicHome = lazy(() => import("./Pages/home/PublicHome"));
+export const DashboardPage = lazy(() => import("./Pages/dashboard/Dashboard"));
 export const ProductsNew = lazy(() => import("./Pages/products/ProductsNew"));
 export const MarketplaceProductDetails = lazy(
   () => import("@/Pages/marketplace/MarketplaceProductDetails")
@@ -20,5 +21,12 @@ export const ForgotPassword = lazy(() => import("./Pages/auth/ForgotPassword"));
 export const ResetPassword = lazy(() => import("./Pages/auth/ResetPassword"));
 
 export const RouteLoading = () => (
-  <div className="flex min-h-[40vh] items-center justify-center text-sm text-gray-500" />
+  <div
+    className="flex min-h-[40vh] items-center justify-center gap-3 bg-[#fafafa] text-sm text-gray-500"
+    role="status"
+    aria-live="polite"
+  >
+    <span className="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
+    <span>Chargement de la page…</span>
+  </div>
 );

@@ -11,6 +11,7 @@ import {
 
 import { UserAuth } from "@/Context/Authcontext";
 import AccountSecurityActions from "./AccountSecurityActions";
+import Button from "@/components/ui/Button";
 
 const SecuritySettings = () => {
   const { session, signOut } = UserAuth();
@@ -198,36 +199,13 @@ const SecuritySettings = () => {
               </div>
             </div>
 
-            <button
+            <Button
+              variant="secondary"
               type="button"
               onClick={() =>
                 setShowLogoutModal(true)
               }
-              className="
-                inline-flex!
-                h-9!
-                w-full!
-                shrink-0!
-                items-center!
-                justify-center!
-                gap-1.5!
-                rounded-lg!
-                border!
-                border-gray-200!
-                bg-white!
-                px-3!
-                text-[10px]!
-                font-semibold!
-                text-gray-600!
-                transition-all!
-                duration-150!
-                hover:border-gray-300!
-                hover:bg-gray-50!
-                hover:text-gray-900!
-                active:scale-[0.99]!
-                sm:w-auto!
-                sm:text-[11px]!
-              "
+              className="w-full! sm:w-auto!"
             >
               <LogOut
                 size={13}
@@ -235,7 +213,7 @@ const SecuritySettings = () => {
               />
 
               Sign out
-            </button>
+            </Button>
           </div>
 
         </div>
@@ -365,66 +343,24 @@ const SecuritySettings = () => {
             {/* Modal actions */}
 
             <div className="flex! flex-col-reverse! gap-2! p-4! sm:flex-row! sm:justify-end! sm:p-5!">
-              <button
+              <Button
+                variant="secondary"
                 type="button"
                 onClick={() =>
                   setShowLogoutModal(false)
                 }
                 disabled={isLoggingOut}
-                className="
-                  inline-flex!
-                  h-10!
-                  w-full!
-                  items-center!
-                  justify-center!
-                  rounded-lg!
-                  border!
-                  border-gray-200!
-                  bg-white!
-                  px-4!
-                  text-[10px]!
-                  font-semibold!
-                  text-gray-600!
-                  transition-all!
-                  duration-150!
-                  hover:bg-gray-50!
-                  hover:text-gray-900!
-                  active:scale-[0.99]!
-                  disabled:cursor-not-allowed!
-                  disabled:opacity-50!
-                  sm:w-auto!
-                  sm:text-[11px]!
-                "
+                className="w-full! sm:w-auto!"
               >
                 Cancel
-              </button>
+              </Button>
 
-              <button
+              <Button
+                variant="danger"
                 type="button"
                 onClick={handleLogout}
                 disabled={isLoggingOut}
-                className="
-                  inline-flex!
-                  h-10!
-                  w-full!
-                  items-center!
-                  justify-center!
-                  gap-1.5!
-                  rounded-lg!
-                  bg-red-200!
-                  px-4!
-                  text-[10px]!
-                  font-semibold!
-                  text-red-500!
-                  transition-all!
-                  duration-150!
-                  hover:bg-red-300!
-                  active:scale-[0.99]!
-                  disabled:cursor-not-allowed!
-                  disabled:opacity-60!
-                  sm:w-auto!
-                  sm:text-[11px]!
-                "
+                className="w-full! sm:w-auto!"
               >
                 {isLoggingOut ? (
                   <>
@@ -443,7 +379,7 @@ const SecuritySettings = () => {
                     Sign out
                   </>
                 )}
-              </button>
+              </Button>
             </div>
           </div>
         </div>

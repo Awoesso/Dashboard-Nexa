@@ -4,13 +4,15 @@ import {
   X,
 } from "lucide-react";
 
-import type { RefObject } from "react";
+import type { RefCallback, RefObject } from "react";
 import type { ProductFileRecord } from "@/services/productsService";
+import Button from "@/components/ui/Button";
 
 interface Props {
   file: File | null;
   existingFile?: ProductFileRecord | null;
   inputRef: RefObject<HTMLInputElement | null>;
+  validationTargetRef: RefCallback<HTMLElement>;
   error?: string;
   onChange: (file: File | null) => void;
   onRemoveExisting?: () => void;
@@ -21,6 +23,7 @@ const DigitalFileUpload = ({
   file,
   existingFile = null,
   inputRef,
+  validationTargetRef,
   error,
   onChange,
   onRemoveExisting,
@@ -55,7 +58,12 @@ const DigitalFileUpload = ({
   }
 
   return (
-    <section className="w-full! min-w-0! rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! transition-all! duration-200! sm:p-5!">
+    <section
+      ref={validationTargetRef}
+      tabIndex={-1}
+      aria-labelledby="digital-file-heading"
+      className="w-full! min-w-0! rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! transition-all! duration-200! focus:outline-none! focus:ring-2! focus:ring-blue-500/40! focus:ring-offset-2! sm:p-5!"
+    >
       {/* =====================================================
           HEADER
       ===================================================== */}
@@ -69,7 +77,10 @@ const DigitalFileUpload = ({
         </div>
 
         <div className="min-w-0!">
-          <h2 className="app-section-title text-gray-900!">
+          <h2
+            id="digital-file-heading"
+            className="app-section-title text-gray-900!"
+          >
             Fichier numérique
           </h2>
 
@@ -87,6 +98,8 @@ const DigitalFileUpload = ({
         ref={inputRef}
         type="file"
         hidden
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? "digital-file-error" : undefined}
         onChange={(event) => {
           onChange(
             event.target.files?.[0] ?? null,
@@ -115,13 +128,14 @@ const DigitalFileUpload = ({
               </p>
             </div>
           </div>
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="rounded-lg! px-2! py-1.5! text-[10px]! font-semibold! text-blue-700! hover:bg-blue-50!"
+            className="shrink-0!"
           >
             Remplacer
-          </button>
+          </Button>
           <button
             type="button"
             onClick={onRemoveExisting}
@@ -265,7 +279,10 @@ const DigitalFileUpload = ({
       ===================================================== */}
 
       {error && (
-        <p className="mt-2! text-[10px]! font-semibold! leading-relaxed! text-red-500!">
+        <p
+          id="digital-file-error"
+          className="mt-2! text-[10px]! font-semibold! leading-relaxed! text-red-500!"
+        >
           {error}
         </p>
       )}

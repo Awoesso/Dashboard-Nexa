@@ -1,6 +1,9 @@
 import {
   Tag,
 } from "lucide-react";
+import {
+  formControlClassName,
+} from "@/components/ui/formControlStyles";
 
 import type {
   ProductFormData,
@@ -22,6 +25,7 @@ const ProductPricingSkeleton = () => {
       className="
         overflow-hidden!
         rounded-2xl!
+        app-form-squircle
         border!
         border-gray-200!
         bg-white!
@@ -66,6 +70,7 @@ const ProductPricing = ({
       className="
         overflow-hidden!
         rounded-2xl!
+        app-form-squircle
         border!
         border-gray-200!
         bg-white!
@@ -224,31 +229,13 @@ const PriceField = ({
           type="text"
           inputMode="decimal"
           value={value}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
           placeholder={placeholder}
           onChange={(event) =>
             onChange(event.target.value)
           }
-          className="
-            h-10!
-            w-full!
-            min-w-0!
-            rounded-lg!
-            border!
-            border-gray-200!
-            bg-white!
-            px-3!
-            pr-12!
-            text-[12px]!
-            font-semibold!
-            tabular-nums!
-            text-gray-900!
-            outline-none!
-            transition-all!
-            duration-150!
-            placeholder:font-medium!
-            placeholder:text-gray-400!
-            focus:border-gray-300!                                            focus:ring-2!                                                             focus:ring-gray-900/5!
-          "
+          className={`${formControlClassName} pr-12 font-semibold tabular-nums`}
         />
 
         <span
@@ -270,7 +257,7 @@ const PriceField = ({
       </div>
 
       {error && (
-        <p className="mt-1.5! text-[9px]! font-medium! text-red-500!">
+        <p id={`${id}-error`} className="mt-1.5! text-[9px]! font-medium! text-red-500!">
           {error}
         </p>
       )}

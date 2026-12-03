@@ -3,6 +3,11 @@ import { Eye, EyeOff, MailCheck } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { UserAuth } from "@/Context/Authcontext";
 import { isStrongPassword, passwordPolicyMessage } from "@/lib/passwordPolicy";
+import Button from "@/components/ui/Button";
+import {
+  formCodeControlClassName,
+  formControlClassName,
+} from "@/components/ui/formControlStyles";
 import AuthFeedback from "./AuthFeedback";
 
 type SignUpField =
@@ -277,7 +282,7 @@ const SignUp = () => {
 
           {/* ================= CARD ================= */}
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+          <div className="app-form-squircle rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 
             {/* ================= ICON ================= */}
 
@@ -354,20 +359,20 @@ const SignUp = () => {
                 }}
                 placeholder="123456"
                 aria-label="Code de vérification à six chiffres"
-                className="h-12 w-full rounded-lg border border-gray-200 bg-white px-3 text-center text-xl font-semibold tracking-[0.45em] text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                className={formCodeControlClassName}
               />
               {otp.length > 0 && otp.length < 6 && (
                 <p className="text-xs text-gray-500" role="status">
                   Encore {6 - otp.length} chiffre{6 - otp.length > 1 ? "s" : ""} à saisir.
                 </p>
               )}
-              <button type="submit" disabled={loading || otp.length !== 6} className="h-11 w-full rounded-lg bg-blue-900 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500/30 disabled:cursor-not-allowed disabled:opacity-60">
+              <Button variant="primary" type="submit" disabled={loading || otp.length !== 6} className="w-full!">
                 {loading ? "Vérification..." : "Vérifier le code"}
-              </button>
+              </Button>
             </form>
-            <button type="button" onClick={handleResendOtp} disabled={loading} className="mt-4 w-full text-sm font-medium text-blue-700 underline underline-offset-4 disabled:cursor-not-allowed disabled:opacity-50">
+            <Button variant="secondary" type="button" onClick={handleResendOtp} disabled={loading} className="mt-4! w-full!">
               {loading ? "Veuillez patienter…" : "Je n’ai pas reçu le code — le renvoyer"}
-            </button>
+            </Button>
 
           </div>
 
@@ -413,7 +418,7 @@ const SignUp = () => {
 
         {/* ================= CARD ================= */}
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+        <div className="app-form-squircle rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 
           {error && (
             <AuthFeedback
@@ -425,9 +430,9 @@ const SignUp = () => {
           )}
 
           <div className="mb-5">
-            <button type="button" onClick={() => void handleGoogleOAuth()} disabled={loading} className="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm font-semibold text-gray-800 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60">
+            <Button variant="secondary" type="button" onClick={() => void handleGoogleOAuth()} disabled={loading} className="w-full!">
               {loading ? "Connexion à Google…" : "Continuer avec Google"}
-            </button>
+            </Button>
           </div>
 
           <form
@@ -461,26 +466,7 @@ const SignUp = () => {
                   required
                   aria-invalid={Boolean(fieldErrors.firstName)}
                   aria-describedby={fieldErrors.firstName ? "firstName-error" : undefined}
-                  className="
-                    h-10!
-                    w-full
-                    rounded-lg
-                    border border-gray-200
-                    bg-white
-                    px-3
-                    text-[12px]!
-                    text-gray-900
-                    outline-none
-                    transition
-                    placeholder:text-gray-400
-                    focus:border-gray-300
-                    focus:ring-2
-                    focus:ring-blue-500/10
-                    sm:h-11!
-                    sm:text-[13px]!
-                    aria-[invalid=true]:border-red-400
-                    aria-[invalid=true]:focus:ring-red-500/10
-                  "
+                  className={formControlClassName}
                 />
                 {fieldErrors.firstName && <p id="firstName-error" role="alert" className="mt-1.5 text-xs font-medium text-red-700">{fieldErrors.firstName}</p>}
               </div>
@@ -506,26 +492,7 @@ const SignUp = () => {
                   required
                   aria-invalid={Boolean(fieldErrors.lastName)}
                   aria-describedby={fieldErrors.lastName ? "lastName-error" : undefined}
-                  className="
-                    h-10!
-                    w-full
-                    rounded-lg
-                    border border-gray-200
-                    bg-white
-                    px-3
-                    text-[12px]!
-                    text-gray-900
-                    outline-none
-                    transition
-                    placeholder:text-gray-400
-                    focus:border-gray-300
-                    focus:ring-2
-                    focus:ring-blue-500/10
-                    sm:h-11!
-                    sm:text-[13px]!
-                    aria-[invalid=true]:border-red-400
-                    aria-[invalid=true]:focus:ring-red-500/10
-                  "
+                  className={formControlClassName}
                 />
                 {fieldErrors.lastName && <p id="lastName-error" role="alert" className="mt-1.5 text-xs font-medium text-red-700">{fieldErrors.lastName}</p>}
               </div>
@@ -553,26 +520,7 @@ const SignUp = () => {
                 required
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? "signup-email-error" : undefined}
-                className="
-                  h-10!
-                  w-full
-                  rounded-lg
-                  border border-gray-200
-                  bg-white
-                  px-3
-                  text-[12px]!
-                  text-gray-900
-                  outline-none
-                  transition
-                  placeholder:text-gray-400
-                  focus:border-gray-300
-                  focus:ring-2
-                  focus:ring-blue-500/10
-                  sm:h-11!
-                  sm:text-[13px]!
-                  aria-[invalid=true]:border-red-400
-                  aria-[invalid=true]:focus:ring-red-500/10
-                "
+                className={formControlClassName}
               />
               {fieldErrors.email && <p id="signup-email-error" role="alert" className="mt-1.5 text-xs font-medium text-red-700">{fieldErrors.email}</p>}
             </div>
@@ -605,27 +553,7 @@ const SignUp = () => {
                   minLength={8}
                   aria-invalid={Boolean(fieldErrors.password)}
                   aria-describedby={fieldErrors.password ? "password-policy signup-password-error" : "password-policy"}
-                  className="
-                    h-10!
-                    w-full
-                    rounded-lg
-                    border border-gray-200
-                    bg-white
-                    px-3
-                    pr-10
-                    text-[12px]!
-                    text-gray-900
-                    outline-none
-                    transition
-                    placeholder:text-gray-400
-                    focus:border-gray-300
-                    focus:ring-2
-                    focus:ring-blue-500/10
-                    sm:h-11!
-                    sm:text-[13px]!
-                    aria-[invalid=true]:border-red-400
-                    aria-[invalid=true]:focus:ring-red-500/10
-                  "
+                  className={`${formControlClassName} pr-10`}
                 />
 
                 <button
@@ -689,27 +617,7 @@ const SignUp = () => {
                   required
                   aria-invalid={Boolean(fieldErrors.confirmPassword)}
                   aria-describedby={fieldErrors.confirmPassword ? "confirmPassword-error" : undefined}
-                  className="
-                    h-10!
-                    w-full
-                    rounded-lg
-                    border border-gray-200
-                    bg-white
-                    px-3
-                    pr-10
-                    text-[12px]!
-                    text-gray-900
-                    outline-none
-                    transition
-                    placeholder:text-gray-400
-                    focus:border-gray-300
-                    focus:ring-2
-                    focus:ring-blue-500/10
-                    sm:h-11!
-                    sm:text-[13px]!
-                    aria-[invalid=true]:border-red-400
-                    aria-[invalid=true]:focus:ring-red-500/10
-                  "
+                  className={`${formControlClassName} pr-10`}
                 />
                 <button
                   type="button"
@@ -742,38 +650,16 @@ const SignUp = () => {
 
             {/* ================= SUBMIT ================= */}
 
-            <button
+            <Button
+              variant="primary"
               type="submit"
               disabled={loading}
-              className="
-                flex
-                h-10!
-                w-full
-                items-center
-                justify-center
-                rounded-lg
-                bg-blue-900
-                px-4
-                text-[12px]!
-                font-semibold
-                text-white
-                shadow-sm
-                transition
-                hover:bg-blue-700
-                active:scale-[0.99]
-                focus:outline-none
-                focus:ring-2
-                focus:ring-blue-500/20
-                disabled:cursor-not-allowed
-                disabled:opacity-60
-                sm:h-11!
-                sm:text-[13px]!
-              "
+              className="w-full!"
             >
               {loading
                 ? "Création..."
                 : "Créer un compte"}
-            </button>
+            </Button>
 
           </form>
 

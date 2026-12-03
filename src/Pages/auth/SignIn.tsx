@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { UserAuth } from "../../Context/Authcontext";
+import Button from "@/components/ui/Button";
+import { formControlClassName } from "@/components/ui/formControlStyles";
 import AuthFeedback from "./AuthFeedback";
 
 type SignInField = "email" | "password";
@@ -163,7 +165,7 @@ const SignIn = () => {
 
         {/* ================= CARD ================= */}
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+        <div className="app-form-squircle rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 
           <form
             onSubmit={handleSubmit}
@@ -202,26 +204,7 @@ const SignIn = () => {
                 required
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? "email-error" : undefined}
-                className="
-                  h-10!
-                  w-full
-                  rounded-lg
-                  border border-gray-200
-                  bg-white
-                  px-3
-                  text-[12px]!
-                  text-gray-900
-                  outline-none
-                  transition
-                  placeholder:text-gray-400
-                  focus:border-gray-300
-                  focus:ring-2
-                  focus:ring-blue-500/10
-                  sm:h-11!
-                  sm:text-[13px]!
-                  aria-[invalid=true]:border-red-400
-                  aria-[invalid=true]:focus:ring-red-500/10
-                "
+                className={formControlClassName}
               />
               {fieldErrors.email && (
                 <p id="email-error" className="mt-1.5 text-xs font-medium text-red-700" role="alert">
@@ -277,27 +260,7 @@ const SignIn = () => {
                   required
                   aria-invalid={Boolean(fieldErrors.password)}
                   aria-describedby={fieldErrors.password ? "password-error" : undefined}
-                  className="
-                    h-10!
-                    w-full
-                    rounded-lg
-                    border border-gray-200
-                    bg-white
-                    px-3
-                    pr-10
-                    text-[12px]!
-                    text-gray-900
-                    outline-none
-                    transition
-                    placeholder:text-gray-400
-                    focus:border-gray-300
-                    focus:ring-2
-                    focus:ring-blue-500/10
-                    sm:h-11!
-                    sm:text-[13px]!
-                    aria-[invalid=true]:border-red-400
-                    aria-[invalid=true]:focus:ring-red-500/10
-                  "
+                  className={`${formControlClassName} pr-10`}
                 />
 
                 <button
@@ -376,36 +339,14 @@ const SignIn = () => {
 
             {/* BUTTON */}
 
-            <button
+            <Button
+              variant="primary"
               type="submit"
               disabled={loading}
-              className="
-                flex
-                h-10!
-                w-full
-                items-center
-                justify-center
-                rounded-lg
-                bg-blue-600
-                px-4
-                text-[12px]!
-                font-semibold
-                text-white
-                shadow-sm
-                transition
-                hover:bg-blue-700
-                active:scale-[0.99]
-                focus:outline-none
-                focus:ring-2
-                focus:ring-blue-500/20
-                disabled:cursor-not-allowed
-                disabled:opacity-60
-                sm:h-11!
-                sm:text-[13px]!
-              "
+              className="w-full!"
             >
               {loading ? "Connexion..." : "Se connecter"}
-            </button>
+            </Button>
 
           </form>
 
@@ -424,9 +365,9 @@ const SignIn = () => {
           </div>
 
           <div className="mb-5">
-            <button type="button" onClick={() => void handleGoogleOAuth()} disabled={loading} className="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm font-semibold text-gray-800 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60">
+            <Button variant="secondary" type="button" onClick={() => void handleGoogleOAuth()} disabled={loading} className="w-full!">
               {loading ? "Connexion à Google…" : "Continuer avec Google"}
-            </button>
+            </Button>
           </div>
 
           {/* ================= SIGN UP ================= */}

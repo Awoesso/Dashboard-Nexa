@@ -5,6 +5,8 @@ fictives. Ne passez pas `--remote` à Supabase CLI.
 
 Le test SSR ciblé du rendu de création produit se lance avec
 `npm run test:products-new-render`.
+Les contrôles UI/service de la limite et de la compression des images se lancent
+avec `npm run test:product-images`.
 
 1. Démarrer la stack: `npx supabase start`
 2. Vérifier les deux projets TypeScript et ESLint: `npm run typecheck` et
@@ -13,6 +15,7 @@ Le test SSR ciblé du rendu de création produit se lance avec
    marchand B, la vue publique agrégée et l'absence de lecture anonyme des
    commandes:
    `docker exec -i supabase_db_Dashboard-Nexa psql -U postgres -d postgres -v ON_ERROR_STOP=1 -P pager=off < supabase/tests/product_schema_4e.sql`
+   `docker exec -i supabase_db_Dashboard-Nexa psql -U postgres -d postgres -v ON_ERROR_STOP=1 -P pager=off < supabase/tests/product_image_limit.sql`
 4. Tester les comptes/Auth et les opérations SELECT/INSERT/UPDATE/DELETE des
    propriétaires, d'un autre marchand et de l'anonyme sur les quatre buckets,
    ainsi que les chemins, limites de taille et MIME via l'API Storage locale:

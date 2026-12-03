@@ -262,7 +262,7 @@ export function subscribeToOrders(
   onDelete?: (storeOrderId: string) => void
 ) {
   const channel = supabase
-    .channel("VendorShell-orders")
+    .channel(`VendorShell-orders-${crypto.randomUUID()}`)
     .on(
       "postgres_changes",
       {

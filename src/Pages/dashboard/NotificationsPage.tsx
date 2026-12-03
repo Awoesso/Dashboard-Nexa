@@ -2,6 +2,7 @@ import { Bell, CheckCheck, Clock3, RefreshCw, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useNotifications } from "@/hooks/useNotifications";
 import { getNotificationOrderId } from "@/services/notifications.service";
+import Button from "@/components/ui/Button";
 
 const formatDate = (value: string) => {
   const date = new Date(value);
@@ -45,33 +46,33 @@ const NotificationsPage = () => {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={() => void refresh()}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60"
           >
             <RefreshCw size={15} aria-hidden="true" />
             Actualiser
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="secondary"
             type="button"
             onClick={() => void markAllAsRead()}
             disabled={!unreadCount || loading}
-            className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60"
           >
             <CheckCheck size={15} aria-hidden="true" />
             Tout marquer comme lu
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="danger"
             type="button"
             onClick={() => void removeReadNotifications()}
             disabled={!notifications.some((item) => item.is_read) || loading}
-            className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60"
           >
             <Trash2 size={15} aria-hidden="true" />
             Supprimer les lues
-          </button>
+          </Button>
         </div>
       </header>
 

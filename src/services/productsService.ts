@@ -1,5 +1,9 @@
 import { supabase } from "../lib/supabase";
 import { fetchProductImagePreview } from "./productImageAccess";
+import {
+  prepareProductImageForUpload,
+  validateProductImageCount,
+} from "../lib/productImageUtils";
 
 /* =========================================================
    TYPES
@@ -201,18 +205,8 @@ export class StoreSetupRequiredError extends Error {
   }
 }
 
-const MAX_IMAGE_SIZE =
-  3 * 1024 * 1024;
-
 const MAX_DIGITAL_FILE_SIZE =
   50 * 1024 * 1024;
-
-const ALLOWED_IMAGE_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/gif",
-];
 
 const ALLOWED_DIGITAL_TYPES = [
   "application/pdf",
@@ -580,31 +574,7 @@ export const getProductForEdit = async (
 };
 
 /* =========================================================
-   5. IMAGE VALIDATION
-========================================================= */
-
-const validateProductImage = (
-  file: File,
-) => {
-  if (
-    !ALLOWED_IMAGE_TYPES.includes(
-      file.type,
-    )
-  ) {
-    throw new Error(
-      "Unsupported image format. Use JPG, PNG, WEBP or GIF.",
-    );
-  }
-
-  if (file.size > MAX_IMAGE_SIZE) {
-    throw new Error(
-      "Image size must not exceed 3 MiB.",
-    );
-  }
-};
-
-/* =========================================================
-   6. UPLOAD PRODUCT IMAGE
+   5. VALIDATE AND UPLOAD PRODUCT IMAGE
 ========================================================= */
 
 export const uploadProductImage =
@@ -614,14 +584,13 @@ export const uploadProductImage =
     sortOrder = 0,
     storageBucket = IMAGE_BUCKET,
   }: ProductImageUpload) => {
-    validateProductImage(file);
+    const preparedFile = await prepareProductImageForUpload(file);
 
-    const fileExtension =
-      file.name
-        .split(".")
-        .pop()
-        ?.toLowerCase() ||
-      "jpg";
+    const fileExtension = preparedFile.type === "image/jpeg"
+      ? "jpg"
+      : preparedFile.type === "image/png"
+        ? "png"
+        : "webp";
 
     const fileName = `${crypto.randomUUID()}.${fileExtension}`;
 
@@ -633,12 +602,12 @@ export const uploadProductImage =
         .from(storageBucket)
         .upload(
           filePath,
-          file,
+          preparedFile,
           {
             cacheControl: "3600",
             upsert: false,
             contentType:
-              file.type,
+              preparedFile.type,
           },
         );
 
@@ -743,7 +712,7 @@ export const updateProductWithAssets = async (
 
   const { data: currentImages, error: imagesError } = await supabase
     .from("product_images")
-    .select("id, storage_path, storage_bucket")
+    .select("id, storage_path, storage_bucket, sort_order")
     .eq("product_id", productId);
 
   if (imagesError) {
@@ -784,9 +753,7 @@ export const updateProductWithAssets = async (
   );
 
   const newImages = assets.images ?? [];
-  if (requestedPaths.length + newImages.length > 8) {
-    throw new Error("A product can have at most 8 images.");
-  }
+  validateProductImageCount(requestedPaths.length + newImages.length);
 
   const slug =
     product.name.trim() === existingProduct.name
@@ -795,6 +762,11 @@ export const updateProductWithAssets = async (
 
   const uploadedPaths: string[] = [];
   const insertedImageIds: string[] = [];
+  const removedImages = (currentImages ?? []).filter(
+    (image) => !requestedPaths.includes(image.storage_path),
+  );
+  const removedImageRowsDeleted = new Set<string>();
+  const deletedImageRows: typeof removedImages = [];
   let uploadedDigitalPath: string | null = null;
   let insertedDigitalFileId: string | null = null;
 
@@ -835,6 +807,31 @@ export const updateProductWithAssets = async (
         storageBucket: targetImageBucket,
       });
       uploadedPaths.push(uploaded.storagePath);
+    }
+
+    if (removedImages.length && newImages.length) {
+      const { data: deletedRows, error: deleteRowsError } = await supabase
+        .from("product_images")
+        .delete()
+        .in("id", removedImages.map((image) => image.id))
+        .select("id");
+
+      if (deleteRowsError) {
+        throw new Error(
+          `Unable to remove replaced product image records: ${deleteRowsError.message}`,
+        );
+      }
+
+      const deletedIds = new Set((deletedRows ?? []).map((image) => image.id));
+      for (const image of removedImages) {
+        if (deletedIds.has(image.id)) {
+          deletedImageRows.push(image);
+          removedImageRowsDeleted.add(image.id);
+        }
+      }
+      if (deletedImageRows.length !== removedImages.length) {
+        throw new Error("Unable to remove all replaced product image records.");
+      }
     }
 
     for (let index = 0; index < uploadedPaths.length; index += 1) {
@@ -922,6 +919,23 @@ export const updateProductWithAssets = async (
       }
     }
 
+    if (deletedImageRows.length) {
+      const { error: restoreRowsError } = await supabase
+        .from("product_images")
+        .insert(
+          deletedImageRows.map((image) => ({
+            id: image.id,
+            product_id: productId,
+            storage_path: image.storage_path,
+            storage_bucket: image.storage_bucket,
+            sort_order: image.sort_order,
+          })),
+        );
+      if (restoreRowsError) {
+        cleanupErrors.push(`replaced image records: ${restoreRowsError.message}`);
+      }
+    }
+
     if (insertedDigitalFileId) {
       const { error: deleteFileRowError } = await supabase
         .from("product_files")
@@ -960,9 +974,6 @@ export const updateProductWithAssets = async (
     throw error;
   }
 
-  const removedImages = (currentImages ?? []).filter(
-    (image) => !requestedPaths.includes(image.storage_path),
-  );
   const warningMessages: string[] = [];
 
   for (const image of keptImages) {
@@ -1007,14 +1018,16 @@ export const updateProductWithAssets = async (
         continue;
       }
 
-      const { error: deleteRowError } = await supabase
-        .from("product_images")
-        .delete()
-        .eq("id", image.id);
-      if (deleteRowError) {
-        warningMessages.push(
-          `Product saved, but the image record could not be deleted: ${deleteRowError.message}`,
-        );
+      if (!removedImageRowsDeleted.has(image.id)) {
+        const { error: deleteRowError } = await supabase
+          .from("product_images")
+          .delete()
+          .eq("id", image.id);
+        if (deleteRowError) {
+          warningMessages.push(
+            `Product saved, but the image record could not be deleted: ${deleteRowError.message}`,
+          );
+        }
       }
     }
   }
@@ -1212,6 +1225,8 @@ export const createProductWithAssets =
     product: CreateProductData,
     assets?: ProductAssets,
   ) => {
+    validateProductImageCount(assets?.images?.length ?? 0);
+
     if (product.product_type === "digital" && !assets?.digitalFile) {
       throw new Error("A digital product requires a digital file.");
     }

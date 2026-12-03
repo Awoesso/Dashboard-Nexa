@@ -7,6 +7,7 @@ import {
 } from "react";
 import { AlertCircle, Store } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
+import Button from "@/components/ui/Button";
 
 import {
   createProductWithAssets,
@@ -30,6 +31,9 @@ import ProductPreview from "@/Pages/products/ProductPreview";
 import ProductPublication from "@/Pages/products/ProductPublication";
 import ProductActions from "@/Pages/products/ProductActions";
 import ProductReviewModal from "@/Pages/products/ProductReviewModal";
+import {
+  validateProductForm,
+} from "@/Pages/products/productValidation";
 
 /* =========================================================
    TYPES
@@ -83,8 +87,6 @@ export interface ProductFormData {
    CONSTANTS
 ========================================================= */
 
-const MAX_DESCRIPTION_LENGTH = 1000;
-
 const INITIAL_FORM: ProductFormData = {
   productType: "physical",
   status: "published",
@@ -130,6 +132,15 @@ const ProductsNew = () => {
 
   const digitalFileInputRef =
     useRef<HTMLInputElement>(null);
+
+  const formRef =
+    useRef<HTMLFormElement>(null);
+  const imagesValidationTargetRef =
+    useRef<HTMLElement | null>(null);
+  const digitalFileValidationTargetRef =
+    useRef<HTMLElement | null>(null);
+  const pendingValidationFocus =
+    useRef(false);
 
   const imagesRef =
     useRef<ProductImage[]>([]);
@@ -182,6 +193,64 @@ const ProductsNew = () => {
 
   const [errors, setErrors] =
     useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (!pendingValidationFocus.current) {
+      return;
+    }
+
+    pendingValidationFocus.current = false;
+    const formElement = formRef.current;
+    if (!formElement) {
+      return;
+    }
+
+    const invalidControl = Array.from(formElement.elements).find(
+      (control) => control.getAttribute("aria-invalid") === "true",
+    );
+    if (!(invalidControl instanceof HTMLElement)) {
+      return;
+    }
+
+    const isImageInput = invalidControl === fileInputRef.current;
+    const isDigitalFileInput = invalidControl === digitalFileInputRef.current;
+    const target = isImageInput
+      ? imagesValidationTargetRef.current
+      : isDigitalFileInput
+        ? digitalFileValidationTargetRef.current
+        : invalidControl;
+    if (!target) {
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? "instant" : "smooth",
+      block: "center",
+      inline: "nearest",
+    });
+
+    const activeElement = document.activeElement;
+    const isEditingField =
+      (activeElement instanceof HTMLInputElement ||
+        activeElement instanceof HTMLTextAreaElement ||
+        activeElement instanceof HTMLSelectElement) &&
+      formElement.contains(activeElement);
+    const isDisabledControl =
+      (invalidControl instanceof HTMLInputElement ||
+        invalidControl instanceof HTMLTextAreaElement ||
+        invalidControl instanceof HTMLSelectElement) &&
+      invalidControl.disabled;
+
+    if (
+      !isEditingField &&
+      (isImageInput || isDigitalFileInput || !isDisabledControl)
+    ) {
+      target.focus({ preventScroll: true });
+    }
+  }, [errors]);
 
   /* =======================================================
      FORM
@@ -336,156 +405,16 @@ const ProductsNew = () => {
   ======================================================= */
 
   const validateForm = () => {
-    const nextErrors: Record<
-      string,
-      string
-    > = {};
-
-    /* ---------------- Product name ---------------- */
-
-    if (!form.productName.trim()) {
-      nextErrors.productName =
-        "Product name is required.";
-    }
-
-    /* ---------------- Price ---------------- */
-
-    if (!form.price.trim()) {
-      nextErrors.price =
-        "Price is required.";
-    } else {
-      const price = Number(
-        form.price.replace(/\s/g, ""),
-      );
-
-      if (
-        !Number.isFinite(price) ||
-        price < 0
-      ) {
-        nextErrors.price =
-          "Enter a valid price.";
-      }
-    }
-
-    /* ---------------- Compare price ---------------- */
-
-    if (form.comparePrice.trim()) {
-      const price = Number(
-        form.price.replace(/\s/g, ""),
-      );
-
-      const comparePrice = Number(
-        form.comparePrice.replace(
-          /\s/g,
-          "",
-        ),
-      );
-
-      if (
-        !Number.isFinite(
-          comparePrice,
-        ) ||
-        comparePrice < 0
-      ) {
-        nextErrors.comparePrice =
-          "Enter a valid compare price.";
-      } else if (
-        Number.isFinite(price) &&
-        comparePrice < price
-      ) {
-        nextErrors.comparePrice =
-          "Compare price must be higher than the selling price.";
-      }
-    }
-
-    /* ---------------- Description ---------------- */
-
-    if (
-      form.description.length >
-      MAX_DESCRIPTION_LENGTH
-    ) {
-      nextErrors.description =
-        "Description is too long.";
-    }
-
-    /* ---------------- Inventory ---------------- */
-
-    if (form.productType === "physical") {
-      if (form.stock === "") {
-        nextErrors.stock =
-          "Stock is required.";
-      } else {
-        const stock = Number(
-          form.stock,
-        );
-
-        if (
-          !Number.isSafeInteger(stock) ||
-          stock < 0 ||
-          stock > 2147483647
-        ) {
-          nextErrors.stock =
-            "Le stock doit être un entier compris entre 0 et 2147483647.";
-        }
-      }
-    }
-
-    for (const [field, label, value] of [
-      ["weight", "Poids", form.weight],
-      ["length", "Longueur", form.length],
-      ["width", "Largeur", form.width],
-      ["height", "Hauteur", form.height],
-    ] as const) {
-      if (value.trim()) {
-        const dimension = Number(value);
-        if (!Number.isFinite(dimension) || dimension < 0) {
-          nextErrors[field] = `${label} doit être un nombre positif ou nul.`;
-        }
-      }
-    }
-
-    if (errors.images) {
-      nextErrors.images = errors.images;
-    }
-
-    /* ---------------- Options ---------------- */
-
-    if (form.hasOptions) {
-      const validOptions =
-        form.optionValues.filter(
-          (value) =>
-            value.trim() !== "",
-        );
-
-      if (!form.optionName.trim()) {
-        nextErrors.optionName =
-          "Option name is required.";
-      }
-
-      if (!validOptions.length) {
-        nextErrors.optionValues =
-          "Add at least one value.";
-      }
-    }
-
-    /* ---------------- Digital file ---------------- */
-
-    if (
-      form.productType === "digital" &&
-      !digitalFile &&
-      (!isEditing || !existingDigitalFile || removeExistingDigitalFile)
-    ) {
-      nextErrors.digitalFile =
-        "Veuillez sélectionner un fichier numérique.";
-    }
+    const nextErrors = validateProductForm(form, {
+      imageError: errors.images,
+      digitalFile,
+      isEditing,
+      existingDigitalFile: Boolean(existingDigitalFile),
+      removeExistingDigitalFile,
+    });
 
     setErrors(nextErrors);
-
-    return (
-      Object.keys(
-        nextErrors,
-      ).length === 0
-    );
+    return nextErrors;
   };
 
   /* =======================================================
@@ -493,10 +422,10 @@ const ProductsNew = () => {
   ======================================================= */
 
   const handleReview = () => {
-    const isValid =
-      validateForm();
+    const nextErrors = validateForm();
 
-    if (!isValid) {
+    if (Object.keys(nextErrors).length > 0) {
+      pendingValidationFocus.current = true;
       return;
     }
 
@@ -532,11 +461,11 @@ const ProductsNew = () => {
        Revalidate before creation
     ----------------------------------------------- */
 
-    const isValid =
-      validateForm();
+    const nextErrors = validateForm();
 
-    if (!isValid) {
+    if (Object.keys(nextErrors).length > 0) {
       setShowReview(false);
+      pendingValidationFocus.current = true;
       return;
     }
 
@@ -768,13 +697,13 @@ const ProductsNew = () => {
       <section className="mx-auto max-w-xl p-6" role="alert">
         <h1 className="text-sm font-semibold text-gray-900">Produit indisponible</h1>
         <p className="mt-2 text-xs text-gray-600">{loadError}</p>
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           onClick={() => navigate("/dashboard/marketplace")}
-          className="mt-4 rounded-lg bg-gray-900 px-4 py-2 text-xs font-semibold text-white"
+          className="mt-4!"
         >
           Retour au catalogue
-        </button>
+        </Button>
       </section>
     );
   }
@@ -799,6 +728,7 @@ const ProductsNew = () => {
         "
       >
         <form
+          ref={formRef}
           onSubmit={handleSubmit}
           className="min-w-0! animate-in!"
         >
@@ -945,6 +875,9 @@ const ProductsNew = () => {
                 fileInputRef={
                   fileInputRef
                 }
+                validationTargetRef={(element) => {
+                  imagesValidationTargetRef.current = element;
+                }}
                 errors={errors}
                 onChange={
                   handleImagesChange
@@ -966,6 +899,9 @@ const ProductsNew = () => {
                   inputRef={
                     digitalFileInputRef
                   }
+                  validationTargetRef={(element) => {
+                    digitalFileValidationTargetRef.current = element;
+                  }}
                   error={
                     errors.digitalFile
                   }

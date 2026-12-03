@@ -65,6 +65,77 @@
   --card-foreground: #0f172a;
   --border: #e2e8f0;
   --muted: #64748b;
+
+  /* SEMANTIC COLORS */
+  --app-color-success: var(--app-green-700);
+  --app-color-success-bg: var(--app-green-50);
+  --app-color-success-border: var(--app-green-200);
+  --app-color-warning: var(--app-orange-700);
+  --app-color-warning-bg: var(--app-orange-50);
+  --app-color-warning-border: var(--app-orange-200);
+  --app-color-danger: #b91c1c;
+  --app-color-danger-bg: #fef2f2;
+  --app-color-danger-border: #fecaca;
+  --app-color-info: var(--app-primary-700);
+  --app-color-info-bg: var(--app-primary-50);
+  --app-color-info-border: var(--app-primary-200);
+
+  /* TYPOGRAPHY SCALE */
+  --app-font-size-xs: 0.75rem;
+  --app-font-size-sm: 0.875rem;
+  --app-font-size-base: 1rem;
+  --app-font-size-lg: 1.125rem;
+  --app-font-size-xl: 1.25rem;
+  --app-font-size-2xl: 1.5rem;
+  --app-font-size-3xl: 1.875rem;
+  --app-line-height-tight: 1.25;
+  --app-line-height-normal: 1.5;
+  --app-line-height-relaxed: 1.75;
+
+  /* SPACING SCALE */
+  --app-space-1: 0.25rem;
+  --app-space-2: 0.5rem;
+  --app-space-3: 0.75rem;
+  --app-space-4: 1rem;
+  --app-space-5: 1.25rem;
+  --app-space-6: 1.5rem;
+  --app-space-8: 2rem;
+  --app-space-10: 2.5rem;
+  --app-space-12: 3rem;
+  --app-space-16: 4rem;
+
+  /* BORDER RADII */
+  --app-radius-sm: 0.25rem;
+  --app-radius-md: 0.375rem;
+  --app-radius-lg: 0.5rem;
+  --app-radius-xl: 0.75rem;
+  --app-radius-2xl: 1rem;
+  --app-radius-full: 9999px;
+
+  /* SHADOWS */
+  --app-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --app-shadow-md: 0 4px 6px -1px rgb(15 23 42 / 0.1),
+    0 2px 4px -2px rgb(15 23 42 / 0.1);
+  --app-shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.1),
+    0 4px 6px -4px rgb(15 23 42 / 0.1);
+
+  /* DIMENSIONS */
+  --app-content-width: 80rem;
+  --app-sidebar-width: 16rem;
+  --app-control-height-sm: 2rem;
+  --app-control-height-md: 2.5rem;
+  --app-control-height-lg: 3rem;
+
+  /* INTERACTION STATES */
+  --app-focus-ring-width: 2px;
+  --app-focus-ring-offset: 2px;
+  --app-focus-ring-color: var(--app-primary-600);
+  --app-disabled-opacity: 0.5;
+  --app-transition-fast: 150ms;
+  --app-transition-normal: 200ms;
+  --app-transition-slow: 300ms;
+  --app-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --app-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* =========================================================
@@ -76,7 +147,19 @@
   --font-heading: var(--font-platform);
   --font-mono: var(--font-platform);
 
+  --breakpoint-xs: 20rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+  --breakpoint-3xl: 120rem;
+
   --color-white: var(--card);
+  --color-success: var(--app-color-success);
+  --color-warning: var(--app-color-warning);
+  --color-danger: var(--app-color-danger);
+  --color-info: var(--app-color-info);
 
   --color-gray-50: var(--app-gray-50);
   --color-gray-100: var(--app-gray-100);

@@ -4,6 +4,10 @@ import {
   FileText,
 
 } from "lucide-react";
+import {
+  formControlClassName,
+  formTextareaClassName,
+} from "@/components/ui/formControlStyles";
 
 import type {
   ProductFormData,
@@ -25,6 +29,7 @@ const ProductDetailsSkeleton = () => {
       className="
         overflow-hidden!
         rounded-2xl!
+        app-form-squircle
         border!
         border-gray-200!
         bg-white!
@@ -79,25 +84,6 @@ const ProductDetailsSkeleton = () => {
   );
 };
 
-const inputClass = `
-  h-10!
-  w-full!
-  min-w-0!
-  rounded-lg!
-  border!
-  border-gray-200!
-  bg-white!
-  px-3!
-  text-[11px]!
-  font-medium!
-  text-gray-900!
-  outline-none!
-  transition-all!
-  duration-150!
-  placeholder:text-gray-400!
-  focus:border-gray-300!                   focus:ring-2!                   focus:ring-gray-900/5!
-`;
-
 const ProductDetails = ({
   form,
   errors,
@@ -113,6 +99,7 @@ const ProductDetails = ({
       className="
         overflow-hidden!
         rounded-2xl!
+        app-form-squircle
         border!
         border-gray-200!
         bg-white!
@@ -201,13 +188,15 @@ const ProductDetails = ({
               <select
                 id="product-category"
                 value={form.category}
+                aria-invalid={Boolean(errors.category)}
+                aria-describedby={errors.category ? "product-category-error" : undefined}
                 onChange={(event) =>
                   updateForm(
                     "category",
                     event.target.value,
                   )
                 }
-                className={`${inputClass} appearance-none! pr-9!`}
+                className={`${formControlClassName} appearance-none pr-9`}
               >
                 <option value="">
                   Sélectionnez une catégorie
@@ -265,7 +254,7 @@ const ProductDetails = ({
             </div>
 
             {errors.category && (
-              <ErrorText>
+              <ErrorText id="product-category-error">
                 {errors.category}
               </ErrorText>
             )}
@@ -332,36 +321,15 @@ const ProductDetails = ({
                 event.target.value,
               )
             }
+            aria-invalid={Boolean(errors.description)}
+            aria-describedby={errors.description ? "product-description-error" : undefined}
             placeholder="Décrivez votre produit…"
             rows={6}
-            className="
-              w-full!
-              min-w-0!
-              resize-none!
-              rounded-lg!
-              border!
-              border-gray-200!
-              bg-{#fafafa}!
-              px-3!
-              py-2.5!
-              text-[11px]!
-              font-medium!
-              leading-5!
-              text-gray-900!
-              outline-none!
-              transition-all!
-              duration-150!
-              placeholder:text-gray-400!
-            focus:border-gray-300! 
-                             
-            focus:ring-2!   
-                                            
-            focus:ring-gray-900/5!
-            "
+            className={`${formTextareaClassName} resize-none`}
           />
 
           {errors.description && (
-            <ErrorText>
+            <ErrorText id="product-description-error">
               {errors.description}
             </ErrorText>
           )}
@@ -406,16 +374,18 @@ const Field = ({
           id={id}
           type="text"
           value={value}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
           placeholder={placeholder}
           onChange={(event) =>
             onChange(event.target.value)
           }
-          className={inputClass}
+          className={formControlClassName}
         />
       </div>
 
       {error && (
-        <ErrorText>{error}</ErrorText>
+        <ErrorText id={`${id}-error`}>{error}</ErrorText>
       )}
     </div>
   );
@@ -513,12 +483,14 @@ const TypeOption = ({
 };
 
 const ErrorText = ({
+  id,
   children,
 }: {
+  id?: string;
   children: React.ReactNode;
 }) => {
   return (
-    <p className="mt-1.5! text-[9px]! font-medium! text-red-500!">
+    <p id={id} className="mt-1.5! text-[9px]! font-medium! text-red-500!">
       {children}
     </p>
   );
