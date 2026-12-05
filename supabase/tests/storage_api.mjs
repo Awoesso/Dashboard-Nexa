@@ -540,8 +540,8 @@ async function main() {
           owner.label === "marchand A" &&
           other.label === "marchand B"
         ) {
-          await expectError(
-            "avatars: marchand B ne peut pas lire A via l’API authentifiée",
+          await expectSuccess(
+            "avatars public: marchand B peut lire A via l’API authentifiée",
             publicRead,
           );
         } else if (isPublic) {
