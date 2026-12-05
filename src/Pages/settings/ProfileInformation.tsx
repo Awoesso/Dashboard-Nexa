@@ -27,6 +27,7 @@ import { supabase } from "@/lib/supabase";
 import { getOwnedAvatarObjectPath } from "@/lib/avatarStorage";
 import { UserAuth } from "@/Context/Authcontext";
 import { useProfile } from "@/Context/useProfile";
+import { APP_NAME } from "@/lib/appConfig";
 
 /* =========================================================
    TYPES
@@ -47,7 +48,7 @@ type NotificationPreferences = {
 ========================================================= */
 
 const STORAGE_KEY =
-  "orion-settings-notifications";
+  `${APP_NAME.toLowerCase()}-settings-notifications`;
 
 const DEFAULT_NOTIFICATIONS: NotificationPreferences = {
   orders: true,
@@ -1783,7 +1784,7 @@ const LogoutModal = ({
                 id="logout-title"
                 className="font-heading! text-sm! font-semibold! tracking-tight! text-gray-900!"
               >
-                Sign out of Orion?
+                Se déconnecter de {APP_NAME} ?
               </h3>
 
               <p

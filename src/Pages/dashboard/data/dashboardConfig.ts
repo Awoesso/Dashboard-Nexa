@@ -2,19 +2,20 @@ import type { DashboardConfig } from "../dashboard.types";
 import type { DocumentItem } from "./documentsData";
 import { documentsData } from "./documentsData";
 import { chartData, type ChartDataItem } from "./chartData";
+import { APP_NAME } from "@/lib/appConfig";
 
 export const dashboardConfig: DashboardConfig<
   DocumentItem,
   ChartDataItem
 > = {
-  brandName: "Orion",
+  brandName: APP_NAME,
 
   currency: "XOF",
 
   metrics: [
     {
       id: "earnings",
-      label: "Total Earnings",
+      label: "Revenus totaux",
       value: 138450,
       currency: "XOF",
       change: 23,
@@ -36,7 +37,7 @@ export const dashboardConfig: DashboardConfig<
     },
     {
       id: "sales",
-      label: "Total Sales",
+      label: "Ventes totales",
       value: 97,
       change: 14,
     period:""

@@ -3,12 +3,13 @@ import { ArrowUpRight, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import Btncomponents from "./Btncomponents";
+import { APP_NAME } from "@/lib/appConfig";
 
 const navigationLinks = [
-  { label: "Produits", to: "/" },
-  { label: "Tarification", to: "/" },
-  { label: "Ressources", to: "/" },
-  { label: "À propos", to: "/" },
+  { label: "Produits" },
+  { label: "Tarification" },
+  { label: "Ressources" },
+  { label: "À propos" },
 ];
 
 const PublicHeader = () => {
@@ -50,18 +51,17 @@ const PublicHeader = () => {
             height={32}
             className="h-8 w-8 object-contain"
           />
-          VendorShell
+          {APP_NAME}
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden gap-8 lg:flex">
           {navigationLinks.map((item) => (
-            <Link
+            <span
               key={item.label}
-              to={item.to}
-              className="text-sm text-gray-600! hover:text-blue-900!"
+              className="text-sm text-gray-600!"
             >
-              {item.label}
-            </Link>
+              {item.label} — Bientôt
+            </span>
           ))}
         </nav>
       </div>
@@ -74,7 +74,7 @@ const PublicHeader = () => {
           >
             Connexion
           </Link>
-          <Btncomponents to="/signup" label="Essayez VendorShell gratuitement" />
+          <Btncomponents to="/signup" label={`Essayez ${APP_NAME} gratuitement`} />
         </div>
 
         <button
@@ -133,22 +133,16 @@ const PublicHeader = () => {
                   aria-label="Liens du menu"
                   className="flex flex-col"
                 >
-                  {navigationLinks.map((item, index) => (
+                    {navigationLinks.map((item, index) => (
                     <div key={item.label}>
-                      <Link
-                        to={item.to}
-                        onClick={closeMenu}
-                        className="group flex items-center gap-5 border-b border-white/15 py-4 text-3xl font-medium text-black transition-colors hover:text-blue-300 sm:text-4xl"
+                      <span
+                        className="group flex items-center gap-5 border-b border-white/15 py-4 text-3xl font-medium text-gray-600 sm:text-4xl"
                       >
                         <span className="w-7 text-xs font-normal text-black/60">
                           0{index + 1}
                         </span>
-                        <span className="flex-1">{item.label}</span>
-                        <ArrowUpRight
-                          size={22}
-                          className="opacity-0 transition-opacity group-hover:opacity-100"
-                      />
-                    </Link>
+                        <span className="flex-1">{item.label} — Bientôt</span>
+                      </span>
                   </div>
                 ))}
               </nav>

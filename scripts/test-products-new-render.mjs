@@ -65,8 +65,16 @@ const vite = await createServer({
 const { default: ProductsNew } = await vite.ssrLoadModule(
   "/src/Pages/products/ProductsNew.tsx",
 );
-const { validateProductForm } = await vite.ssrLoadModule(
+const {
+  COMPARE_PRICE_INVALID_FORMAT_MESSAGE,
+  parseProductPrice,
+  PRICE_INVALID_FORMAT_MESSAGE,
+  validateProductForm,
+} = await vite.ssrLoadModule(
   "/src/Pages/products/productValidation.ts",
+);
+const { default: ProductPricing } = await vite.ssrLoadModule(
+  "/src/Pages/products/ProductPricing.tsx",
 );
 
 const emptyProductForm = {
@@ -111,6 +119,21 @@ function renderProductsNew(storeState) {
   assert.match(markup, /data-store-state="(?:ready|loading)"/);
   assert.ok(markup.length > 0);
 }
+
+const validPriceForm = (overrides = {}) => ({
+  ...emptyProductForm,
+  productName: "Produit test",
+  price: "1000",
+  ...overrides,
+});
+
+const validatePriceForm = (form) =>
+  validateProductForm(form, {
+    digitalFile: null,
+    isEditing: false,
+    existingDigitalFile: false,
+    removeExistingDigitalFile: false,
+  });
 
 after(async () => {
   await vite.close();
@@ -160,7 +183,93 @@ test("product review rejects a malformed price", () => {
       removeExistingDigitalFile: false,
     },
   );
-  assert.equal(errors.price, "Saisissez un prix valide, supérieur ou égal à zéro.");
+  assert.equal(errors.price, PRICE_INVALID_FORMAT_MESSAGE);
+});
+
+test("compare price is optional when empty", () => {
+  assert.deepEqual(
+    validatePriceForm(validPriceForm({ comparePrice: "" })),
+    {},
+  );
+});
+
+test("compare price equal to the sale price is accepted", () => {
+  assert.deepEqual(
+    validatePriceForm(validPriceForm({ comparePrice: "1 000" })),
+    {},
+  );
+});
+
+test("compare price below the sale price is rejected", () => {
+  assert.equal(
+    validatePriceForm(validPriceForm({ comparePrice: "999" })).comparePrice,
+    "Le prix de comparaison doit être supérieur ou égal au prix de vente.",
+  );
+});
+
+test("compare price above the sale price is accepted", () => {
+  assert.deepEqual(
+    validatePriceForm(validPriceForm({ comparePrice: "1 200" })),
+    {},
+  );
+});
+
+test("comma decimals and grouped spaces are parsed", () => {
+  assert.equal(parseProductPrice("1 234,56"), 1234.56);
+  assert.equal(parseProductPrice("1\u00a0234,56"), 1234.56);
+  assert.deepEqual(
+    validatePriceForm(
+      validPriceForm({
+        price: "1 000,50",
+        comparePrice: "1 200,75",
+      }),
+    ),
+    {},
+  );
+});
+
+test("currency symbols are rejected with an inline compare-price error", () => {
+  const form = validPriceForm({ comparePrice: "1 200 XOF" });
+  const errors = validatePriceForm(form);
+  assert.equal(errors.comparePrice, COMPARE_PRICE_INVALID_FORMAT_MESSAGE);
+
+  const markup = renderToString(
+    createElement(ProductPricing, {
+      form,
+      errors,
+      updateForm: () => {},
+    }),
+  );
+  assert.match(markup, /aria-describedby="product-compare-price-error"/);
+  assert.ok(
+    markup.indexOf('id="product-compare-price-error"') >
+      markup.indexOf('id="product-compare-price"'),
+  );
+  assert.match(markup, /Saisissez un prix comparé valide/);
+});
+
+test("an empty sale price remains an error even with a compare price", () => {
+  const errors = validatePriceForm(
+    validPriceForm({ price: "", comparePrice: "1 200" }),
+  );
+  assert.equal(errors.price, "Le prix est obligatoire.");
+  assert.equal(errors.comparePrice, undefined);
+});
+
+test("zero sale price is valid with an empty, equal, or higher compare price", () => {
+  for (const comparePrice of ["", "0", "1"]) {
+    assert.deepEqual(
+      validatePriceForm(validPriceForm({ price: "0", comparePrice })),
+      {},
+    );
+  }
+});
+
+test("invalid sale-price format receives a field error", () => {
+  const errors = validatePriceForm(
+    validPriceForm({ price: "1 000 XOF" }),
+  );
+  assert.equal(errors.price, PRICE_INVALID_FORMAT_MESSAGE);
 });
 
 test("a complete physical product can be reviewed without an image", () => {

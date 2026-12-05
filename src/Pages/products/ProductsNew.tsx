@@ -18,6 +18,7 @@ import {
   type ProductImageBucket,
   type ProductFileRecord,
 } from "@/services/productsService";
+import { revokeProductImagePreview } from "@/services/productImageAccess";
 
 import ProductHeader from "@/Pages/products/ProductHeader";
 import ProductDetails from "@/Pages/products/ProductDetails";
@@ -32,6 +33,9 @@ import ProductPublication from "@/Pages/products/ProductPublication";
 import ProductActions from "@/Pages/products/ProductActions";
 import ProductReviewModal from "@/Pages/products/ProductReviewModal";
 import {
+  COMPARE_PRICE_INVALID_FORMAT_MESSAGE,
+  parseProductPrice,
+  PRICE_INVALID_FORMAT_MESSAGE,
   validateProductForm,
 } from "@/Pages/products/productValidation";
 
@@ -54,6 +58,7 @@ export interface ProductImage {
   storagePath?: string;
   storageBucket?: ProductImageBucket;
   preview: string;
+  previewError?: string;
 }
 
 export interface ProductFormData {
@@ -271,9 +276,7 @@ const ProductsNew = () => {
 
   const applyEditableProduct = useCallback((product: EditableProduct) => {
     imagesRef.current.forEach((image) => {
-      if (image.preview.startsWith("blob:")) {
-        URL.revokeObjectURL(image.preview);
-      }
+      revokeProductImagePreview(image.preview);
     });
     inventoryEdits.current = {
       trackInventory: false,
@@ -313,6 +316,7 @@ const ProductsNew = () => {
         storagePath: image.storage_path,
         storageBucket: image.storage_bucket,
         preview: image.preview_url,
+        previewError: image.preview_error,
       })),
     );
   }, []);
@@ -354,9 +358,7 @@ const ProductsNew = () => {
     return () => {
       imagesRef.current.forEach(
         (image) => {
-          if (image.preview.startsWith("blob:")) {
-            URL.revokeObjectURL(image.preview);
-          }
+          revokeProductImagePreview(image.preview);
         },
       );
     };
@@ -469,6 +471,26 @@ const ProductsNew = () => {
       return;
     }
 
+    const price = parseProductPrice(form.price);
+    const hasComparePrice = Boolean(form.comparePrice.trim());
+    const comparePrice = hasComparePrice
+      ? parseProductPrice(form.comparePrice)
+      : null;
+
+    if (price === null || (hasComparePrice && comparePrice === null)) {
+      setShowReview(false);
+      setErrors({
+        ...(price === null
+          ? { price: PRICE_INVALID_FORMAT_MESSAGE }
+          : {}),
+        ...(hasComparePrice && comparePrice === null
+          ? { comparePrice: COMPARE_PRICE_INVALID_FORMAT_MESSAGE }
+          : {}),
+      });
+      pendingValidationFocus.current = true;
+      return;
+    }
+
     setIsCreating(true);
 
     setErrors((current) => {
@@ -485,23 +507,6 @@ const ProductsNew = () => {
       /* ---------------------------------------------
          PRICE
       --------------------------------------------- */
-
-      const price = Number(
-        form.price.replace(
-          /\s/g,
-          "",
-        ),
-      );
-
-      const comparePrice =
-        form.comparePrice.trim()
-          ? Number(
-              form.comparePrice.replace(
-                /\s/g,
-                "",
-              ),
-            )
-          : null;
 
       const dimensionValue = (value: string) =>
         value.trim() ? Number(value) : null;
@@ -872,6 +877,7 @@ const ProductsNew = () => {
 
               <ProductImages
                 images={images}
+                productName={form.productName}
                 fileInputRef={
                   fileInputRef
                 }

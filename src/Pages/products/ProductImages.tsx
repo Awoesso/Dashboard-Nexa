@@ -15,9 +15,12 @@ import {
   selectProductImageFiles,
 } from "@/lib/productImageUtils";
 import Button from "@/components/ui/Button";
+import ProductImageWithFallback from "@/components/products/ProductImageWithFallback";
+import { revokeProductImagePreview } from "@/services/productImageAccess";
 
 interface ProductImagesProps {
   images: ProductImage[];
+  productName?: string;
   fileInputRef: RefObject<HTMLInputElement>;
   validationTargetRef: (element: HTMLElement | null) => void;
   errors: Record<string, string>;
@@ -29,6 +32,7 @@ interface ProductImagesProps {
 
 const ProductImages = ({
   images,
+  productName = "",
   fileInputRef,
   validationTargetRef,
   errors,
@@ -76,11 +80,7 @@ const ProductImages = ({
       (image) => image.id === imageId,
     );
 
-    if (imageToRemove?.preview.startsWith("blob:")) {
-      URL.revokeObjectURL(
-        imageToRemove.preview,
-      );
-    }
+    revokeProductImagePreview(imageToRemove?.preview);
 
     onChange(
       images.filter(
@@ -92,9 +92,7 @@ const ProductImages = ({
 
   const handleClearAll = () => {
     images.forEach((image) => {
-      if (image.preview.startsWith("blob:")) {
-        URL.revokeObjectURL(image.preview);
-      }
+      revokeProductImagePreview(image.preview);
     });
     onChange([]);
     onError(null);
@@ -235,38 +233,32 @@ const ProductImages = ({
             (image, index) => (
               <div
                 key={image.id}
-                className="
-                  group!
-                  relative!
-                  aspect-square!
-                  overflow-hidden!
-                  rounded-xl!
-                  border!
-                  border-gray-200!
-                  bg-[#fafafa]!
-                "
+                className="min-w-0!"
               >
-                <img
-                  src={image.preview}
-                  alt={`Product image ${index + 1}`}
-                  className="h-full! w-full! object-cover!"
-                />
+                <div className="group! relative! aspect-square! overflow-hidden! rounded-xl! border! border-gray-200! bg-[#fafafa]!">
+                  <ProductImageWithFallback
+                    src={image.preview}
+                    productName={productName}
+                    alt={`${productName || "Produit"} — image ${index + 1}`}
+                    imageClassName="h-full! w-full! object-cover!"
+                    fallbackClassName="flex! h-full! w-full! items-center! justify-center! bg-gray-100! text-lg! font-semibold! text-gray-500!"
+                  />
 
-                {/* INDEX */}
-                <div className="absolute! left-2! top-2! rounded-md! bg-black/55! px-1.5! py-0.5! text-[9px]! font-semibold! text-white!">
-                  {index + 1}
-                </div>
+                  {/* INDEX */}
+                  <div className="absolute! left-2! top-2! rounded-md! bg-black/55! px-1.5! py-0.5! text-[9px]! font-semibold! text-white!">
+                    {index + 1}
+                  </div>
 
-                {/* REMOVE INDIVIDUAL IMAGE */}
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleRemove(
-                      image.id,
-                    )
-                  }
-                  aria-label={`Remove image ${index + 1}`}
-                  className="
+                  {/* REMOVE INDIVIDUAL IMAGE */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleRemove(
+                        image.id,
+                      )
+                    }
+                    aria-label={`Remove image ${index + 1}`}
+                    className="
                     absolute!
                     right-2!
                     top-2!
@@ -287,12 +279,21 @@ const ProductImages = ({
                     sm:opacity-0!
                     sm:group-hover:opacity-100!
                   "
-                >
-                  <X
-                    size={13}
-                    strokeWidth={2}
-                  />
-                </button>
+                  >
+                    <X
+                      size={13}
+                      strokeWidth={2}
+                    />
+                  </button>
+                </div>
+                {image.previewError && (
+                  <p
+                    role="status"
+                    className="mt-1! text-[9px]! font-medium! leading-tight! text-red-600!"
+                  >
+                    {image.previewError}
+                  </p>
+                )}
               </div>
             ),
           )}

@@ -16,18 +16,21 @@ import { useProfile } from "@/Context/useProfile";
 
 interface UserMenuPillProps {
   avatarUrl: string | null;
+  avatarInitials: string;
   altText?: string;
   className?: string;
 }
 
 const UserMenuPill = ({
   avatarUrl,
+  avatarInitials,
   altText = "User avatar",
   className = "",
 }: UserMenuPillProps) => {
   const [open, setOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState<string | null>(null);
+  const [avatarLoadFailed, setAvatarLoadFailed] = useState(false);
 
   const dropdownRef =
     useRef<HTMLDivElement>(null);
@@ -119,15 +122,16 @@ const UserMenuPill = ({
           ${className}
         `}
       >
-        {avatarUrl ? (
+        {avatarUrl && !avatarLoadFailed ? (
           <img
             src={avatarUrl}
             alt={altText}
+            onError={() => setAvatarLoadFailed(true)}
             className="h-7! w-7! rounded-full! object-cover! sm:h-8! sm:w-8!"
           />
         ) : (
-          <span className="flex h-7! w-7! items-center! justify-center! rounded-full! bg-gray-100! text-gray-500! sm:h-8! sm:w-8!">
-            <User size={16} aria-hidden="true" />
+          <span className="flex h-7! w-7! items-center! justify-center! rounded-full! bg-gray-100! text-[10px]! font-semibold! text-gray-600! sm:h-8! sm:w-8!">
+            {avatarInitials || <User size={16} aria-hidden="true" />}
           </span>
         )}
 
@@ -395,7 +399,15 @@ const Navbar = ({
         {/* ================= USER ================= */}
 
         <UserMenuPill
+          key={profile?.avatar_url ?? "no-avatar"}
           avatarUrl={profile?.avatar_url ?? null}
+          avatarInitials={[
+            profile?.first_name?.trim().charAt(0),
+            profile?.last_name?.trim().charAt(0),
+          ]
+            .filter((initial): initial is string => Boolean(initial))
+            .join("")
+            .toUpperCase()}
           altText="Photo de profil"
         />
 

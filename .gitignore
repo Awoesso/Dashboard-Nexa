@@ -21,6 +21,11 @@ supabase/baseline_prod_schema.sql
 supabase/baseline_prod_data.sql
 supabase/*.dump
 supabase/.temp/
+supabase/.branches/
+supabase/diagnostics/
+supabase/proposals/
+REPO_AUDIT.md
+SECURITY_AND_CODE_ANALYSIS.md
 
 # Environment Variables 
 .env

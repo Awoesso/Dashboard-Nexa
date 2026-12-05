@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import usePushNotifications from "@/hooks/usePushNotifications";
 import Button from "@/components/ui/Button";
+import { APP_NAME } from "@/lib/appConfig";
 
 type NotificationPreferences = {
   orders: boolean;
@@ -24,7 +25,7 @@ const DEFAULT_SETTINGS: NotificationPreferences = {
   security: true,
 };
 
-const STORAGE_KEY = "orion-notification-settings";
+const STORAGE_KEY = `${APP_NAME.toLowerCase()}-notification-settings`;
 
 const NotificationSettings = () => {
   const {

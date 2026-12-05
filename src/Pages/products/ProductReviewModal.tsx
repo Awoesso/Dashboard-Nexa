@@ -13,6 +13,8 @@ import type {
   ProductImage,
 } from "@/Pages/products/ProductsNew";
 import Button from "@/components/ui/Button";
+import { parseProductPrice } from "@/Pages/products/productValidation";
+import ProductImageWithFallback from "@/components/products/ProductImageWithFallback";
 
 interface Props {
   form: ProductFormData;
@@ -33,20 +35,16 @@ const ProductReviewModal = ({
   onClose,
   onCreate,
 }: Props) => {
-  const price = form.price
-    ? `${Number(
-        form.price.replace(/\s/g, ""),
-      ).toLocaleString("fr-FR")} XOF`
-    : "0 XOF";
-
-  const comparePrice = form.comparePrice
-    ? `${Number(
-        form.comparePrice.replace(/\s/g, ""),
-      ).toLocaleString("fr-FR")} XOF`
+  const formatPrice = (value: string) => {
+    const amount = parseProductPrice(value);
+    return amount === null
+      ? "0 XOF"
+      : `${amount.toLocaleString("fr-FR")} XOF`;
+  };
+  const price = formatPrice(form.price);
+  const comparePrice = form.comparePrice.trim()
+    ? formatPrice(form.comparePrice)
     : null;
-
-  const previewImage =
-    images[0]?.preview || "/dashboard-preview.png";
 
   const isPhysical = form.productType === "physical";
 
@@ -109,10 +107,12 @@ const ProductReviewModal = ({
 
             <div className="overflow-hidden! rounded-xl! border! border-gray-200! bg-gray-50!">
               <div className="aspect-square!">
-                <img
-                  src={previewImage}
+                <ProductImageWithFallback
+                  src={images[0]?.preview}
+                  productName={form.productName}
                   alt={form.productName || "Produit"}
-                  className="h-full! w-full! object-cover!"
+                  imageClassName="h-full! w-full! object-cover!"
+                  fallbackClassName="flex! h-full! w-full! items-center! justify-center! bg-gray-100! text-3xl! font-semibold! text-gray-500!"
                 />
               </div>
 

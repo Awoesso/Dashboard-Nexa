@@ -50,7 +50,7 @@ const NotFound = () => {
         {/* Footer */}{" "}
         <div className="mt-12">
           {" "}
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             {" "}
             VendorShell Digital Asset Platform{" "}
           </p>{" "}

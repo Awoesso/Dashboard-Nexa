@@ -2,6 +2,27 @@ import type { ProductFormData } from "./ProductsNew";
 
 export const MAX_PRODUCT_DESCRIPTION_LENGTH = 1000;
 
+export const PRICE_INVALID_FORMAT_MESSAGE =
+  "Saisissez un prix valide (ex. 1 234,50), sans symbole de devise.";
+export const COMPARE_PRICE_INVALID_FORMAT_MESSAGE =
+  "Saisissez un prix comparé valide (ex. 1 234,50), sans symbole de devise.";
+
+export const parseProductPrice = (
+  value: string,
+): number | null => {
+  const normalized = value
+    .trim()
+    .replace(/\s/g, "")
+    .replace(",", ".");
+
+  if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) {
+    return null;
+  }
+
+  const amount = Number(normalized);
+  return Number.isFinite(amount) ? amount : null;
+};
+
 export const validateProductForm = (
   form: ProductFormData,
   {
@@ -27,19 +48,24 @@ export const validateProductForm = (
   if (!form.price.trim()) {
     errors.price = "Le prix est obligatoire.";
   } else {
-    const price = Number(form.price.replace(/\s/g, ""));
-    if (!Number.isFinite(price) || price < 0) {
+    const price = parseProductPrice(form.price);
+    if (price === null) {
+      errors.price = PRICE_INVALID_FORMAT_MESSAGE;
+    } else if (price < 0) {
       errors.price = "Saisissez un prix valide, supérieur ou égal à zéro.";
     }
   }
 
   if (form.comparePrice.trim()) {
-    const price = Number(form.price.replace(/\s/g, ""));
-    const comparePrice = Number(form.comparePrice.replace(/\s/g, ""));
+    const price = parseProductPrice(form.price);
+    const comparePrice = parseProductPrice(form.comparePrice);
 
-    if (!Number.isFinite(comparePrice) || comparePrice < 0) {
-      errors.comparePrice = "Saisissez un prix de comparaison valide.";
-    } else if (Number.isFinite(price) && comparePrice < price) {
+    if (comparePrice === null) {
+      errors.comparePrice = COMPARE_PRICE_INVALID_FORMAT_MESSAGE;
+    } else if (comparePrice < 0) {
+      errors.comparePrice =
+        "Le prix comparé doit être supérieur ou égal à zéro.";
+    } else if (price !== null && comparePrice < price) {
       errors.comparePrice =
         "Le prix de comparaison doit être supérieur ou égal au prix de vente.";
     }

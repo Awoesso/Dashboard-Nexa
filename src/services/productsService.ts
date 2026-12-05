@@ -1,5 +1,8 @@
 import { supabase } from "../lib/supabase";
-import { fetchProductImagePreview } from "./productImageAccess";
+import {
+  fetchProductImagePreview,
+  getProductImageAccessErrorMessage,
+} from "./productImageAccess";
 import {
   prepareProductImageForUpload,
   validateProductImageCount,
@@ -112,6 +115,7 @@ export interface EditableProduct {
     storage_bucket: ProductImageBucket;
     sort_order: number;
     preview_url: string;
+    preview_error?: string;
   }>;
 }
 
@@ -522,10 +526,12 @@ export const getProductForEdit = async (
     .sort((left, right) => (left.sort_order ?? 0) - (right.sort_order ?? 0))
     .map(async (image) => {
       let previewUrl = "";
+      let previewError: string | undefined;
       try {
         previewUrl = await fetchProductImagePreview(image.id);
-      } catch (previewError) {
-        console.error(`Unable to preview product image ${image.id}:`, previewError);
+      } catch (error) {
+        console.error(`Unable to preview product image ${image.id}:`, error);
+        previewError = getProductImageAccessErrorMessage(error);
       }
 
       return {
@@ -535,6 +541,7 @@ export const getProductForEdit = async (
           (image.storage_bucket || IMAGE_BUCKET) as ProductImageBucket,
         sort_order: image.sort_order ?? 0,
         preview_url: previewUrl,
+        preview_error: previewError,
       };
     }));
 

@@ -288,7 +288,7 @@ const LivePreview = ({ device }: { device: StorePreviewDevice }) => {
         {publishedProducts.length ? (
           publishedProducts.map((product) => (
             <article key={product.id} className="overflow-hidden rounded-xl border border-slate-200">
-              <div className="flex h-24 items-center justify-center bg-slate-100 text-slate-400">
+              <div className="flex h-24 items-center justify-center bg-slate-100 text-slate-500">
                 <ShoppingBag size={20} />
               </div>
               <div className="p-3">

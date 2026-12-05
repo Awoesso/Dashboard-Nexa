@@ -10,6 +10,8 @@ import {
 import { formSurfaceClassName } from "@/components/ui/formControlStyles";
 
 import { MAX_PRODUCT_IMAGES } from "@/lib/productImageUtils";
+import { parseProductPrice } from "./productValidation";
+import ProductImageWithFallback from "@/components/products/ProductImageWithFallback";
 
 import type {
   ProductFormData,
@@ -26,11 +28,9 @@ interface ProductPreviewProps {
 const formatPrice = (
   value: string,
 ) => {
-  const amount = Number(
-    value.replace(/\s/g, ""),
-  );
+  const amount = parseProductPrice(value);
 
-  if (!Number.isFinite(amount)) {
+  if (amount === null) {
     return "0 XOF";
   }
 
@@ -169,35 +169,25 @@ const ProductPreview = ({
          
 
           <h2 className="app-section-title mt-1! text-gray-900!">
-            Product summary
+            Résumé du produit
           </h2>
         </div>
 
         <span className="shrink-0! rounded-full! border! border-blue-200! bg-blue-50! px-2! py-1! text-[9px]! font-semibold! text-blue-600!">
-          Preview
+          Aperçu
         </span>
       </div>
 
       {/* PRODUCT IDENTITY */}
       <div className="rounded-2xl! border! border-gray-200! bg-[#fafafa]! p-3!">
         <div className="flex! min-w-0! items-center! gap-3!">
-          {firstImage ? (
-            <img
-              src={firstImage}
-              alt={
-                form.productName ||
-                "Aperçu du produit"
-              }
-              className="h-14! w-14! shrink-0! rounded-xl! border! border-gray-200! object-cover!"
-            />
-          ) : (
-            <div className="flex! h-14! w-14! shrink-0! items-center! justify-center! rounded-xl! border! border-gray-200! bg-white! text-gray-300!">
-              <ImageIcon
-                size={20}
-                strokeWidth={1.6}
-              />
-            </div>
-          )}
+          <ProductImageWithFallback
+            src={firstImage}
+            productName={form.productName}
+            alt={form.productName || "Aperçu du produit"}
+            imageClassName="h-14! w-14! shrink-0! rounded-xl! border! border-gray-200! object-cover!"
+            fallbackClassName="flex! h-14! w-14! shrink-0! items-center! justify-center! rounded-xl! border! border-gray-200! bg-white! text-lg! font-semibold! text-gray-500!"
+          />
 
           <div className="min-w-0! flex-1!">
             <h3 className="truncate! text-[12px]! font-semibold! tracking-tight! text-gray-900! sm:text-[13px]!">
@@ -421,11 +411,11 @@ const ProductPreview = ({
         <div className="flex! items-center! justify-between! gap-3!">
           <div className="min-w-0!">
             <p className="text-[11px]! font-semibold! text-gray-900!">
-              Completion
+              Complétion
             </p>
 
             <p className="mt-0.5! text-[9px]! font-medium! text-gray-500!">
-              Product setup progress.
+              Progression de la configuration du produit.
             </p>
           </div>
 

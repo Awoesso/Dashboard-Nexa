@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
+    "test:navbar-avatar": "node scripts/test-navbar-avatar.mjs",
+    "test:product-image-access": "node scripts/test-product-image-access.mjs",
     "test:products-new-render": "node scripts/test-products-new-render.mjs",
     "test:product-images": "node scripts/test-product-images.mjs",
     "test:realtime-strictmode": "node scripts/test-realtime-strictmode.mjs",
@@ -16,7 +18,6 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.112.4",
     "@tailwindcss/vite": "^4.3.3",
-    "framer-motion": "^14.3.0",
     "lucide-react": "^1.31.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

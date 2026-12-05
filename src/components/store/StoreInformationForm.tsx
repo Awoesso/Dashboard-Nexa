@@ -1,5 +1,6 @@
 import { Save } from "lucide-react";
 import type { StoreFieldErrors, StoreFormValues } from "@/types/store";
+import { APP_NAME } from "@/lib/appConfig";
 
 type StoreInformationFormProps = {
   values: StoreFormValues;
@@ -22,7 +23,7 @@ const StoreInformationForm = ({ values, errors, saving, message, onChange, onSav
       </Field>
       <Field label="Adresse (slug)" error={errors.slug}>
         <div className={`flex overflow-hidden rounded-lg! border! ${errors.slug ? "border-red-400!" : "border-gray-300!"}`}>
-          <span className="flex shrink-0 items-center border-r! border-gray-200! bg-gray-50! px-2.5 text-[10px]! text-gray-500!">orion.store/</span>
+          <span className="flex shrink-0 items-center border-r! border-gray-200! bg-gray-50! px-2.5 text-[10px]! text-gray-500!">{APP_NAME.toLowerCase()}.store/</span>
           <input value={values.slug} maxLength={60} onChange={(event) => onChange("slug", event.target.value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))} className="min-w-0 flex-1 px-3 py-2 text-[11px]! text-gray-900! outline-none!" />
         </div>
       </Field>

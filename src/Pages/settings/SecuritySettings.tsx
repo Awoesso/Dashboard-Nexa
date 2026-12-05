@@ -12,6 +12,7 @@ import {
 import { UserAuth } from "@/Context/Authcontext";
 import AccountSecurityActions from "./AccountSecurityActions";
 import Button from "@/components/ui/Button";
+import { APP_NAME } from "@/lib/appConfig";
 
 const SecuritySettings = () => {
   const { session, signOut } = UserAuth();
@@ -76,13 +77,13 @@ const SecuritySettings = () => {
            
 
             <h2 className="app-section-title text-gray-900!">
-              Security
+              Sécurité
             </h2>
           </div>
 
           <p className="mt-1! max-w-xl! text-[10px]! leading-5! text-gray-500! sm:text-[11px]!">
-            Manage your account access and current
-            session.
+            Gérez l’accès à votre compte et la session
+            active.
           </p>
         </div>
 
@@ -106,19 +107,19 @@ const SecuritySettings = () => {
 
               <div className="min-w-0!">
                 <p className="text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
-                  Account status
+                  Statut du compte
                 </p>
 
                 <p className="mt-0.5! text-[9px]! leading-4! text-gray-500! sm:text-[10px]!">
-                  Your Orion account is authenticated
-                  and active.
+                  Votre compte {APP_NAME} est authentifié
+                  et actif.
                 </p>
               </div>
             </div>
 
             <div className="flex! shrink-0! items-center! gap-1.5! text-[9px]! font-semibold! text-green-600!">
               <span className="h-1.5! w-1.5! rounded-full! bg-green-500!" />
-              Active
+              Actif
             </div>
           </div>
 
@@ -172,9 +173,9 @@ const SecuritySettings = () => {
                 </p>
 
                 <p className="mt-0.5! max-w-2xl! text-[9px]! leading-4! text-gray-500! sm:text-[10px]!">
-                  Authentication and active sessions
-                  are securely managed by your
-                  authentication provider.
+                  L’authentification et les sessions actives
+                  sont sécurisées par votre fournisseur
+                  d’authentification.
                 </p>
               </div>
             </div>
@@ -189,12 +190,11 @@ const SecuritySettings = () => {
              
               <div className="min-w-0!">
                 <p className="text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
-                  Sign out
+                  Déconnexion
                 </p>
 
                 <p className="mt-0.5! text-[9px]! leading-4! text-gray-500! sm:text-[10px]!">
-                  End your                   Actuelle Orion session
-                  on this device.
+                  Mettre fin à votre session {APP_NAME} sur cet appareil.
                 </p>
               </div>
             </div>
@@ -212,7 +212,7 @@ const SecuritySettings = () => {
                 strokeWidth={1.9}
               />
 
-              Sign out
+              Se déconnecter
             </Button>
           </div>
 
@@ -280,15 +280,15 @@ const SecuritySettings = () => {
                     id="logout-modal-title"
                     className="font-heading! text-sm! font-semibold! tracking-tight! text-gray-900!"
                   >
-                    Sign out of Orion?
+                    Se déconnecter de {APP_NAME} ?
                   </h3>
 
                   <p
                     id="logout-modal-description"
                     className="mt-1! text-[10px]! leading-relaxed! text-gray-500! sm:text-[11px]!"
                   >
-                    Are you sure you want to end your
-                    current session?
+                    Voulez-vous vraiment mettre fin à votre
+                    session actuelle ?
                   </p>
                 </div>
               </div>
@@ -334,8 +334,8 @@ const SecuritySettings = () => {
                 />
 
                 <p className="text-[9px]! leading-relaxed! text-gray-500! sm:text-[10px]!">
-                  You will need to sign in again to
-                  access your dashboard.
+                  Vous devrez vous reconnecter pour
+                  accéder à votre tableau de bord.
                 </p>
               </div>
             </div>
@@ -352,7 +352,7 @@ const SecuritySettings = () => {
                 disabled={isLoggingOut}
                 className="w-full! sm:w-auto!"
               >
-                Cancel
+                Annuler
               </Button>
 
               <Button
@@ -368,7 +368,7 @@ const SecuritySettings = () => {
                       size={13}
                       className="animate-spin!"
                     />
-                    Signing out...
+                    Déconnexion...
                   </>
                 ) : (
                   <>
@@ -376,7 +376,7 @@ const SecuritySettings = () => {
                       size={13}
                       strokeWidth={1.9}
                     />
-                    Sign out
+                    Se déconnecter
                   </>
                 )}
               </Button>

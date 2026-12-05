@@ -145,6 +145,7 @@ const ProductPricing = ({
             }
             value={form.comparePrice}
             placeholder="0"
+            error={errors.comparePrice}
             onChange={(value) =>
               updateForm(
                 "comparePrice",

@@ -6,7 +6,7 @@ import PublicFooter from "./PublicFooter";
 
 const PublicHome = () => {
   return (
-    <main className=" px-4 sm:px-6 lg:px-24 ">
+    <main className="public-home px-4 sm:px-6 lg:px-24">
       <div className="h-17">
         <PublicHeader />
       </div>
