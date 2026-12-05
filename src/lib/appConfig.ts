@@ -1,1 +1,1 @@
-export const APP_NAME = "VendorShell";
+export const APP_NAME = "VendorShell" ;
