@@ -44,7 +44,7 @@ export const ProfileProvider = ({
 
   const requestSequence = useRef(0);
 
-  const loadProfile = useCallback(async () => {
+  const loadProfile = useCallback(async (showLoading = true) => {
     const requestId = ++requestSequence.current;
 
     if (!session?.user?.id) {
@@ -54,7 +54,9 @@ export const ProfileProvider = ({
       return;
     }
 
-    setIsLoading(true);
+    if (showLoading) {
+      setIsLoading(true);
+    }
     setError(null);
 
     try {
@@ -64,7 +66,9 @@ export const ProfileProvider = ({
 
       if (result.error) {
         setError(result.error);
-        setProfile(null);
+        if (showLoading) {
+          setProfile(null);
+        }
       } else {
         setProfile(result.data);
       }
@@ -74,15 +78,22 @@ export const ProfileProvider = ({
       setError(
         profileError instanceof Error
           ? profileError.message
-          : "Impossible de charger votre profil."
+          : "Impossible de charger votre profil.",
       );
-      setProfile(null);
+      if (showLoading) {
+        setProfile(null);
+      }
     } finally {
       if (requestId === requestSequence.current) {
         setIsLoading(false);
       }
     }
   }, [session?.user?.id]);
+
+  const refreshProfile = useCallback(
+    () => loadProfile(false),
+    [loadProfile],
+  );
 
   useEffect(() => {
     if (authLoading) {
@@ -100,7 +111,7 @@ export const ProfileProvider = ({
         profile,
         isLoading,
         error,
-        refreshProfile: loadProfile,
+        refreshProfile,
       }}
     >
       {children}

@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
     "test:navbar-avatar": "node scripts/test-navbar-avatar.mjs",
+    "test:avatar-upload": "node scripts/test-avatar-upload.mjs",
     "test:product-image-access": "node scripts/test-product-image-access.mjs",
     "test:products-new-render": "node scripts/test-products-new-render.mjs",
     "test:product-images": "node scripts/test-product-images.mjs",

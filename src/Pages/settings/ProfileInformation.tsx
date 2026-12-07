@@ -25,6 +25,11 @@ import {
 
 import { supabase } from "@/lib/supabase";
 import { getOwnedAvatarObjectPath } from "@/lib/avatarStorage";
+import { getAvatarErrorMessage } from "@/lib/avatarImageUtils";
+import {
+  removeAvatarQuietly,
+  uploadAndSaveAvatar,
+} from "@/services/avatarService";
 import { UserAuth } from "@/Context/Authcontext";
 import { useProfile } from "@/Context/useProfile";
 import { APP_NAME } from "@/lib/appConfig";
@@ -150,6 +155,7 @@ const ProfileStoreSettings = () => {
 
   const fileInputRef =
     useRef<HTMLInputElement>(null);
+  const previousProfile = useRef<typeof profile>(null);
 
   /* =======================================================
      PROFILE → FORM
@@ -160,7 +166,20 @@ const ProfileStoreSettings = () => {
       return;
     }
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    const previous = previousProfile.current;
+    previousProfile.current = profile;
+    if (
+      previous?.id === profile.id &&
+      previous.first_name === profile.first_name &&
+      previous.last_name === profile.last_name &&
+      previous.phone === profile.phone &&
+      previous.store_name === profile.store_name &&
+      previous.bio === profile.bio
+    ) {
+      setAvatarUrl(profile.avatar_url || "");
+      return;
+    }
+
     setFirstName(profile.first_name || "");
     setLastName(profile.last_name || "");
     setPhone(profile.phone || "");
@@ -222,74 +241,22 @@ const ProfileStoreSettings = () => {
       return;
     }
 
-    if (!file.type.startsWith("image/")) {
-      setSaveError(
-        "Veuillez sélectionner un fichier image valide.",
-      );
-
-      event.target.value = "";
-      return;
-    }
-
-    if (
-      file.size >
-      5 * 1024 * 1024
-    ) {
-      setSaveError(
-        "Maximum image size is 5 MB.",
-      );
-
-      event.target.value = "";
-      return;
-    }
-
     try {
       setIsUploading(true);
       setSaveError("");
       setSaveSuccess(false);
 
-      const extension =
-        file.name
-          .split(".")
-          .pop()
-          ?.toLowerCase() ||
-        "jpg";
-
-      const filePath =
-        `${session.user.id}/avatar-${Date.now()}.${extension}`;
-
-      const {
-        error: uploadError,
-      } = await supabase.storage
-        .from("avatars")
-        .upload(
-          filePath,
-          file,
-          {
-            upsert: false,
-            contentType: file.type,
-          },
-        );
-
-      if (uploadError) {
-        throw uploadError;
-      }
-
-      const {
-        data,
-      } = supabase.storage
-        .from("avatars")
-        .getPublicUrl(filePath);
-
+      const nextAvatarUrl = await uploadAndSaveAvatar(
+        file,
+        session.user.id,
+        profile?.avatar_url || "",
+        refreshProfile,
+      );
       setAvatarUrl(
-        data.publicUrl,
+        nextAvatarUrl,
       );
     } catch (err) {
-      setSaveError(
-        err instanceof Error
-          ? err.message
-          : "Nous ne pouvons pas envoyer l’image pour le moment.",
-      );
+      setSaveError(getAvatarErrorMessage(err));
     } finally {
       setIsUploading(false);
       event.target.value = "";
@@ -422,18 +389,10 @@ const ProfileStoreSettings = () => {
         nextAvatarPath &&
         previousAvatarPath !== nextAvatarPath
       ) {
-        const { data: deletedAvatars, error: deleteAvatarError } = await supabase.storage
-          .from("avatars")
-          .remove([previousAvatarPath]);
-
-        if (deleteAvatarError || deletedAvatars.length === 0) {
-          setSaveError(
-            `Profile saved, but the previous avatar could not be deleted: ${
-              deleteAvatarError?.message ??
-              "Storage removed no object. Check the avatars bucket SELECT and DELETE policies."
-            }`,
-          );
-        }
+        await removeAvatarQuietly(
+          profile?.avatar_url || "",
+          session.user.id,
+        );
       }
 
       localStorage.setItem(
@@ -991,6 +950,9 @@ const GeneralSection = ({
   onAvatarUpload,
   onOpenAvatarPicker,
 }: GeneralSectionProps) => {
+  const [failedAvatarUrl, setFailedAvatarUrl] =
+    useState<string | null>(null);
+
   return (
     <div className="divide-y! divide-gray-200!">
       {/* Header */}
@@ -1014,20 +976,20 @@ const GeneralSection = ({
         />
 
         <div className="min-w-0!">
-          <div className="flex! items-center! gap-3!">
-            <div className="relative! h-14! w-14! shrink-0! overflow-hidden! rounded-full! border! border-gray-200! bg-[#fafafa]!">
-              {avatarUrl ? (
+          <div className="flex! items-center! gap-[var(--vs-space-3)]!">
+            <div className="relative! h-14! w-14! shrink-0! overflow-hidden! rounded-[var(--vs-radius-full)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]!">
+              {avatarUrl && failedAvatarUrl !== avatarUrl ? (
                 <img
                   src={avatarUrl}
                   alt="Photo de profil"
                   className="h-full! w-full! object-cover!"
+                  onError={() => setFailedAvatarUrl(avatarUrl)}
                 />
               ) : (
-                <div className="flex! h-full! w-full! items-center! justify-center! text-gray-400!">
-                  <UserRound
-                    size={22}
-                    strokeWidth={1.8}
-                  />
+                <div className="flex! h-full! w-full! items-center! justify-center! text-xs! font-semibold! text-[color:var(--vs-color-text-secondary)]!">
+                  {firstName.trim() || lastName.trim()
+                    ? `${firstName.trim().charAt(0)}${lastName.trim().charAt(0)}`.toUpperCase()
+                    : <UserRound size={22} strokeWidth={1.8} />}
                 </div>
               )}
 
@@ -1045,7 +1007,7 @@ const GeneralSection = ({
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
+                accept="image/jpeg,image/png,image/webp"
                 hidden
                 onChange={
                   onAvatarUpload
@@ -1091,8 +1053,11 @@ const GeneralSection = ({
                 Modifier la photo
               </button>
 
-              <p className="mt-1.5! text-[9px]! font-medium! text-gray-400!">
-                JPG, PNG ou WEBP · 5 Mo maximum
+              <p className="mt-1.5! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
+                JPEG, PNG ou WebP · 2 Mo maximum après compression
+              </p>
+              <p className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
+                La photo est enregistrée immédiatement.
               </p>
             </div>
           </div>

@@ -11,6 +11,11 @@ import {
 
 import { supabase } from "@/lib/supabase";
 import { getOwnedAvatarObjectPath } from "@/lib/avatarStorage";
+import { getAvatarErrorMessage } from "@/lib/avatarImageUtils";
+import {
+  removeAvatarQuietly,
+  uploadAndSaveAvatar,
+} from "@/services/avatarService";
 import { UserAuth } from "@/Context/Authcontext";
 import { useProfile } from "@/Context/useProfile";
 import Button from "@/components/ui/Button";
@@ -30,6 +35,7 @@ const GeneralSettings = () => {
 
   const avatarInputRef =
     useRef<HTMLInputElement>(null);
+  const previousProfile = useRef<typeof profile>(null);
 
   const [firstName, setFirstName] =
     useState("");
@@ -39,6 +45,8 @@ const GeneralSettings = () => {
     useState("");
   const [avatarUrl, setAvatarUrl] =
     useState("");
+  const [failedAvatarUrl, setFailedAvatarUrl] =
+    useState<string | null>(null);
 
   const [isSaving, setIsSaving] =
     useState(false);
@@ -59,7 +67,18 @@ const GeneralSettings = () => {
       return;
     }
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    const previous = previousProfile.current;
+    previousProfile.current = profile;
+    if (
+      previous?.id === profile.id &&
+      previous.first_name === profile.first_name &&
+      previous.last_name === profile.last_name &&
+      previous.phone === profile.phone
+    ) {
+      setAvatarUrl(profile.avatar_url || "");
+      return;
+    }
+
     setFirstName(profile.first_name || "");
     setLastName(profile.last_name || "");
     setPhone(profile.phone || "");
@@ -150,18 +169,10 @@ const GeneralSettings = () => {
         nextAvatarPath &&
         previousAvatarPath !== nextAvatarPath
       ) {
-        const { data: deletedAvatars, error: deleteAvatarError } = await supabase.storage
-          .from("avatars")
-          .remove([previousAvatarPath]);
-
-        if (deleteAvatarError || deletedAvatars.length === 0) {
-          setSaveError(
-            `Profil enregistré, mais l'ancien avatar n'a pas pu être supprimé : ${
-              deleteAvatarError?.message ??
-              "Storage n'a supprimé aucun objet. Vérifiez les droits SELECT et DELETE du bucket avatars."
-            }`,
-          );
-        }
+        await removeAvatarQuietly(
+          profile?.avatar_url || "",
+          session.user.id,
+        );
       }
 
       await refreshProfile();
@@ -199,30 +210,6 @@ const GeneralSettings = () => {
       return;
     }
 
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-      "image/gif",
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-      setSaveError(
-        "Choisissez une image au format JPG, PNG, WEBP ou GIF.",
-      );
-
-      event.target.value = "";
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      setSaveError(
-        "La photo ne peut pas dépasser 5 Mo.",
-      );
-      event.target.value = "";
-      return;
-    }
-
     if (!session?.user?.id) {
       setSaveError(
         "Votre session est introuvable.",
@@ -236,38 +223,15 @@ const GeneralSettings = () => {
       setSaveError("");
       setSuccess(false);
 
-      const extensionByType: Record<string, string> = {
-        "image/jpeg": "jpg",
-        "image/png": "png",
-        "image/webp": "webp",
-        "image/gif": "gif",
-      };
-      const filePath =
-        `${session.user.id}/avatar-${Date.now()}.${extensionByType[file.type]}`;
-
-      const { error: uploadError } =
-        await supabase.storage
-          .from("avatars")
-          .upload(filePath, file, {
-            contentType: file.type,
-            upsert: false,
-          });
-
-      if (uploadError) {
-        throw uploadError;
-      }
-
-      const { data } = supabase.storage
-        .from("avatars")
-        .getPublicUrl(filePath);
-
-      setAvatarUrl(data.publicUrl);
-    } catch (err) {
-      setSaveError(
-        err instanceof Error
-          ? err.message
-          : "Nous ne pouvons pas envoyer l’image pour le moment.",
+      const nextAvatarUrl = await uploadAndSaveAvatar(
+        file,
+        session.user.id,
+        profile?.avatar_url || "",
+        refreshProfile,
       );
+      setAvatarUrl(nextAvatarUrl);
+    } catch (err) {
+      setSaveError(getAvatarErrorMessage(err));
     } finally {
       setIsUploading(false);
       event.target.value = "";
@@ -404,20 +368,20 @@ const GeneralSettings = () => {
           </div>
 
           <div className="min-w-0!">
-            <div className="flex! items-center! gap-3!">
-              <div className="relative! h-14! w-14! shrink-0! overflow-hidden! rounded-full! border! border-gray-200! bg-[#fafafa]!">
-                {avatarUrl ? (
+            <div className="flex! items-center! gap-[var(--vs-space-3)]!">
+              <div className="relative! h-14! w-14! shrink-0! overflow-hidden! rounded-[var(--vs-radius-full)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]!">
+                {avatarUrl && failedAvatarUrl !== avatarUrl ? (
                   <img
                     src={avatarUrl}
                     alt="Photo de profil"
                     className="h-full! w-full! object-cover!"
+                    onError={() => setFailedAvatarUrl(avatarUrl)}
                   />
                 ) : (
-                  <div className="flex! h-full! w-full! items-center! justify-center! text-gray-400!">
-                    <UserRound
-                      size={21}
-                      strokeWidth={1.8}
-                    />
+                  <div className="flex! h-full! w-full! items-center! justify-center! text-[color:var(--vs-color-text-muted)]!">
+                    {firstName.trim() || lastName.trim()
+                      ? `${firstName.trim().charAt(0)}${lastName.trim().charAt(0)}`.toUpperCase()
+                      : <UserRound size={21} strokeWidth={1.8} />}
                   </div>
                 )}
 
@@ -432,8 +396,8 @@ const GeneralSettings = () => {
               </div>
 
               <div className="min-w-0!">
-                <p className="text-[10px]! font-medium! text-gray-700!">
-                  JPG, PNG, WEBP ou GIF · 5 Mo maximum
+                <p className="text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-neutral-700)]!">
+                  JPEG, PNG ou WebP · 2 Mo maximum après compression
                 </p>
 
                 <Button
@@ -464,7 +428,7 @@ const GeneralSettings = () => {
             <input
               ref={avatarInputRef}
               type="file"
-              accept="image/jpeg,image/png,image/webp,image/gif"
+              accept="image/jpeg,image/png,image/webp"
               hidden
               disabled={isUploading || isSaving}
               onChange={
@@ -472,8 +436,8 @@ const GeneralSettings = () => {
               }
             />
 
-            <p className="mt-2! text-[9px]! leading-4! text-gray-500!">
-              La photo sera appliquée à votre profil après l’enregistrement.
+            <p className="mt-[var(--vs-space-2)]! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]!">
+              La photo est enregistrée immédiatement.
             </p>
           </div>
         </div>
