@@ -115,26 +115,26 @@ const ProductImages = ({
       ref={validationTargetRef}
       tabIndex={-1}
       aria-labelledby="product-images-heading"
-      className="rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! focus:outline-none! focus:ring-2! focus:ring-blue-500/40! focus:ring-offset-2! sm:p-5!"
+      className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! shadow-[var(--vs-shadow-utility-sm)]! focus:outline-none! focus:ring-2! focus:ring-[color:var(--vs-color-primary-500)]/40! focus:ring-offset-2! sm:p-[var(--vs-space-5)]!"
     >
       {/* HEADER */}
-      <div className="mb-4! flex! items-start! justify-between! gap-3!">
-        <div className="flex! min-w-0! items-start! gap-3!">
+      <div className="mb-[var(--vs-space-4)]! flex! items-start! justify-between! gap-[var(--vs-space-3)]!">
+        <div className="flex! min-w-0! items-start! gap-[var(--vs-space-3)]!">
           <div className="min-w-0!">
             <h2
               id="product-images-heading"
-              className="app-section-title text-gray-900!"
+              className="app-section-title text-[color:var(--vs-color-text-primary)]!"
             >
               Product images
             </h2>
 
-            <p className="mt-0.5! text-[10px]! font-medium! leading-relaxed! text-gray-500! sm:text-[11px]!">
+            <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
               Ajoutez des images nettes pour mettre votre produit en valeur.
             </p>
           </div>
         </div>
 
-        <div className="flex! items-center! gap-2.5!">
+        <div className="flex! items-center! gap-[var(--vs-space-2-5)]!">
           {images.length > 0 && (
             <Button
               variant="danger"
@@ -146,7 +146,7 @@ const ProductImages = ({
             </Button>
           )}
 
-          <span className="shrink-0! text-[10px]! font-semibold! text-gray-400!">
+          <span className="shrink-0! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-text-muted)]!">
             {images.length}/{MAX_PRODUCT_IMAGES}
           </span>
         </div>
@@ -163,18 +163,18 @@ const ProductImages = ({
           className="
             group!
             cursor-pointer!
-            rounded-2xl!
+            rounded-[var(--vs-radius-2xl)]!
             border!
             border-dashed!
-            border-gray-300!
-            bg-[#fafafa]!
-            px-4!
-            py-6!
+            border-[color:var(--vs-color-border-strong)]!
+            bg-[color:var(--vs-color-surface-canvas)]!
+            px-[var(--vs-space-4)]!
+            py-[var(--vs-space-6)]!
             text-center!
             transition!
             duration-150!
-            hover:border-blue-300!
-            hover:bg-blue-50/40!
+            hover:border-[color:var(--vs-color-primary-300)]!
+            hover:bg-[color:var(--vs-color-state-selected-surface)]/40!
           "
         >
           <Button
@@ -184,7 +184,7 @@ const ProductImages = ({
               event.stopPropagation();
               openPicker();
             }}
-            className="mt-3!"
+            className="mt-[var(--vs-space-3)]!"
           >
             <Upload
               size={13}
@@ -192,11 +192,11 @@ const ProductImages = ({
             />
             Choose files
           </Button>
-          <p className="mt-3! text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
+          <p className="mt-[var(--vs-space-3)]! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-700)]! sm:text-[length:var(--vs-font-size-12)]!">
             Cliquez pour sélectionner des images ou faites-les glisser ici.
           </p>
 
-          <p className="mt-1! text-[10px]! font-medium! text-gray-400!">
+          <p className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
             PNG, JPG ou WebP — 3 Mio maximum après compression
           </p>
         </div>
@@ -220,7 +220,7 @@ const ProductImages = ({
       {errors.images && (
         <p
           id="product-images-error"
-          className="mt-2! text-[10px]! font-medium! text-red-600!"
+          className="mt-[var(--vs-space-2)]! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-danger-600)]!"
         >
           {errors.images}
         </p>
@@ -228,24 +228,24 @@ const ProductImages = ({
 
       {/* PREVIEWS */}
       {images.length > 0 && (
-        <div className="mt-4! grid! grid-cols-2! gap-2! sm:grid-cols-4!">
+        <div className="mt-[var(--vs-space-4)]! grid! grid-cols-2! gap-[var(--vs-space-2)]! sm:grid-cols-4!">
           {images.map(
             (image, index) => (
               <div
                 key={image.id}
                 className="min-w-0!"
               >
-                <div className="group! relative! aspect-square! overflow-hidden! rounded-xl! border! border-gray-200! bg-[#fafafa]!">
+                <div className="group! relative! aspect-square! overflow-hidden! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]!">
                   <ProductImageWithFallback
                     src={image.preview}
                     productName={productName}
                     alt={`${productName || "Produit"} — image ${index + 1}`}
                     imageClassName="h-full! w-full! object-cover!"
-                    fallbackClassName="flex! h-full! w-full! items-center! justify-center! bg-gray-100! text-lg! font-semibold! text-gray-500!"
+                    fallbackClassName="flex! h-full! w-full! items-center! justify-center! bg-[color:var(--vs-color-neutral-100)]! text-lg! font-semibold! text-[color:var(--vs-color-text-secondary)]!"
                   />
 
                   {/* INDEX */}
-                  <div className="absolute! left-2! top-2! rounded-md! bg-black/55! px-1.5! py-0.5! text-[9px]! font-semibold! text-white!">
+                  <div className="absolute! left-2! top-2! rounded-[var(--vs-radius-md)]! bg-[color:var(--vs-color-palette-black)]/55! px-[var(--vs-space-1-5)]! py-0.5! text-[length:var(--vs-font-size-9)]! font-semibold! text-[color:var(--vs-color-neutral-0)]!">
                     {index + 1}
                   </div>
 
@@ -267,15 +267,15 @@ const ProductImages = ({
                     w-7!
                     items-center!
                     justify-center!
-                    rounded-md!
-                    bg-white/95!
-                    text-gray-600!
+                    rounded-[var(--vs-radius-md)]!
+                    bg-[color:var(--vs-color-neutral-0)]/95!
+                    text-[color:var(--vs-color-neutral-600)]!
                     opacity-100!
-                    shadow-sm!
+                    shadow-[var(--vs-shadow-utility-sm)]!
                     transition!
                     duration-150!
-                    hover:bg-red-50!
-                    hover:text-red-600!
+                    hover:bg-[color:var(--vs-color-status-error-surface)]!
+                    hover:text-[color:var(--vs-color-danger-600)]!
                     sm:opacity-0!
                     sm:group-hover:opacity-100!
                   "
@@ -289,7 +289,7 @@ const ProductImages = ({
                 {image.previewError && (
                   <p
                     role="status"
-                    className="mt-1! text-[9px]! font-medium! leading-tight! text-red-600!"
+                    className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-medium! leading-tight! text-[color:var(--vs-color-danger-600)]!"
                   >
                     {image.previewError}
                   </p>
@@ -301,8 +301,8 @@ const ProductImages = ({
       )}
 
       {/* INFO & ADD MORE */}
-      <div className="mt-3! flex! flex-wrap! items-center! justify-between! gap-2!">
-        <p className="text-[10px]! font-medium! text-gray-400!">
+      <div className="mt-[var(--vs-space-3)]! flex! flex-wrap! items-center! justify-between! gap-[var(--vs-space-2)]!">
+        <p className="text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
           {images.length >= MAX_PRODUCT_IMAGES
             ? `Limite atteinte : ${MAX_PRODUCT_IMAGES} images maximum par produit.`
             : "La première image sera utilisée comme couverture du produit."}
@@ -334,23 +334,23 @@ export default ProductImages;
 
 export const ProductImagesSkeleton = () => {
   return (
-    <section className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
-      <div className="mb-4! flex! items-start! gap-3!">
-        <div className="skeleton! h-9! w-9! shrink-0! rounded-xl!" />
+    <section className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
+      <div className="mb-[var(--vs-space-4)]! flex! items-start! gap-[var(--vs-space-3)]!">
+        <div className="skeleton! h-9! w-9! shrink-0! rounded-[var(--vs-radius-xl)]!" />
 
         <div className="min-w-0! flex-1!">
-          <div className="skeleton! h-4! w-28! rounded-md!" />
-          <div className="skeleton! mt-1.5! h-3! w-64! max-w-full! rounded-md!" />
+          <div className="skeleton! h-4! w-28! rounded-[var(--vs-radius-md)]!" />
+          <div className="skeleton! mt-[var(--vs-space-1-5)]! h-3! w-64! max-w-full! rounded-[var(--vs-radius-md)]!" />
         </div>
       </div>
 
-      <div className="skeleton! h-40! w-full! rounded-2xl!" />
+      <div className="skeleton! h-40! w-full! rounded-[var(--vs-radius-2xl)]!" />
 
-      <div className="mt-4! grid! grid-cols-2! gap-2! sm:grid-cols-4!">
-        <div className="skeleton! aspect-square! rounded-xl!" />
-        <div className="skeleton! aspect-square! rounded-xl!" />
-        <div className="skeleton! aspect-square! rounded-xl!" />
-        <div className="skeleton! aspect-square! rounded-xl!" />
+      <div className="mt-[var(--vs-space-4)]! grid! grid-cols-2! gap-[var(--vs-space-2)]! sm:grid-cols-4!">
+        <div className="skeleton! aspect-square! rounded-[var(--vs-radius-xl)]!" />
+        <div className="skeleton! aspect-square! rounded-[var(--vs-radius-xl)]!" />
+        <div className="skeleton! aspect-square! rounded-[var(--vs-radius-xl)]!" />
+        <div className="skeleton! aspect-square! rounded-[var(--vs-radius-xl)]!" />
       </div>
     </section>
   );

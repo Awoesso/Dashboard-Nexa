@@ -107,13 +107,13 @@ const getPercentageChange = (
 
 // 1. En-tête du composant
 const OverviewHeader: React.FC = () => (
-  <div className="flex min-w-0 items-center gap-2">
-    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white">
-      <span className="text-[11px]">✦</span>
+  <div className="flex min-w-0 items-center gap-[var(--vs-space-2)]">
+    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-neutral-900)] text-[color:var(--vs-color-neutral-0)]">
+      <span className="text-[length:var(--vs-font-size-11)]">✦</span>
     </div>
     <div className="min-w-0">
    
-      <p className="mt-0.5 truncate text-[9px] font-semibold text-gray-700 sm:text-[10px]">
+      <p className="mt-0.5 truncate text-[length:var(--vs-font-size-9)] font-semibold text-[color:var(--vs-color-neutral-700)] sm:text-[length:var(--vs-font-size-10)]">
         Performances de votre boutique
       </p>
     </div>
@@ -144,7 +144,7 @@ const PeriodSelector: React.FC<PeriodSelectorProps> = ({
       aria-haspopup="listbox"
       aria-expanded={isOpen}
       onClick={() => setIsOpen((value) => !value)}
-      className="flex shrink-0 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1.5 text-[10px] font-semibold text-gray-900 transition hover:border-gray-300 hover:bg-gray-50 sm:px-3 sm:text-xs"
+      className="flex shrink-0 items-center gap-[var(--vs-space-1-5)] rounded-[var(--vs-radius-full)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-2-5)] py-[var(--vs-space-1-5)] text-[length:var(--vs-font-size-10)] font-semibold text-[color:var(--vs-color-text-primary)] transition hover:border-[color:var(--vs-color-border-strong)] hover:bg-[color:var(--vs-color-surface-subtle)] sm:px-[var(--vs-space-3)] sm:text-xs"
     >
       {currentPeriodLabel}
       <ChevronDown
@@ -166,7 +166,7 @@ const PeriodSelector: React.FC<PeriodSelectorProps> = ({
 
         <div
           role="listbox"
-          className="absolute right-0 z-50 mt-2 w-48 overflow-hidden rounded-xl border border-gray-200 bg-white p-1 shadow-lg"
+          className="absolute right-0 z-50 mt-[var(--vs-space-2)] w-48 overflow-hidden rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-1)] shadow-[var(--vs-shadow-utility-lg)]"
         >
           {availablePeriods.map((period) => {
             const active = period.key === effectivePeriodKey;
@@ -181,15 +181,15 @@ const PeriodSelector: React.FC<PeriodSelectorProps> = ({
                   onSelectPeriod(period.key);
                   setIsOpen(false);
                 }}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[11px] transition ${
+                className={`flex w-full items-center justify-between rounded-[var(--vs-radius-lg)] px-[var(--vs-space-3)] py-[var(--vs-space-2)] text-left text-[length:var(--vs-font-size-11)] transition ${
                   active
-                    ? "bg-gray-100 font-semibold text-gray-900"
-                    : "text-gray-600 hover:bg-gray-50"
+                    ? "bg-[color:var(--vs-color-neutral-100)] font-semibold text-[color:var(--vs-color-text-primary)]"
+                    : "text-[color:var(--vs-color-neutral-600)] hover:bg-[color:var(--vs-color-surface-subtle)]"
                 }`}
               >
                 <span>{period.label}</span>
                 {active && (
-                  <Check size={13} className="text-gray-900" />
+                  <Check size={13} className="text-[color:var(--vs-color-text-primary)]" />
                 )}
               </button>
             );
@@ -207,9 +207,9 @@ const StoreAgeMessage: React.FC<{ storeAgeInDays: number }> = ({
   if (storeAgeInDays >= 30) return null;
 
   return (
-    <div className="mt-3 rounded-lg bg-gray-50 px-3 py-2 text-[10px] leading-relaxed text-gray-500">
+    <div className="mt-[var(--vs-space-3)] rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-3)] py-[var(--vs-space-2)] text-[length:var(--vs-font-size-10)] leading-relaxed text-[color:var(--vs-color-text-secondary)]">
       Votre boutique a actuellement{" "}
-      <span className="font-semibold text-gray-800">
+      <span className="font-semibold text-[color:var(--vs-color-neutral-800)]">
         {storeAgeInDays} jour{storeAgeInDays > 1 ? "s" : ""}
       </span>
       . Les périodes disponibles sont adaptées à son ancienneté.
@@ -224,18 +224,18 @@ const StatCardItem: React.FC<{ card: StatCard }> = ({ card }) => {
   const isPositive = card.change !== undefined && card.change >= 0;
 
   return (
-    <div className="flex min-w-0 flex-col justify-between rounded-xl border border-gray-200 bg-white px-3.5 py-3 transition-all duration-200 hover:-translate-y-px hover:border-gray-300 hover:shadow-sm">
-      <div className="flex items-center gap-1.5">
-        <span className="text-gray-400">{card.icon}</span>
-        <p className="min-w-0 truncate text-xs font-semibold text-gray-700">
+    <div className="flex min-w-0 flex-col justify-between rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-3-5)] py-[var(--vs-space-3)] transition-all duration-200 hover:-translate-y-px hover:border-[color:var(--vs-color-border-strong)] hover:shadow-[var(--vs-shadow-utility-sm)]">
+      <div className="flex items-center gap-[var(--vs-space-1-5)]">
+        <span className="text-[color:var(--vs-color-text-muted)]">{card.icon}</span>
+        <p className="min-w-0 truncate text-xs font-semibold text-[color:var(--vs-color-neutral-700)]">
           {card.title}
         </p>
       </div>
 
-      <div className="mt-3 flex min-w-0 items-end justify-between gap-2">
-        <p className="min-w-0 truncate font-mono text-base font-semibold tracking-tight text-gray-900 sm:text-lg">
+      <div className="mt-[var(--vs-space-3)] flex min-w-0 items-end justify-between gap-[var(--vs-space-2)]">
+        <p className="min-w-0 truncate font-mono text-base font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-lg">
           {card.currency && (
-            <span className="mr-1 font-sans text-[10px] font-medium text-gray-500">
+            <span className="mr-[var(--vs-space-1)] font-sans text-[length:var(--vs-font-size-10)] font-medium text-[color:var(--vs-color-text-secondary)]">
               {card.currency}
             </span>
           )}
@@ -244,10 +244,10 @@ const StatCardItem: React.FC<{ card: StatCard }> = ({ card }) => {
 
         {hasChange && (
           <span
-            className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-medium ${
+            className={`shrink-0 rounded-[var(--vs-radius-full)] px-[var(--vs-space-1-5)] py-0.5 text-[length:var(--vs-font-size-9)] font-medium ${
               isPositive
-                ? "bg-green-50 text-green-700"
-                : "bg-red-50 text-red-700"
+                ? "bg-[color:var(--vs-color-status-success-surface)] text-[color:var(--vs-color-status-success-text)]"
+                : "bg-[color:var(--vs-color-status-error-surface)] text-[color:var(--vs-color-status-error-text)]"
             }`}
           >
             {isPositive ? "+" : ""}
@@ -438,9 +438,9 @@ const LeaderboardStatcard: React.FC<LeaderboardStatcardProps> = ({
   ];
 
   return (
-    <section className="min-w-0 rounded-2xl border border-gray-200 bg-white p-3 sm:p-4">
+    <section className="min-w-0 rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-3)] sm:p-[var(--vs-space-4)]">
       {/* HEADER */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
         <OverviewHeader />
         <PeriodSelector
           currentPeriodLabel={currentPeriod.label}
@@ -456,7 +456,7 @@ const LeaderboardStatcard: React.FC<LeaderboardStatcardProps> = ({
       <StoreAgeMessage storeAgeInDays={storeAgeInDays} />
 
       {/* STAT CARDS */}
-      <div className="mt-4 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-[var(--vs-space-4)] grid min-w-0 grid-cols-1 gap-[var(--vs-space-3)] sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((card) => (
           <StatCardItem key={card.id} card={card} />
         ))}

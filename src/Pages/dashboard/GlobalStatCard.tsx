@@ -48,11 +48,11 @@ const GlobalStatCard = ({ stats, period }: GlobalStatCardProps) => {
   return (
     <div
       className="
-        mt-4
+        mt-[var(--vs-space-4)]
         grid
         min-w-0
         grid-cols-2
-        gap-3
+        gap-[var(--vs-space-3)]
         sm:grid-cols-2
         xl:grid-cols-4
       "

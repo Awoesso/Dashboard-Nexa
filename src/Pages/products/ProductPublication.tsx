@@ -24,13 +24,17 @@ const ProductPublication = ({
 
   if (loading) {
     return (
-      <section className="w-full! min-w-0! rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! sm:p-5!">
-        <div className="animate-pulse! space-y-3!">
-          <div className="skeleton h-3.5! w-24! rounded-md!" />
+      <section
+        className="w-full! min-w-0! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! shadow-[var(--vs-shadow-utility-sm)]! sm:p-[var(--vs-space-5)]!"
+        role="status"
+        aria-label="Chargement de la publication"
+      >
+        <div className="space-y-[var(--vs-space-3)]!">
+          <div className="skeleton h-3.5! w-24! rounded-[var(--vs-radius-md)]!" />
 
-          <div className="skeleton h-[66px]! w-full! rounded-2xl!" />
+          <div className="skeleton h-[66px]! w-full! rounded-[var(--vs-radius-2xl)]!" />
 
-          <div className="skeleton h-[66px]! w-full! rounded-2xl!" />
+          <div className="skeleton h-[66px]! w-full! rounded-[var(--vs-radius-2xl)]!" />
         </div>
       </section>
     );
@@ -41,18 +45,18 @@ const ProductPublication = ({
   ========================================================= */
 
   return (
-    <section className="w-full! min-w-0! rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! transition-all! duration-200! sm:p-5!">
-      <div className="mb-4!">
-        <h2 className="app-section-title text-gray-900!">
+    <section className="w-full! min-w-0! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! shadow-[var(--vs-shadow-utility-sm)]! transition-all! duration-200! sm:p-[var(--vs-space-5)]!">
+      <div className="mb-[var(--vs-space-4)]!">
+        <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]!">
           Publication
         </h2>
 
-        <p className="mt-0.5! text-[10px]! font-medium! text-gray-500! sm:text-[11px]!">
+        <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
           Choisissez la manière dont ce produit apparaîtra dans votre boutique.
         </p>
       </div>
 
-      <div className="space-y-2!">
+      <div className="space-y-[var(--vs-space-2)]!">
         <PublicationOption
           active={status === "draft"}
           icon={<Lock size={15} strokeWidth={1.9} />}
@@ -108,25 +112,25 @@ const PublicationOption = ({
         min-w-0!
         items-center!
         justify-between!
-        gap-3!
-        rounded-2xl!
+        gap-[var(--vs-space-3)]!
+        rounded-[var(--vs-radius-2xl)]!
         border!
-        p-3!
+        p-[var(--vs-space-3)]!
         text-left!
         transition-all!
         duration-150!
         active:scale-[0.99]!
         focus:outline-none!
         focus:ring-2!
-        focus:ring-blue-600/20!
+        focus:ring-[color:var(--vs-color-focus-ring)]/20!
         ${
           active
-            ? "border-blue-200! bg-blue-50/50! ring-1! ring-blue-500/20!"
-            : "border-gray-200! bg-[#fafafa]! hover:border-gray-300! hover:bg-white!"
+            ? "border-[color:var(--vs-color-status-info-border)]! bg-[color:var(--vs-color-state-selected-surface)]/50! ring-1! ring-[color:var(--vs-color-primary-500)]/20!"
+            : "border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! hover:border-[color:var(--vs-color-border-strong)]! hover:bg-[color:var(--vs-color-surface-card)]!"
         }
       `}
     >
-      <div className="flex! min-w-0! flex-1! items-center! gap-2.5!">
+      <div className="flex! min-w-0! flex-1! items-center! gap-[var(--vs-space-2-5)]!">
         {/* ICON */}
 
         <span
@@ -137,14 +141,14 @@ const PublicationOption = ({
             shrink-0!
             items-center!
             justify-center!
-            rounded-xl!
+            rounded-[var(--vs-radius-xl)]!
             border!
             transition-colors!
             duration-150!
             ${
               active
-                ? "border-blue-200! bg-white! text-blue-600!"
-                : "border-gray-200! bg-white! text-gray-500!"
+                ? "border-[color:var(--vs-color-status-info-border)]! bg-[color:var(--vs-color-surface-card)]! text-[color:var(--vs-color-action-link-text)]!"
+                : "border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! text-[color:var(--vs-color-text-secondary)]!"
             }
           `}
         >
@@ -158,20 +162,20 @@ const PublicationOption = ({
             className={`
               block!
               truncate!
-              text-[11px]!
+              text-[length:var(--vs-font-size-11)]!
               font-semibold!
               sm:text-xs!
               ${
                 active
-                  ? "text-blue-700!"
-                  : "text-gray-900!"
+                  ? "text-[color:var(--vs-color-action-link-text-hover)]!"
+                  : "text-[color:var(--vs-color-text-primary)]!"
               }
             `}
           >
             {title}
           </span>
 
-          <span className="mt-0.5! block! truncate! text-[9px]! font-medium! text-gray-500! sm:text-[10px]!">
+          <span className="mt-0.5! block! truncate! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
             {description}
           </span>
         </span>
@@ -187,14 +191,14 @@ const PublicationOption = ({
           shrink-0!
           items-center!
           justify-center!
-          rounded-full!
+          rounded-[var(--vs-radius-full)]!
           border!
           transition-all!
           duration-150!
           ${
             active
-              ? "border-blue-600! bg-blue-600! text-white!"
-              : "border-gray-200! bg-white! text-transparent!"
+              ? "border-[color:var(--vs-color-primary-600)]! bg-[color:var(--vs-color-action-primary-background)]! text-[color:var(--vs-color-neutral-0)]!"
+              : "border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! text-transparent!"
           }
         `}
       >

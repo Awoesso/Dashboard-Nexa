@@ -33,27 +33,27 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-          <div className="w-full max-w-md rounded-lg border border-red-200 bg-white p-6 shadow-sm">
-            <h1 className="text-lg font-semibold text-red-900">
+        <div className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-4)]">
+          <div className="w-full max-w-md rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-6)] shadow-[var(--vs-shadow-utility-sm)]">
+            <h1 className="text-lg font-semibold text-[color:var(--vs-color-palette-red-900)]">
               Une erreur est survenue
             </h1>
-            <p className="mt-2 text-sm text-red-700">
+            <p className="mt-[var(--vs-space-2)] text-sm text-[color:var(--vs-color-status-error-text)]">
               Veuillez actualiser la page. Si le problème persiste, contactez notre équipe d’assistance.
             </p>
             {import.meta.env.DEV && this.state.error && (
-              <details className="mt-4">
-                <summary className="cursor-pointer text-xs font-medium text-red-600">
+              <details className="mt-[var(--vs-space-4)]">
+                <summary className="cursor-pointer text-xs font-medium text-[color:var(--vs-color-danger-600)]">
                   Détails de l’erreur
                 </summary>
-                <pre className="mt-2 overflow-auto rounded bg-red-50 p-2 text-[10px] text-red-800">
+                <pre className="mt-[var(--vs-space-2)] overflow-auto rounded-[var(--vs-radius-sm)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-2)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-palette-red-800)]">
                   {this.state.error.toString()}
                 </pre>
               </details>
             )}
             <button
               onClick={() => window.location.reload()}
-              className="mt-4 w-full rounded-lg bg-red-600 py-2 text-sm font-medium text-white hover:bg-red-700 transition"
+              className="mt-[var(--vs-space-4)] w-full rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-danger-600)] py-[var(--vs-space-2)] text-sm font-medium text-[color:var(--vs-color-neutral-0)] hover:bg-[color:var(--vs-color-action-danger-background)] transition"
             >
               Actualiser la page
             </button>

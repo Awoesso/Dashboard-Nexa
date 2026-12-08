@@ -40,16 +40,16 @@ const MarketplaceFilters = ({
   };
 
   const content = (
-    <div className="space-y-5!">
+    <div className="space-y-[var(--vs-space-5)]!">
       {/* Header */}
 
       <div className="flex! items-center! justify-between!">
         <div>
-          <p className="text-[11px]! font-semibold! text-gray-900!">
+          <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]!">
             Filtres
           </p>
 
-          <p className="mt-0.5! text-[9px]! text-gray-500!">
+          <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! text-[color:var(--vs-color-text-secondary)]!">
             Affinez la liste de vos produits.
           </p>
         </div>
@@ -140,8 +140,8 @@ const MarketplaceFilters = ({
           flex!
           items-end!
           justify-center!
-          bg-gray-950/30!
-          p-3!
+          bg-[color:var(--vs-color-palette-gray-950)]/30!
+          p-[var(--vs-space-3)]!
           backdrop-blur-sm!
           sm:hidden!
         "
@@ -150,17 +150,17 @@ const MarketplaceFilters = ({
           className="
             w-full!
             max-w-lg!
-            rounded-2xl!
+            rounded-[var(--vs-radius-2xl)]!
             border!
-            border-gray-200!
-            bg-white!
-            p-4!
-            shadow-2xl!
-            shadow-gray-950/10!
+            border-[color:var(--vs-color-border-default)]!
+            bg-[color:var(--vs-color-surface-card)]!
+            p-[var(--vs-space-4)]!
+            shadow-[var(--vs-shadow-utility-2xl)]!
+            shadow-[color:var(--vs-color-palette-gray-950)]/10!
           "
         >
-          <div className="mb-4! flex! items-center! justify-between!">
-            <p className="font-heading! text-sm! font-semibold! tracking-tight! text-gray-900!">
+          <div className="mb-[var(--vs-space-4)]! flex! items-center! justify-between!">
+            <p className="font-heading! text-sm! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]!">
               Filters
             </p>
 
@@ -173,11 +173,11 @@ const MarketplaceFilters = ({
                 w-7!
                 items-center!
                 justify-center!
-                rounded-lg!
-                text-gray-400!
+                rounded-[var(--vs-radius-lg)]!
+                text-[color:var(--vs-color-text-muted)]!
                 transition-colors!
-                hover:bg-gray-100!
-                hover:text-gray-700!
+                hover:bg-[color:var(--vs-color-neutral-100)]!
+                hover:text-[color:var(--vs-color-neutral-700)]!
               "
               aria-label="Fermer les filtres"
             >
@@ -193,7 +193,7 @@ const MarketplaceFilters = ({
 
   return (
     <aside className="hidden! min-w-0! lg:block!">
-      <div className="rounded-2xl! border! border-gray-200! bg-white! p-4!">
+      <div className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]!">
         {content}
       </div>
     </aside>
@@ -215,11 +215,11 @@ const FilterGroup = ({
 }: FilterGroupProps) => {
   return (
     <div>
-      <p className="mb-2! text-[10px]! font-semibold! text-gray-700!">
+      <p className="mb-[var(--vs-space-2)]! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-neutral-700)]!">
         {label}
       </p>
 
-      <div className="space-y-1!">
+      <div className="space-y-[var(--vs-space-1)]!">
         {options.map(([optionValue, label]) => {
           const active =
             value === optionValue;
@@ -236,21 +236,21 @@ const FilterGroup = ({
                 w-full!
                 items-center!
                 justify-between!
-                gap-3!
-                rounded-lg!
-                px-2.5!
-                py-2!
+                gap-[var(--vs-space-3)]!
+                rounded-[var(--vs-radius-lg)]!
+                px-[var(--vs-space-2-5)]!
+                py-[var(--vs-space-2)]!
                 text-left!
                 transition-colors!
                 duration-150!
                 ${
                   active
-                    ? "bg-blue-50! text-blue-700!"
-                    : "text-gray-500! hover:bg-gray-50! hover:text-gray-900!"
+                    ? "bg-[color:var(--vs-color-status-info-surface)]! text-[color:var(--vs-color-action-link-text-hover)]!"
+                    : "text-[color:var(--vs-color-text-secondary)]! hover:bg-[color:var(--vs-color-surface-subtle)]! hover:text-[color:var(--vs-color-text-primary)]!"
                 }
               `}
             >
-              <span className="truncate! text-[10px]! font-medium!">
+              <span className="truncate! text-[length:var(--vs-font-size-10)]! font-medium!">
                 {label}
               </span>
 

@@ -9,10 +9,10 @@ const Leaderboard = () => {
   const { orders, loading, error } = useOrders()
 
   return (
-<section className="bg-[#fafafa] px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6 min-h-screen">
+<section className="bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-space-3)] py-[var(--vs-space-4)] sm:px-[var(--vs-space-4)] sm:py-[var(--vs-space-5)] lg:px-[var(--vs-space-6)] lg:py-[var(--vs-space-6)] min-h-screen">
 <LeaderboardHeader/>
 {error ? (
-  <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+  <div role="alert" className="mt-[var(--vs-space-4)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-4)] text-sm text-[color:var(--vs-color-status-error-text)]">
     Impossible de charger les commandes : {error}
   </div>
 ) : (

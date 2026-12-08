@@ -35,23 +35,27 @@ const DigitalFileUpload = ({
 
   if (loading) {
     return (
-      <section className="w-full! min-w-0! rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! sm:p-5!">
-        <div className="animate-pulse!">
+      <section
+        className="w-full! min-w-0! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! shadow-[var(--vs-shadow-utility-sm)]! sm:p-[var(--vs-space-5)]!"
+        role="status"
+        aria-label="Chargement du fichier numérique"
+      >
+        <div>
           {/* Header */}
 
-          <div className="flex! items-center! gap-2.5!">
-            <div className="skeleton h-7! w-7! shrink-0! rounded-full!" />
+          <div className="flex! items-center! gap-[var(--vs-space-2-5)]!">
+            <div className="skeleton h-7! w-7! shrink-0! rounded-[var(--vs-radius-full)]!" />
 
             <div className="min-w-0! flex-1!">
-              <div className="skeleton h-3.5! w-24! rounded-md!" />
+              <div className="skeleton h-3.5! w-24! rounded-[var(--vs-radius-md)]!" />
 
-              <div className="skeleton mt-1.5! h-2.5! w-36! max-w-full! rounded-md!" />
+              <div className="skeleton mt-[var(--vs-space-1-5)]! h-2.5! w-36! max-w-full! rounded-[var(--vs-radius-md)]!" />
             </div>
           </div>
 
           {/* Upload area */}
 
-          <div className="skeleton mt-4! h-28! w-full! rounded-2xl!" />
+          <div className="skeleton mt-[var(--vs-space-4)]! h-28! w-full! rounded-[var(--vs-radius-2xl)]!" />
         </div>
       </section>
     );
@@ -62,14 +66,14 @@ const DigitalFileUpload = ({
       ref={validationTargetRef}
       tabIndex={-1}
       aria-labelledby="digital-file-heading"
-      className="w-full! min-w-0! rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! transition-all! duration-200! focus:outline-none! focus:ring-2! focus:ring-blue-500/40! focus:ring-offset-2! sm:p-5!"
+      className="w-full! min-w-0! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! shadow-[var(--vs-shadow-utility-sm)]! transition-all! duration-200! focus:outline-none! focus:ring-2! focus:ring-[color:var(--vs-color-primary-500)]/40! focus:ring-offset-2! sm:p-[var(--vs-space-5)]!"
     >
       {/* =====================================================
           HEADER
       ===================================================== */}
 
-      <div className="flex! items-center! gap-2.5!">
-        <div className="flex! h-7! w-7! shrink-0! items-center! justify-center! rounded-full! bg-gray-900! text-white!">
+      <div className="flex! items-center! gap-[var(--vs-space-2-5)]!">
+        <div className="flex! h-7! w-7! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-neutral-900)]! text-[color:var(--vs-color-neutral-0)]!">
           <FileText
             size={13}
             strokeWidth={1.9}
@@ -79,12 +83,12 @@ const DigitalFileUpload = ({
         <div className="min-w-0!">
           <h2
             id="digital-file-heading"
-            className="app-section-title text-gray-900!"
+            className="app-section-title text-[color:var(--vs-color-text-primary)]!"
           >
             Fichier numérique
           </h2>
 
-          <p className="mt-0.5! truncate! text-[10px]! font-medium! text-gray-500! sm:text-[11px]!">
+          <p className="mt-0.5! truncate! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
             Fichier associé au produit numérique.
           </p>
         </div>
@@ -114,16 +118,16 @@ const DigitalFileUpload = ({
       ===================================================== */}
 
       {!file && existingFile ? (
-        <div className="mt-4! flex! min-w-0! items-center! justify-between! gap-3! rounded-2xl! border! border-gray-200! bg-[#fafafa]! p-3!">
-          <div className="flex! min-w-0! flex-1! items-center! gap-3!">
-            <div className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-xl! border! border-gray-200! bg-white! text-blue-600! shadow-sm!">
+        <div className="mt-[var(--vs-space-4)]! flex! min-w-0! items-center! justify-between! gap-[var(--vs-space-3)]! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! p-[var(--vs-space-3)]!">
+          <div className="flex! min-w-0! flex-1! items-center! gap-[var(--vs-space-3)]!">
+            <div className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! text-[color:var(--vs-color-action-link-text)]! shadow-[var(--vs-shadow-utility-sm)]!">
               <FileText size={16} aria-hidden="true" />
             </div>
             <div className="min-w-0! flex-1!">
-              <p className="truncate! text-[11px]! font-semibold! text-gray-900!">
+              <p className="truncate! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]!">
                 {existingFile.file_name}
               </p>
-              <p className="mt-0.5! text-[9px]! font-medium! text-gray-400! sm:text-[10px]!">
+              <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]! sm:text-[length:var(--vs-font-size-10)]!">
                 {formatFileSize(existingFile.file_size)}
               </p>
             </div>
@@ -140,7 +144,7 @@ const DigitalFileUpload = ({
             type="button"
             onClick={onRemoveExisting}
             aria-label="Retirer le fichier numérique enregistré"
-            className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-xl! text-gray-400! hover:bg-red-50! hover:text-red-500!"
+            className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-xl)]! text-[color:var(--vs-color-text-muted)]! hover:bg-[color:var(--vs-color-status-error-surface)]! hover:text-[color:var(--vs-color-danger-500)]!"
           >
             <X size={14} aria-hidden="true" />
           </button>
@@ -151,7 +155,7 @@ const DigitalFileUpload = ({
           onClick={() => inputRef.current?.click()}
           className={`
             group!
-            mt-4!
+            mt-[var(--vs-space-4)]!
             flex!
             min-h-28!
             w-full!
@@ -159,22 +163,22 @@ const DigitalFileUpload = ({
             flex-col!
             items-center!
             justify-center!
-            gap-1.5!
-            rounded-2xl!
+            gap-[var(--vs-space-1-5)]!
+            rounded-[var(--vs-radius-2xl)]!
             border!
             border-dashed!
-            bg-[#fafafa]!
-            px-4!
-            py-5!
+            bg-[color:var(--vs-color-surface-canvas)]!
+            px-[var(--vs-space-4)]!
+            py-[var(--vs-space-5)]!
             text-center!
             transition-all!
             duration-200!
-            hover:bg-blue-50/30!
+            hover:bg-[color:var(--vs-color-state-selected-surface)]/30!
             active:scale-[0.995]!
             ${
               error
-                ? "border-red-300! hover:border-red-400!"
-                : "border-gray-200! hover:border-blue-400!"
+                ? "border-[color:var(--vs-color-palette-red-300)]! hover:border-[color:var(--vs-color-palette-red-400)]!"
+                : "border-[color:var(--vs-color-border-default)]! hover:border-[color:var(--vs-color-palette-blue-400)]!"
             }
           `}
         >
@@ -187,16 +191,16 @@ const DigitalFileUpload = ({
               w-9!
               items-center!
               justify-center!
-              rounded-xl!
+              rounded-[var(--vs-radius-xl)]!
               border!
-              border-gray-200!
-              bg-white!
-              text-gray-400!
-              shadow-sm!
+              border-[color:var(--vs-color-border-default)]!
+              bg-[color:var(--vs-color-surface-card)]!
+              text-[color:var(--vs-color-text-muted)]!
+              shadow-[var(--vs-shadow-utility-sm)]!
               transition-all!
               duration-200!
-              group-hover:border-blue-200!
-              group-hover:text-blue-600!
+              group-hover:border-[color:var(--vs-color-status-info-border)]!
+              group-hover:text-[color:var(--vs-color-action-link-text)]!
             "
           >
             <Upload
@@ -207,13 +211,13 @@ const DigitalFileUpload = ({
 
           {/* Primary text */}
 
-          <span className="mt-0.5! text-[11px]! font-semibold! text-gray-700! transition-colors! group-hover:text-blue-600!">
+          <span className="mt-0.5! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-700)]! transition-colors! group-hover:text-[color:var(--vs-color-action-link-text)]!">
             Choose file
           </span>
 
           {/* Secondary text */}
 
-          <span className="text-[9px]! font-medium! text-gray-400!">
+          <span className="text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
             PDF, ZIP, PNG, JPG, etc.
           </span>
         </button>
@@ -222,11 +226,11 @@ const DigitalFileUpload = ({
            FILE SELECTED
         =================================================== */
 
-        <div className="mt-4! flex! min-w-0! items-center! justify-between! gap-3! rounded-2xl! border! border-gray-200! bg-[#fafafa]! p-3! transition-all! duration-200!">
+        <div className="mt-[var(--vs-space-4)]! flex! min-w-0! items-center! justify-between! gap-[var(--vs-space-3)]! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! p-[var(--vs-space-3)]! transition-all! duration-200!">
           {/* File info */}
 
-          <div className="flex! min-w-0! flex-1! items-center! gap-3!">
-            <div className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-xl! border! border-gray-200! bg-white! text-blue-600! shadow-sm!">
+          <div className="flex! min-w-0! flex-1! items-center! gap-[var(--vs-space-3)]!">
+            <div className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! text-[color:var(--vs-color-action-link-text)]! shadow-[var(--vs-shadow-utility-sm)]!">
               <FileText
                 size={16}
                 strokeWidth={1.9}
@@ -234,11 +238,11 @@ const DigitalFileUpload = ({
             </div>
 
             <div className="min-w-0! flex-1!">
-              <p className="truncate! text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
+              <p className="truncate! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
                 {file.name}
               </p>
 
-              <p className="mt-0.5! text-[9px]! font-medium! text-gray-400! sm:text-[10px]!">
+              <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]! sm:text-[length:var(--vs-font-size-10)]!">
                 {formatFileSize(file.size)}
               </p>
             </div>
@@ -257,12 +261,12 @@ const DigitalFileUpload = ({
               shrink-0!
               items-center!
               justify-center!
-              rounded-xl!
-              text-gray-400!
+              rounded-[var(--vs-radius-xl)]!
+              text-[color:var(--vs-color-text-muted)]!
               transition-all!
               duration-150!
-              hover:bg-red-50!
-              hover:text-red-500!
+              hover:bg-[color:var(--vs-color-status-error-surface)]!
+              hover:text-[color:var(--vs-color-danger-500)]!
               active:scale-90!
             "
           >
@@ -281,7 +285,7 @@ const DigitalFileUpload = ({
       {error && (
         <p
           id="digital-file-error"
-          className="mt-2! text-[10px]! font-semibold! leading-relaxed! text-red-500!"
+          className="mt-[var(--vs-space-2)]! text-[length:var(--vs-font-size-10)]! font-semibold! leading-relaxed! text-[color:var(--vs-color-danger-500)]!"
         >
           {error}
         </p>

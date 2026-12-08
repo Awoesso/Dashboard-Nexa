@@ -19,7 +19,12 @@ import {
 import { UserAuth } from "@/Context/Authcontext";
 import { useProfile } from "@/Context/useProfile";
 import Button from "@/components/ui/Button";
+import PhoneNumberInput from "@/components/ui/PhoneNumberInput";
 import { formControlClassName } from "@/components/ui/formControlStyles";
+import {
+  getBrowserPhoneCountry,
+  getPhoneCountryCode,
+} from "@/data/phoneCountries";
 
 const inputClass = formControlClassName;
 
@@ -43,6 +48,8 @@ const GeneralSettings = () => {
     useState("");
   const [phone, setPhone] =
     useState("");
+  const [phoneCountryCode, setPhoneCountryCode] =
+    useState<string>(() => getBrowserPhoneCountry() ?? "");
   const [avatarUrl, setAvatarUrl] =
     useState("");
   const [failedAvatarUrl, setFailedAvatarUrl] =
@@ -73,7 +80,8 @@ const GeneralSettings = () => {
       previous?.id === profile.id &&
       previous.first_name === profile.first_name &&
       previous.last_name === profile.last_name &&
-      previous.phone === profile.phone
+      previous.phone === profile.phone &&
+      previous.phone_country_code === profile.phone_country_code
     ) {
       setAvatarUrl(profile.avatar_url || "");
       return;
@@ -82,6 +90,12 @@ const GeneralSettings = () => {
     setFirstName(profile.first_name || "");
     setLastName(profile.last_name || "");
     setPhone(profile.phone || "");
+    setPhoneCountryCode(
+      profile.phone_country_code ||
+        getPhoneCountryCode(profile.phone) ||
+        getBrowserPhoneCountry() ||
+        "",
+    );
     setAvatarUrl(profile.avatar_url || "");
   }, [profile]);
 
@@ -97,6 +111,12 @@ const GeneralSettings = () => {
     setFirstName(profile.first_name || "");
     setLastName(profile.last_name || "");
     setPhone(profile.phone || "");
+    setPhoneCountryCode(
+      profile.phone_country_code ||
+        getPhoneCountryCode(profile.phone) ||
+        getBrowserPhoneCountry() ||
+        "",
+    );
     setAvatarUrl(profile.avatar_url || "");
 
     setSuccess(false);
@@ -153,6 +173,8 @@ const GeneralSettings = () => {
               lastName.trim(),
             phone:
               phone.trim() || null,
+            phone_country_code:
+              phoneCountryCode || getPhoneCountryCode(phone),
             avatar_url:
               avatarUrl.trim() || null,
             updated_at:
@@ -245,61 +267,61 @@ const GeneralSettings = () => {
   if (isLoading) {
     return (
       <section className="w-full! min-w-0!">
-        <div className="mb-6!">
-          <div className="skeleton h-3.5! w-36! rounded-md!" />
-          <div className="skeleton mt-2! h-2.5! w-60! max-w-full! rounded-md!" />
+        <div className="mb-[var(--vs-space-6)]!">
+          <div className="skeleton h-3.5! w-36! rounded-[var(--vs-radius-md)]!" />
+          <div className="skeleton mt-[var(--vs-space-2)]! h-2.5! w-60! max-w-full! rounded-[var(--vs-radius-md)]!" />
         </div>
 
-        <div className="divide-y! divide-gray-200! border-y! border-gray-200!">
-          <div className="py-5!">
-            <div className="flex! items-center! gap-3!">
-              <div className="skeleton h-14! w-14! shrink-0! rounded-full!" />
+        <div className="divide-y! divide-[color:var(--vs-color-border-default)]! border-y! border-[color:var(--vs-color-border-default)]!">
+          <div className="py-[var(--vs-space-5)]!">
+            <div className="flex! items-center! gap-[var(--vs-space-3)]!">
+              <div className="skeleton h-14! w-14! shrink-0! rounded-[var(--vs-radius-full)]!" />
 
-              <div className="flex! min-w-0! flex-1! flex-col! gap-2!">
-                <div className="skeleton h-3! w-28! rounded-md!" />
-                <div className="skeleton h-2.5! w-44! max-w-full! rounded-md!" />
-                <div className="skeleton h-8! w-24! rounded-lg!" />
+              <div className="flex! min-w-0! flex-1! flex-col! gap-[var(--vs-space-2)]!">
+                <div className="skeleton h-3! w-28! rounded-[var(--vs-radius-md)]!" />
+                <div className="skeleton h-2.5! w-44! max-w-full! rounded-[var(--vs-radius-md)]!" />
+                <div className="skeleton h-8! w-24! rounded-[var(--vs-radius-lg)]!" />
               </div>
             </div>
           </div>
 
-          <div className="grid! grid-cols-1! gap-3! py-5! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-6!">
-            <div className="space-y-2!">
-              <div className="skeleton h-2.5! w-20! rounded-md!" />
-              <div className="skeleton h-2.5! w-36! rounded-md!" />
+          <div className="grid! grid-cols-1! gap-[var(--vs-space-3)]! py-[var(--vs-space-5)]! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-[var(--vs-space-6)]!">
+            <div className="space-y-[var(--vs-space-2)]!">
+              <div className="skeleton h-2.5! w-20! rounded-[var(--vs-radius-md)]!" />
+              <div className="skeleton h-2.5! w-36! rounded-[var(--vs-radius-md)]!" />
             </div>
 
-            <div className="grid! grid-cols-1! gap-3! sm:grid-cols-2!">
-              <div className="skeleton h-10! w-full! rounded-lg!" />
-              <div className="skeleton h-10! w-full! rounded-lg!" />
+            <div className="grid! grid-cols-1! gap-[var(--vs-space-3)]! sm:grid-cols-2!">
+              <div className="skeleton h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
+              <div className="skeleton h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
             </div>
           </div>
 
-          <div className="grid! grid-cols-1! gap-3! py-5! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-6!">
-            <div className="space-y-2!">
-              <div className="skeleton h-2.5! w-24! rounded-md!" />
-              <div className="skeleton h-2.5! w-40! rounded-md!" />
+          <div className="grid! grid-cols-1! gap-[var(--vs-space-3)]! py-[var(--vs-space-5)]! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-[var(--vs-space-6)]!">
+            <div className="space-y-[var(--vs-space-2)]!">
+              <div className="skeleton h-2.5! w-24! rounded-[var(--vs-radius-md)]!" />
+              <div className="skeleton h-2.5! w-40! rounded-[var(--vs-radius-md)]!" />
             </div>
 
-            <div className="skeleton h-10! w-full! rounded-lg!" />
+            <div className="skeleton h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
           </div>
 
-          <div className="grid! grid-cols-1! gap-3! py-5! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-6!">
-            <div className="space-y-2!">
-              <div className="skeleton h-2.5! w-24! rounded-md!" />
-              <div className="skeleton h-2.5! w-36! rounded-md!" />
+          <div className="grid! grid-cols-1! gap-[var(--vs-space-3)]! py-[var(--vs-space-5)]! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-[var(--vs-space-6)]!">
+            <div className="space-y-[var(--vs-space-2)]!">
+              <div className="skeleton h-2.5! w-24! rounded-[var(--vs-radius-md)]!" />
+              <div className="skeleton h-2.5! w-36! rounded-[var(--vs-radius-md)]!" />
             </div>
 
-            <div className="skeleton h-10! w-full! rounded-lg!" />
+            <div className="skeleton h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
           </div>
 
-          <div className="grid! grid-cols-1! gap-3! py-5! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-6!">
-            <div className="space-y-2!">
-              <div className="skeleton h-2.5! w-20! rounded-md!" />
-              <div className="skeleton h-2.5! w-40! rounded-md!" />
+          <div className="grid! grid-cols-1! gap-[var(--vs-space-3)]! py-[var(--vs-space-5)]! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-[var(--vs-space-6)]!">
+            <div className="space-y-[var(--vs-space-2)]!">
+              <div className="skeleton h-2.5! w-20! rounded-[var(--vs-radius-md)]!" />
+              <div className="skeleton h-2.5! w-40! rounded-[var(--vs-radius-md)]!" />
             </div>
 
-            <div className="skeleton h-10! w-full! rounded-lg!" />
+            <div className="skeleton h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
           </div>
         </div>
       </section>
@@ -313,13 +335,13 @@ const GeneralSettings = () => {
   if (error) {
     return (
       <section className="w-full! min-w-0!">
-        <div className="flex! items-start! gap-2.5! border-y! border-red-200! bg-red-50/60! px-3! py-3! text-red-600!">
+        <div className="flex! items-start! gap-[var(--vs-space-2-5)]! border-y! border-[color:var(--vs-color-status-error-border)]! bg-[color:var(--vs-color-status-error-surface)]/60! px-[var(--vs-space-3)]! py-[var(--vs-space-3)]! text-[color:var(--vs-color-danger-600)]!">
           <AlertCircle
             size={15}
             className="mt-0.5! shrink-0!"
           />
 
-          <p className="text-[10px]! font-semibold! leading-relaxed! sm:text-[11px]!">
+          <p className="text-[length:var(--vs-font-size-10)]! font-semibold! leading-relaxed! sm:text-[length:var(--vs-font-size-11)]!">
             {error}
           </p>
         </div>
@@ -337,12 +359,12 @@ const GeneralSettings = () => {
           HEADER
       ===================================================== */}
 
-      <div className="mb-6!">
-        <h2 className="app-section-title text-gray-900!">
+      <div className="mb-[var(--vs-space-6)]!">
+        <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]!">
           Informations personnelles
         </h2>
 
-        <p className="mt-1! max-w-xl! text-[10px]! leading-5! text-gray-500! sm:text-[11px]!">
+        <p className="mt-[var(--vs-space-1)]! max-w-xl! text-[length:var(--vs-font-size-10)]! leading-5! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
           Mettez à jour les informations associées à votre compte.
         </p>
       </div>
@@ -351,18 +373,18 @@ const GeneralSettings = () => {
           SETTINGS
       ===================================================== */}
 
-      <div className="divide-y! divide-gray-200! border-y! border-gray-200!">
+      <div className="divide-y! divide-[color:var(--vs-color-border-default)]! border-y! border-[color:var(--vs-color-border-default)]!">
         {/* ===================================================
             PROFILE PHOTO
         =================================================== */}
 
-        <div className="grid! grid-cols-1! gap-4! py-5! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-6!">
+        <div className="grid! grid-cols-1! gap-[var(--vs-space-4)]! py-[var(--vs-space-5)]! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-[var(--vs-space-6)]!">
           <div className="min-w-0!">
-            <p className="text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
+            <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
               Photo de profil
             </p>
 
-            <p className="mt-1! max-w-[220px]! text-[9px]! leading-4! text-gray-500! sm:text-[10px]!">
+            <p className="mt-[var(--vs-space-1)]! max-w-[220px]! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
               Ajoutez une image à votre profil ou à votre boutique.
             </p>
           </div>
@@ -386,7 +408,7 @@ const GeneralSettings = () => {
                 )}
 
                 {isUploading && (
-                  <div className="absolute! inset-0! flex! items-center! justify-center! bg-gray-900/40! text-white!">
+                  <div className="absolute! inset-0! flex! items-center! justify-center! bg-[color:var(--vs-color-palette-gray-900)]/40! text-[color:var(--vs-color-neutral-0)]!">
                     <Loader2
                       size={15}
                       className="animate-spin!"
@@ -405,7 +427,7 @@ const GeneralSettings = () => {
                   type="button"
                   onClick={handleAvatarButtonClick}
                   disabled={isUploading || isSaving}
-                  className="mt-1.5!"
+                  className="mt-[var(--vs-space-1-5)]!"
                 >
                   {isUploading ? (
                     <Loader2
@@ -450,7 +472,7 @@ const GeneralSettings = () => {
           title="Nom complet"
           description="Le nom affiché dans votre tableau de bord."
         >
-          <div className="grid! min-w-0! grid-cols-1! gap-3! sm:grid-cols-2!">
+          <div className="grid! min-w-0! grid-cols-1! gap-[var(--vs-space-3)]! sm:grid-cols-2!">
             <Field
               label="Prénom"
               htmlFor="profile-first-name"
@@ -503,7 +525,7 @@ const GeneralSettings = () => {
             <Mail
               size={14}
               strokeWidth={1.8}
-              className="pointer-events-none! absolute! left-3! top-1/2! -translate-y-1/2! text-gray-400!"
+              className="pointer-events-none! absolute! left-3! top-1/2! -translate-y-1/2! text-[color:var(--vs-color-text-muted)]!"
             />
 
             <input
@@ -513,7 +535,7 @@ const GeneralSettings = () => {
               value={
                 session?.user?.email || ""
               }
-              className={`${inputClass} cursor-not-allowed! bg-gray-100! pl-9! text-gray-500!`}
+              className={`${inputClass} cursor-not-allowed! bg-[color:var(--vs-color-neutral-100)]! pl-9! text-[color:var(--vs-color-text-secondary)]!`}
             />
           </div>
         </SettingsRow>
@@ -526,16 +548,15 @@ const GeneralSettings = () => {
           title="Numéro de téléphone"
           description="Numéro principal associé à votre compte."
         >
-          <input
+          <PhoneNumberInput
             id="profile-phone"
-            type="tel"
+            label="Numéro de téléphone"
             value={phone}
-            onChange={(event) =>
-              setPhone(event.target.value)
-            }
-            placeholder="+228 90 00 00 00"
-            autoComplete="tel"
-            className={inputClass}
+            countryCode={phoneCountryCode}
+            onChange={(value, countryCode) => {
+              setPhone(value);
+              setPhoneCountryCode(countryCode);
+            }}
           />
         </SettingsRow>
       </div>
@@ -545,27 +566,27 @@ const GeneralSettings = () => {
       ===================================================== */}
 
       {success && (
-        <div className="mt-4! flex! items-center! gap-2! border-y! border-green-200! bg-green-50/60! px-3! py-3! text-green-700!">
+        <div className="mt-[var(--vs-space-4)]! flex! items-center! gap-[var(--vs-space-2)]! border-y! border-[color:var(--vs-color-status-success-border)]! bg-[color:var(--vs-color-status-success-surface)]/60! px-[var(--vs-space-3)]! py-[var(--vs-space-3)]! text-[color:var(--vs-color-status-success-text)]!">
           <Check
             size={14}
             strokeWidth={2.2}
           />
 
-          <p className="text-[10px]! font-semibold! sm:text-[11px]!">
+          <p className="text-[length:var(--vs-font-size-10)]! font-semibold! sm:text-[length:var(--vs-font-size-11)]!">
             Modifications enregistrées.
           </p>
         </div>
       )}
 
       {saveError && (
-        <div className="mt-4! flex! items-start! gap-2! border-y! border-red-200! bg-red-50/60! px-3! py-3! text-red-600!">
+        <div className="mt-[var(--vs-space-4)]! flex! items-start! gap-[var(--vs-space-2)]! border-y! border-[color:var(--vs-color-status-error-border)]! bg-[color:var(--vs-color-status-error-surface)]/60! px-[var(--vs-space-3)]! py-[var(--vs-space-3)]! text-[color:var(--vs-color-danger-600)]!">
           <AlertCircle
             size={14}
             strokeWidth={2}
             className="mt-0.5! shrink-0!"
           />
 
-          <p className="text-[10px]! font-semibold! leading-relaxed! sm:text-[11px]!">
+          <p className="text-[length:var(--vs-font-size-10)]! font-semibold! leading-relaxed! sm:text-[length:var(--vs-font-size-11)]!">
             {saveError}
           </p>
         </div>
@@ -575,7 +596,7 @@ const GeneralSettings = () => {
           ACTIONS
       ===================================================== */}
 
-      <div className="mt-5! flex! flex-col-reverse! gap-2.5! border-t! border-gray-200! pt-4! sm:flex-row! sm:justify-end!">
+      <div className="mt-[var(--vs-space-5)]! flex! flex-col-reverse! gap-[var(--vs-space-2-5)]! border-t! border-[color:var(--vs-color-border-default)]! pt-[var(--vs-space-4)]! sm:flex-row! sm:justify-end!">
         <Button
           variant="secondary"
           onClick={handleReset}
@@ -636,13 +657,13 @@ const SettingsRow = ({
   children,
 }: SettingsRowProps) => {
   return (
-    <div className="grid! grid-cols-1! gap-3! py-5! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-6!">
+    <div className="grid! grid-cols-1! gap-[var(--vs-space-3)]! py-[var(--vs-space-5)]! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-[var(--vs-space-6)]!">
       <div className="min-w-0!">
-        <p className="text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
+        <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
           {title}
         </p>
 
-        <p className="mt-1! max-w-[220px]! text-[9px]! leading-4! text-gray-500! sm:text-[10px]!">
+        <p className="mt-[var(--vs-space-1)]! max-w-[220px]! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
           {description}
         </p>
       </div>
@@ -673,7 +694,7 @@ const Field = ({
     <div className="min-w-0!">
       <label
         htmlFor={htmlFor}
-        className="mb-1.5! block! text-[10px]! font-semibold! text-gray-700!"
+        className="mb-[var(--vs-space-1-5)]! block! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-neutral-700)]!"
       >
         {label}
       </label>

@@ -13,8 +13,8 @@ type AccessState =
   | { userId: string; status: "error"; message: string };
 
 const LoadingState = () => (
-  <div className="flex min-h-screen items-center justify-center bg-gray-50">
-    <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600" />
+  <div className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)]">
+    <div className="h-8 w-8 animate-spin rounded-[var(--vs-radius-full)] border-4 border-[color:var(--vs-color-border-strong)] border-t-[color:var(--vs-color-primary-600)]" />
   </div>
 );
 
@@ -73,25 +73,34 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
 
     setIsVerifying(true);
     setError("");
-    const { error: verifyError } = await supabase.auth.mfa.verify({
-      factorId: access.factorId,
-      challengeId: access.challengeId,
-      code,
-    });
-    setIsVerifying(false);
+    try {
+      const { error: verifyError } = await supabase.auth.mfa.verify({
+        factorId: access.factorId,
+        challengeId: access.challengeId,
+        code,
+      });
+      if (verifyError) {
+        setError(verifyError.message);
+        return;
+      }
 
-    if (verifyError) {
-      setError(verifyError.message);
-      return;
-    }
+      const { data: assurance, error: assuranceError } =
+        await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assuranceError || assurance.currentLevel !== "aal2") {
+        setError(assuranceError?.message ?? "Le code n’a pas élevé le niveau de sécurité.");
+        return;
+      }
 
-    const { data: assurance, error: assuranceError } =
-      await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assuranceError || assurance.currentLevel !== "aal2") {
-      setError(assuranceError?.message ?? "Le code n’a pas élevé le niveau de sécurité.");
-      return;
+      setAccess({ userId: access.userId, status: "allowed" });
+    } catch (verificationError) {
+      setError(
+        verificationError instanceof Error
+          ? verificationError.message
+          : "Vérification MFA impossible.",
+      );
+    } finally {
+      setIsVerifying(false);
     }
-    setAccess({ userId: access.userId, status: "allowed" });
   };
 
   if (isLoading) return <LoadingState />;
@@ -101,23 +110,23 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
 
   if (access.status === "error") {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-        <section className="w-full max-w-sm rounded-xl border border-red-200 bg-white p-5">
-          <h1 className="text-lg font-semibold text-gray-900">Vérification de sécurité requise</h1>
-          <p role="alert" className="mt-2 text-sm text-red-700">{access.message}</p>
-          <button type="button" onClick={() => void supabase.auth.signOut()} className="mt-4 text-sm font-medium text-blue-700 underline">Se déconnecter</button>
+      <main className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-4)]">
+        <section className="w-full max-w-sm rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-5)]">
+          <h1 className="text-lg font-semibold text-[color:var(--vs-color-text-primary)]">Vérification de sécurité requise</h1>
+          <p role="alert" className="mt-[var(--vs-space-2)] text-sm text-[color:var(--vs-color-status-error-text)]">{access.message}</p>
+          <button type="button" onClick={() => void supabase.auth.signOut()} className="mt-[var(--vs-space-4)] text-sm font-medium text-[color:var(--vs-color-action-link-text-hover)] underline">Se déconnecter</button>
         </section>
       </main>
     );
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-      <section className="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-5">
-        <h1 className="text-lg font-semibold text-gray-900">Vérification en deux étapes</h1>
-        <p className="mt-2 text-sm text-gray-600">Veuillez saisir le code affiché par votre application d’authentification.</p>
-        {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
-        <form onSubmit={verifyCode} className="mt-4 space-y-3">
+    <main className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-4)]">
+      <section className="w-full max-w-sm rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-5)]">
+        <h1 className="text-lg font-semibold text-[color:var(--vs-color-text-primary)]">Vérification en deux étapes</h1>
+        <p className="mt-[var(--vs-space-2)] text-sm text-[color:var(--vs-color-neutral-600)]">Veuillez saisir le code affiché par votre application d’authentification.</p>
+        {error && <p role="alert" className="mt-[var(--vs-space-3)] text-sm text-[color:var(--vs-color-status-error-text)]">{error}</p>}
+        <form onSubmit={verifyCode} className="mt-[var(--vs-space-4)] space-y-[var(--vs-space-3)]">
           <label htmlFor="protected-mfa-code" className="sr-only">Code TOTP</label>
           <input
             id="protected-mfa-code"
@@ -128,9 +137,9 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
             required
             value={code}
             onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
-            className="h-11 w-full rounded-lg border border-gray-200 px-3 text-center text-lg tracking-[0.3em] outline-none focus:border-blue-600"
+            className="h-11 w-full rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-border-default)] px-[var(--vs-space-3)] text-center text-lg tracking-[0.3em] outline-none focus:border-[color:var(--vs-color-primary-600)]"
           />
-          <button type="submit" disabled={isVerifying || code.length !== 6} className="h-10 w-full rounded-lg bg-blue-900 px-4 text-sm font-semibold text-white disabled:opacity-60">
+          <button type="submit" disabled={isVerifying || code.length !== 6} className="h-10 w-full rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-palette-blue-900)] px-[var(--vs-space-4)] text-sm font-semibold text-[color:var(--vs-color-neutral-0)] disabled:opacity-60">
             {isVerifying ? "Vérification..." : "Vérifier"}
           </button>
         </form>

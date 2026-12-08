@@ -61,22 +61,22 @@ const NotificationItem = ({
   return (
     <div
       className={`
-        group relative flex items-start gap-3 border-b border-gray-100/70 px-4 py-3.5
-        transition-colors hover:bg-gray-50/80
-        ${!notification.is_read ? "bg-blue-50/20" : "bg-white"}
+        group relative flex items-start gap-[var(--vs-space-3)] border-b border-[color:var(--vs-color-border-subtle)]/70 px-[var(--vs-space-4)] py-[var(--vs-space-3-5)]
+        transition-colors hover:bg-[color:var(--vs-color-surface-subtle)]/80
+        ${!notification.is_read ? "bg-[color:var(--vs-color-state-selected-surface)]/20" : "bg-[color:var(--vs-color-surface-card)]"}
       `}
     >
       {/* AVATAR / ICON WITH STATUS BADGE */}
       <div className="relative shrink-0">
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-xs font-semibold text-gray-700">
+        <div className="flex h-9 w-9 items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-neutral-100)] text-xs font-semibold text-[color:var(--vs-color-neutral-700)]">
           {initials}
         </div>
 
         {/* Status dot badge on avatar */}
         <span
           className={`
-            absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white
-            ${!notification.is_read ? "bg-emerald-500" : "bg-blue-500"}
+            absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-[var(--vs-radius-full)] border-2 border-[color:var(--vs-color-neutral-0)]
+            ${!notification.is_read ? "bg-[color:var(--vs-color-palette-emerald-500)]" : "bg-[color:var(--vs-color-primary-500)]"}
           `}
         />
       </div>
@@ -87,24 +87,24 @@ const NotificationItem = ({
         onClick={() => onClick(notification)}
         className="min-w-0 flex-1 text-left outline-none"
       >
-        <div className="flex items-baseline justify-between gap-2">
-          <p className="truncate text-xs font-semibold text-gray-900!">
+        <div className="flex items-baseline justify-between gap-[var(--vs-space-2)]">
+          <p className="truncate text-xs font-semibold text-[color:var(--vs-color-text-primary)]!">
             {notification.title}
           </p>
-          <span className="shrink-0 text-[10px]! font-normal text-gray-400!">
+          <span className="shrink-0 text-[length:var(--vs-font-size-10)]! font-normal text-[color:var(--vs-color-text-muted)]!">
             {formatNotificationDate(notification.created_at)}
           </span>
         </div>
 
-        <p className="mt-0.5 line-clamp-2 text-[11px]! leading-relaxed text-gray-500">
+        <p className="mt-0.5 line-clamp-2 text-[length:var(--vs-font-size-11)]! leading-relaxed text-[color:var(--vs-color-text-secondary)]">
           {notification.message}
         </p>
       </button>
 
       {/* UNREAD BLUE DOT OR DELETE BUTTON */}
-      <div className="flex shrink-0 items-center justify-center self-center pl-1">
+      <div className="flex shrink-0 items-center justify-center self-center pl-[var(--vs-space-1)]">
         {!notification.is_read ? (
-          <span className="h-2 w-2 rounded-full bg-blue-600 group-hover:hidden" />
+          <span className="h-2 w-2 rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-action-primary-background)] group-hover:hidden" />
         ) : null}
 
         <button
@@ -114,7 +114,7 @@ const NotificationItem = ({
             onDelete(notification.id);
           }}
           className={`
-            rounded-md p-1 text-gray-500 transition-all hover:bg-gray-200/60 hover:text-gray-600
+            rounded-[var(--vs-radius-md)] p-[var(--vs-space-1)] text-[color:var(--vs-color-text-secondary)] transition-all hover:bg-[color:var(--vs-color-palette-gray-200)]/60 hover:text-[color:var(--vs-color-neutral-600)]
             ${!notification.is_read ? "hidden group-hover:block" : "opacity-0 group-hover:opacity-100"}
           `}
           aria-label="Supprimer la notification"
@@ -185,8 +185,8 @@ const NotificationCenter = () => {
         type="button"
         onClick={() => setIsOpen((val) => !val)}
         className="
-          relative flex h-9 w-9 items-center justify-center rounded-full
-          bg-gray-50 text-gray-700 transition hover:bg-gray-100 hover:text-gray-900
+          relative flex h-9 w-9 items-center justify-center rounded-[var(--vs-radius-full)]
+          bg-[color:var(--vs-color-surface-subtle)] text-[color:var(--vs-color-neutral-700)] transition hover:bg-[color:var(--vs-color-neutral-100)] hover:text-[color:var(--vs-color-text-primary)]
           focus:outline-none
         "
         aria-label="Ouvrir les notifications"
@@ -198,7 +198,7 @@ const NotificationCenter = () => {
           <span
             className="
               absolute right-1 top-1 flex h-2 w-2 items-center justify-center
-              rounded-full bg-blue-600 ring-2 ring-white
+              rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-action-primary-background)] ring-2 ring-[color:var(--vs-color-neutral-0)]
             "
           />
         )}
@@ -209,13 +209,13 @@ const NotificationCenter = () => {
         <div
           className="
             absolute right-0 top-12 z-50 w-[min(380px,calc(100vw-24px))]
-            overflow-hidden rounded-2xl border border-gray-100 bg-white
-            shadow-2xl shadow-gray-900/10
+            overflow-hidden rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)]
+            shadow-[var(--vs-shadow-utility-2xl)] shadow-[color:var(--vs-color-palette-gray-900)]/10
           "
         >
           {/* TOP HEADER */}
-          <div className="flex items-center justify-between px-5 pt-4 pb-2">
-            <h3 className="text-base font-semibold text-gray-900">
+          <div className="flex items-center justify-between px-[var(--vs-space-5)] pt-[var(--vs-space-4)] pb-[var(--vs-space-2)]">
+            <h3 className="text-base font-semibold text-[color:var(--vs-color-text-primary)]">
               Notifications
             </h3>
 
@@ -223,7 +223,7 @@ const NotificationCenter = () => {
               <button
                 type="button"
                 onClick={() => void markAllAsRead()}
-                className="text-xs font-medium text-blue-600 transition hover:text-blue-700"
+                className="text-xs font-medium text-[color:var(--vs-color-action-link-text)] transition hover:text-[color:var(--vs-color-action-link-text-hover)]"
               >
                 Tout marquer comme lu
               </button>
@@ -231,23 +231,23 @@ const NotificationCenter = () => {
           </div>
 
           {/* TABS & FILTER BAR */}
-          <div className="flex items-center justify-between border-b border-gray-100 px-5">
-            <div className="flex gap-6">
+          <div className="flex items-center justify-between border-b border-[color:var(--vs-color-border-subtle)] px-[var(--vs-space-5)]">
+            <div className="flex gap-[var(--vs-space-6)]">
               <button
                 type="button"
                 onClick={() => setActiveTab("all")}
                 className={`
-                  relative pb-2.5 text-xs! font-semibold transition-colors
+                  relative pb-[var(--vs-space-2-5)] text-xs! font-semibold transition-colors
                   ${
                     activeTab === "all"
-                      ? "text-slate-800"
-                      : "text-gray-400 hover:text-gray-600"
+                      ? "text-[color:var(--vs-color-neutral-800)]"
+                      : "text-[color:var(--vs-color-text-muted)] hover:text-[color:var(--vs-color-neutral-600)]"
                   }
                 `}
               >
                 Toutes les notifications
                 {activeTab === "all" && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-slate-800" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-neutral-800)]" />
                 )}
               </button>
 
@@ -255,24 +255,24 @@ const NotificationCenter = () => {
                 type="button"
                 onClick={() => setActiveTab("unread")}
                 className={`
-                  relative pb-2.5 text-xs! font-semibold transition-colors
+                  relative pb-[var(--vs-space-2-5)] text-xs! font-semibold transition-colors
                   ${
                     activeTab === "unread"
-                      ? "text-slate-800"
-                      : "text-gray-400 hover:text-gray-600"
+                      ? "text-[color:var(--vs-color-neutral-800)]"
+                      : "text-[color:var(--vs-color-text-muted)] hover:text-[color:var(--vs-color-neutral-600)]"
                   }
                 `}
               >
                 Non lues ({unreadCount})
                 {activeTab === "unread" && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-slate-800" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-neutral-800)]" />
                 )}
               </button>
             </div>
 
             <button
               type="button"
-              className="mb-2 text-gray-400 transition hover:text-gray-600"
+              className="mb-[var(--vs-space-2)] text-[color:var(--vs-color-text-muted)] transition hover:text-[color:var(--vs-color-neutral-600)]"
               aria-label="Filtrer"
             >
               <SlidersHorizontal size={14} />
@@ -281,35 +281,35 @@ const NotificationCenter = () => {
 
           {/* ERROR ALERT */}
           {error && (
-            <div className="bg-red-50 px-5 py-2.5">
-              <p className="text-[10px]! font-medium text-red-600">{error}</p>
+            <div className="bg-[color:var(--vs-color-status-error-surface)] px-[var(--vs-space-5)] py-[var(--vs-space-2-5)]">
+              <p className="text-[length:var(--vs-font-size-10)]! font-medium text-[color:var(--vs-color-danger-600)]">{error}</p>
             </div>
           )}
 
           {/* NOTIFICATIONS LIST */}
           <div className="max-h-[380px] overflow-y-auto">
             {loading ? (
-              <div className="space-y-4 p-5">
+              <div className="space-y-[var(--vs-space-4)] p-[var(--vs-space-5)]">
                 {Array.from({ length: 3 }).map((_, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <div className="skeleton h-9 w-9 rounded-full bg-gray-200 shrink-0" />
-                    <div className="flex-1 space-y-2">
-                      <div className="skeleton h-3 w-28 rounded bg-gray-200" />
-                      <div className="skeleton h-2.5 w-full rounded bg-gray-200" />
+                  <div key={index} className="flex items-center gap-[var(--vs-space-3)]">
+                    <div className="skeleton h-9 w-9 rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-neutral-200)] shrink-0" />
+                    <div className="flex-1 space-y-[var(--vs-space-2)]">
+                      <div className="skeleton h-3 w-28 rounded-[var(--vs-radius-sm)] bg-[color:var(--vs-color-neutral-200)]" />
+                      <div className="skeleton h-2.5 w-full rounded-[var(--vs-radius-sm)] bg-[color:var(--vs-color-neutral-200)]" />
                     </div>
                   </div>
                 ))}
               </div>
             ) : displayedNotifications.length === 0 ? (
-              <div className="flex min-h-[180px] items-center justify-center px-6 text-center">
+              <div className="flex min-h-[180px] items-center justify-center px-[var(--vs-space-6)] text-center">
                 <div>
-                  <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-400">
+                  <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-neutral-100)] text-[color:var(--vs-color-text-muted)]">
                     <Bell size={18} />
                   </div>
-                  <p className="mt-2.5 text-xs! font-semibold text-gray-700!">
+                  <p className="mt-[var(--vs-space-2-5)] text-xs! font-semibold text-[color:var(--vs-color-neutral-700)]!">
                     Aucune notification
                   </p>
-                  <p className="mt-0.5 text-[10px]! text-gray-400!">
+                  <p className="mt-0.5 text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-text-muted)]!">
                     Vous êtes à jour !
                   </p>
                 </div>
@@ -328,7 +328,7 @@ const NotificationCenter = () => {
 
           {/* FOOTER */}
           {!loading && notifications.length > 0 && (
-            <div className="border-t border-gray-100 p-2 text-center">
+            <div className="border-t border-[color:var(--vs-color-border-subtle)] p-[var(--vs-space-2)] text-center">
               <button
                 type="button"
                 onClick={() => {
@@ -336,8 +336,8 @@ const NotificationCenter = () => {
                   navigate("/dashboard/notifications");
                 }}
                 className="
-                  flex w-full items-center justify-center gap-1.5 rounded-lg py-2
-                  text-xs! font-semibold text-gray-600 transition hover:bg-gray-50 hover:text-gray-900
+                  flex w-full items-center justify-center gap-[var(--vs-space-1-5)] rounded-[var(--vs-radius-lg)] py-[var(--vs-space-2)]
+                  text-xs! font-semibold text-[color:var(--vs-color-neutral-600)] transition hover:bg-[color:var(--vs-color-surface-subtle)] hover:text-[color:var(--vs-color-text-primary)]
                 "
               >
                 Voir toutes les notifications

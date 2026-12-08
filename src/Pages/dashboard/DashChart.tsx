@@ -51,43 +51,43 @@ const CustomTooltip = ({
     <div
       className="
         min-w-[145px]
-        rounded-xl
-        border border-gray-200
-        bg-white
-        px-3 py-2.5
-        shadow-lg
+        rounded-[var(--vs-radius-xl)]
+        border border-[color:var(--vs-color-border-default)]
+        bg-[color:var(--vs-color-surface-card)]
+        px-[var(--vs-space-3)] py-[var(--vs-space-2-5)]
+        shadow-[var(--vs-shadow-utility-lg)]
       "
     >
       {/* Label */}
 
-      <p className="mb-2 font-heading text-[10px]! font-semibold text-gray-900">
+      <p className="mb-[var(--vs-space-2)] font-heading text-[length:var(--vs-font-size-10)]! font-semibold text-[color:var(--vs-color-text-primary)]">
         {data.label}
       </p>
 
       {/* Metrics */}
 
-      <div className="space-y-1.5">
+      <div className="space-y-[var(--vs-space-1-5)]">
 
         {/* Earnings */}
 
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-[9px]! font-normal text-gray-500">
+        <div className="flex items-center justify-between gap-[var(--vs-space-4)]">
+          <span className="text-[length:var(--vs-font-size-9)]! font-normal text-[color:var(--vs-color-text-secondary)]">
             Revenus
           </span>
 
-          <span className="font-mono text-[9px]! font-medium text-gray-900">
+          <span className="font-mono text-[length:var(--vs-font-size-9)]! font-medium text-[color:var(--vs-color-text-primary)]">
             {data.earnings.toLocaleString("fr-FR")} {currency}
           </span>
         </div>
 
         {/* Orders */}
 
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-[9px]! font-normal text-gray-500">
+        <div className="flex items-center justify-between gap-[var(--vs-space-4)]">
+          <span className="text-[length:var(--vs-font-size-9)]! font-normal text-[color:var(--vs-color-text-secondary)]">
             Commandes
           </span>
 
-          <span className="font-mono text-[9px]! font-medium text-gray-900">
+          <span className="font-mono text-[length:var(--vs-font-size-9)]! font-medium text-[color:var(--vs-color-text-primary)]">
             {data.orders.toLocaleString("fr-FR")}
           </span>
         </div>
@@ -169,11 +169,11 @@ const DashChart = ({
         w-full
         min-w-0
         overflow-hidden
-        rounded-2xl
-        border border-gray-200
-        bg-white
-        p-3.5
-        sm:p-4
+        rounded-[var(--vs-radius-2xl)]
+        border border-[color:var(--vs-color-border-default)]
+        bg-[color:var(--vs-color-surface-card)]
+        p-[var(--vs-space-3-5)]
+        sm:p-[var(--vs-space-4)]
       "
     >
 
@@ -184,7 +184,7 @@ const DashChart = ({
           flex
           min-w-0
           flex-col
-          gap-3
+          gap-[var(--vs-space-3)]
           sm:flex-row
           sm:items-start
           sm:justify-between
@@ -195,11 +195,11 @@ const DashChart = ({
 
         <div className="min-w-0">
 
-          <h2 className="app-section-title truncate text-gray-900">
+          <h2 className="app-section-title truncate text-[color:var(--vs-color-text-primary)]">
             Analytics & Performances
           </h2>
 
-          <p className="app-section-description mt-0.5 text-gray-500">
+          <p className="app-section-description mt-0.5 text-[color:var(--vs-color-text-secondary)]">
             Understand your earnings and orders
           </p>
 
@@ -220,7 +220,7 @@ const DashChart = ({
               setChartState((current) => ({ ...current, error: null }));
               setSelectedPeriod(event.target.value as DashboardPeriod);
             }}
-            className={`${formControlClassName} w-auto! py-1.5 font-medium`}
+            className={`${formControlClassName} w-auto! py-[var(--vs-space-1-5)] font-medium`}
           >
             {periodOptions.map((option) => (
               <option key={option.key} value={option.key}>
@@ -234,13 +234,13 @@ const DashChart = ({
 
       {/* ================= LEGEND ================= */}
 
-      <div className="mt-4 flex items-center gap-4 sm:gap-5">
+      <div className="mt-[var(--vs-space-4)] flex items-center gap-[var(--vs-space-4)] sm:gap-[var(--vs-space-5)]">
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-[var(--vs-space-2)]">
 
-          <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" />
+          <span className="h-2 w-2 shrink-0 rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-palette-blue-600)]" />
 
-          <span className="text-[10px]! font-medium text-gray-600">
+          <span className="text-[length:var(--vs-font-size-10)]! font-medium text-[color:var(--vs-color-neutral-600)]">
             Revenus
           </span>
 
@@ -252,18 +252,18 @@ const DashChart = ({
 
       <div
         className="
-          mt-3
+          mt-[var(--vs-space-3)]
           h-[210px]
           w-full
           min-w-0
-          sm:mt-4
+          sm:mt-[var(--vs-space-4)]
           sm:h-[240px]
         "
       >
 
         {chartState.error ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2">
-            <p role="alert" className="text-center text-[11px]! font-medium text-red-600">
+          <div className="flex h-full flex-col items-center justify-center gap-[var(--vs-space-2)]">
+            <p role="alert" className="text-center text-[length:var(--vs-font-size-11)]! font-medium text-[color:var(--vs-color-danger-600)]">
               {chartState.error}
             </p>
             <Button
@@ -276,7 +276,7 @@ const DashChart = ({
           </div>
         ) : chartData.length === 0 && !chartLoading ? (
           <div className="flex h-full items-center justify-center">
-            <p className="text-[11px]! font-medium text-gray-400">
+            <p className="text-[length:var(--vs-font-size-11)]! font-medium text-[color:var(--vs-color-text-muted)]">
               Aucune donnée disponible
             </p>
           </div>
@@ -310,17 +310,17 @@ const DashChart = ({
 
                   <stop
                     offset="0%"
-                    stopColor="#3b82f6"
+                    stopColor="var(--vs-color-chart-gradient-top)"
                   />
 
                   <stop
                     offset="55%"
-                    stopColor="#2563eb"
+                    stopColor="var(--vs-color-chart-gradient-middle)"
                   />
 
                   <stop
                     offset="100%"
-                    stopColor="#172554"
+                    stopColor="var(--vs-color-chart-gradient-bottom)"
                   />
 
                 </linearGradient>
@@ -331,7 +331,7 @@ const DashChart = ({
 
               <CartesianGrid
                 vertical={false}
-                stroke="#e5e7eb"
+                stroke="var(--vs-color-chart-grid)"
                 strokeDasharray="3 3"
               />
 
@@ -343,7 +343,7 @@ const DashChart = ({
                 tickLine={false}
                 tick={{
                   fontSize: 9,
-                  fill: "#6b7280",
+                  fill: "var(--vs-color-chart-axis-tick-text)",
                 }}
                 dy={7}
                 interval="preserveStartEnd"
@@ -357,7 +357,7 @@ const DashChart = ({
                 width={35}
                 tick={{
                   fontSize: 8,
-                  fill: "#9ca3af",
+                  fill: "var(--vs-color-chart-axis-subtle-text)",
                 }}
                 tickFormatter={(value: number) =>
                   value >= 1000
@@ -370,7 +370,7 @@ const DashChart = ({
 
               <Tooltip
                 cursor={{
-                  fill: "rgba(37, 99, 235, 0.04)",
+                  fill: "var(--vs-color-chart-cursor)",
                 }}
                 content={<CustomTooltip currency={chartCurrency} />}
               />
@@ -393,7 +393,7 @@ const DashChart = ({
           </ResponsiveContainer>
         )}
         {chartLoading && (
-          <p role="status" className="mt-1 text-center text-[10px] text-gray-500">
+          <p role="status" className="mt-[var(--vs-space-1)] text-center text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-secondary)]">
             Mise à jour du graphique…
           </p>
         )}

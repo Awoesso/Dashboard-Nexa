@@ -1,0 +1,31 @@
+.auth-feedback {
+  --vs-color-status-error-surface: var(--vs-color-palette-red-50);
+  --vs-color-status-error-border: var(--vs-color-danger-200);
+  --vs-color-status-error-text: var(--vs-color-palette-red-900);
+  --vs-color-status-error-icon: var(--vs-color-palette-red-600);
+
+  --vs-color-status-success-surface: var(--vs-color-palette-emerald-50);
+  --vs-color-status-success-border: var(--vs-color-palette-emerald-200);
+  --vs-color-status-success-text: var(--vs-color-palette-emerald-900);
+  --vs-color-status-success-icon: var(--vs-color-palette-emerald-600);
+}
+
+.auth-feedback.auth-feedback--error {
+  background-color: var(--vs-color-status-error-surface);
+  border-color: var(--vs-color-status-error-border);
+  color: var(--vs-color-status-error-text);
+}
+
+.auth-feedback.auth-feedback--success {
+  background-color: var(--vs-color-status-success-surface);
+  border-color: var(--vs-color-status-success-border);
+  color: var(--vs-color-status-success-text);
+}
+
+.auth-feedback.auth-feedback--error .auth-feedback__icon {
+  color: var(--vs-color-status-error-icon);
+}
+
+.auth-feedback.auth-feedback--success .auth-feedback__icon {
+  color: var(--vs-color-status-success-icon);
+}

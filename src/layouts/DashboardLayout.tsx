@@ -1,13 +1,22 @@
-import { useState } from "react";
-import { Outlet } from "react-router-dom";
+import { useCallback, useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 
 import Sidebar from "../components/layout/Sidebar";
 import Navbar from "../components/layout/Navbar";
 import { UserAuth } from "../Context/Authcontext";
+import AddProductModal from "../components/products/AddProductModal";
 
 const DashboardLayout = () => {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [addProductOpen, setAddProductOpen] = useState(false);
+  const location = useLocation();
+  const isStoreManagementRoute =
+    location.pathname === "/dashboard/store" ||
+    location.pathname.startsWith("/dashboard/store/");
+  const themeProps = isStoreManagementRoute
+    ? {}
+    : { className: "dashboard-theme", "data-theme": "light" };
 
   const { isLoading } = UserAuth();
 
@@ -23,12 +32,22 @@ const DashboardLayout = () => {
     setMobileSidebarOpen(false);
   };
 
+  const handleOpenAddProduct = useCallback(() => {
+    setAddProductOpen(true);
+  }, []);
+  const handleCloseAddProduct = useCallback(() => {
+    setAddProductOpen(false);
+  }, []);
+
   if (isLoading) {
     return (
-      <div className="flex min-h-screen! w-full! items-center justify-center bg-gray-100! px-4!">
+      <div
+        {...themeProps}
+        className={`${themeProps.className ?? ""} flex min-h-screen! w-full! items-center justify-center bg-[color:var(--vs-color-surface-canvas)]! px-[var(--vs-space-4)]!`}
+      >
         <div className="text-center">
-          <div className="inline-block! h-8! w-8! animate-spin! rounded-full! border-4! border-gray-300! border-t-blue-600!" />
-          <p className="mt-4! text-sm! text-gray-600">
+          <div className="inline-block! h-8! w-8! animate-spin! rounded-[var(--vs-radius-full)]! border-4! border-[color:var(--vs-color-border-strong)]! border-t-[color:var(--vs-color-primary-600)]!" />
+          <p className="mt-[var(--vs-space-4)]! text-sm! text-[color:var(--vs-color-neutral-600)]">
             Loading dashboard...
           </p>
         </div>
@@ -37,7 +56,10 @@ const DashboardLayout = () => {
   }
 
   return (
-    <div className="relative! min-h-screen! w-full! overflow-x-hidden! bg-gray-100!">
+    <div
+      {...themeProps}
+      className={`${themeProps.className ?? ""} relative! min-h-screen! w-full! overflow-x-hidden! bg-[color:var(--vs-color-surface-canvas)]!`}
+    >
 
       {/* =====================================================
           DESKTOP
@@ -66,7 +88,10 @@ const DashboardLayout = () => {
         />
 
         <div className="flex! h-screen! flex-col! min-w-0! w-full! overflow-y-auto! overflow-x-hidden!">
-          <Navbar />
+          <Navbar
+            onAddProduct={handleOpenAddProduct}
+            isAddProductOpen={addProductOpen}
+          />
 
           <main className="min-w-0! w-full! flex-1!">
             <Outlet />
@@ -85,6 +110,8 @@ const DashboardLayout = () => {
         <div className="sticky! top-0! z-40! w-full!">
           <Navbar
             onMenuClick={handleOpenMobileSidebar}
+            onAddProduct={handleOpenAddProduct}
+            isAddProductOpen={addProductOpen}
           />
         </div>
 
@@ -123,8 +150,8 @@ const DashboardLayout = () => {
               absolute!
               inset-0!
               cursor-default!
-              bg-black/30!
-              backdrop-blur-[2px]!
+              bg-[color:var(--vs-color-palette-black)]/30!
+              backdrop-blur-[var(--vs-blur-subtle)]!
             "
           />
 
@@ -139,7 +166,7 @@ const DashboardLayout = () => {
               w-65!
               max-w-[86vw]!
               overflow-hidden!
-              bg-white!
+              bg-[color:var(--vs-color-surface-card)]!
               shadow-[8px_0_30px_rgba(0,0,0,0.12)]!
 
               transform!
@@ -162,6 +189,10 @@ const DashboardLayout = () => {
           </aside>
         </div>
       </div>
+      <AddProductModal
+        open={addProductOpen}
+        onClose={handleCloseAddProduct}
+      />
     </div>
   );
 };

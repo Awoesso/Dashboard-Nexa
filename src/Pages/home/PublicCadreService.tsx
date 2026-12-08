@@ -48,22 +48,22 @@ const reasons = [
 
 export default function VendorShellReasons() {
   return (
-    <section id="fonctionnalites" className="grid grid-cols-1 gap-2 py-15 sm:grid-cols-2 lg:grid-cols-3">
+    <section id="fonctionnalites" className="grid grid-cols-1 gap-[var(--vs-space-2)] py-[var(--vs-space-1)]5 sm:grid-cols-2 lg:grid-cols-3">
       {reasons.map(({ icon: Icon, title, description }) => (
         <article
           key={title}
-          className="flex flex-col gap-5 border border-neutral-100 bg-white p-6 "
+          className="flex flex-col gap-[var(--vs-space-5)] border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-6)] "
         >
           <div className="flex h-12 w-12 items-center justify-center ">
             <Icon size={25} strokeWidth={1.8} />
           </div>
 
-          <div className="flex flex-col gap-2">
-            <h2 className="text-[17px] font-semibold text-black">
+          <div className="flex flex-col gap-[var(--vs-space-2)]">
+            <h2 className="text-[length:var(--vs-font-size-17)] font-semibold text-[color:var(--vs-color-palette-black)]">
               {title}
             </h2>
 
-            <p className="text-[15px] leading-6 text-neutral-600">
+            <p className="text-[length:var(--vs-font-size-15)] leading-6 text-[color:var(--vs-color-neutral-600)]">
               {description}
             </p>
           </div>

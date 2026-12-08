@@ -12,19 +12,19 @@ type StoreInformationFormProps = {
 };
 
 const StoreInformationForm = ({ values, errors, saving, message, onChange, onSave }: StoreInformationFormProps) => (
-  <section id="store-section-information" className="scroll-mt-5 rounded-2xl! border! border-gray-200! bg-white! p-4 sm:p-5!">
-    <div className="mb-5">
-      <h2 className="app-section-title text-gray-900!">Informations de la boutique</h2>
-      <p className="mt-1 text-[11px]! text-gray-500!">Ces informations seront utilisées pour présenter votre boutique.</p>
+  <section id="store-section-information" className="scroll-mt-5 rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]!">
+    <div className="mb-[var(--vs-space-5)]">
+      <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]!">Informations de la boutique</h2>
+      <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-11)]! text-[color:var(--vs-color-text-secondary)]!">Ces informations seront utilisées pour présenter votre boutique.</p>
     </div>
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-[var(--vs-space-4)] sm:grid-cols-2">
       <Field label="Nom de la boutique" error={errors.name}>
         <input value={values.name} maxLength={80} onChange={(event) => onChange("name", event.target.value)} className={inputClass(Boolean(errors.name))} />
       </Field>
       <Field label="Adresse (slug)" error={errors.slug}>
-        <div className={`flex overflow-hidden rounded-lg! border! ${errors.slug ? "border-red-400!" : "border-gray-300!"}`}>
-          <span className="flex shrink-0 items-center border-r! border-gray-200! bg-gray-50! px-2.5 text-[10px]! text-gray-500!">{APP_NAME.toLowerCase()}.store/</span>
-          <input value={values.slug} maxLength={60} onChange={(event) => onChange("slug", event.target.value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))} className="min-w-0 flex-1 px-3 py-2 text-[11px]! text-gray-900! outline-none!" />
+        <div className={`flex overflow-hidden rounded-[var(--vs-radius-lg)]! border! ${errors.slug ? "border-[color:var(--vs-color-palette-red-400)]!" : "border-[color:var(--vs-color-border-strong)]!"}`}>
+          <span className="flex shrink-0 items-center border-r! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-subtle)]! px-[var(--vs-space-2-5)] text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-text-secondary)]!">{APP_NAME.toLowerCase()}.store/</span>
+          <input value={values.slug} maxLength={60} onChange={(event) => onChange("slug", event.target.value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))} className="min-w-0 flex-1 px-[var(--vs-space-3)] py-[var(--vs-space-2)] text-[length:var(--vs-font-size-11)]! text-[color:var(--vs-color-text-primary)]! outline-none!" />
         </div>
       </Field>
       <Field label="Pays" error={errors.country}>
@@ -48,12 +48,12 @@ const StoreInformationForm = ({ values, errors, saving, message, onChange, onSav
         </select>
       </Field>
     </div>
-    <p className="mt-4 rounded-lg! bg-gray-50! px-3 py-2 text-[11px]! leading-5! text-gray-600!">
+    <p className="mt-[var(--vs-space-4)] rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-surface-subtle)]! px-[var(--vs-space-3)] py-[var(--vs-space-2)] text-[length:var(--vs-font-size-11)]! leading-5! text-[color:var(--vs-color-neutral-600)]!">
       La description de la boutique n’est pas encore disponible.
     </p>
-    <div className="mt-4 flex min-h-9 items-center justify-between gap-3">
-      <p className="text-[11px]! text-emerald-700!" role="status">{message}</p>
-      <button type="button" onClick={onSave} disabled={saving} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full! bg-blue-600! px-3 text-[11px]! font-semibold! text-white! hover:bg-blue-700! disabled:opacity-50!">
+    <div className="mt-[var(--vs-space-4)] flex min-h-9 items-center justify-between gap-[var(--vs-space-3)]">
+      <p className="text-[length:var(--vs-font-size-11)]! text-[color:var(--vs-color-palette-emerald-700)]!" role="status">{message}</p>
+      <button type="button" onClick={onSave} disabled={saving} className="inline-flex h-9 shrink-0 items-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-action-primary-background)]! px-[var(--vs-space-3)] text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-0)]! hover:bg-[color:var(--vs-color-action-primary-background-hover)]! disabled:opacity-50!">
         <Save size={14} /> {saving ? "Enregistrement..." : "Enregistrer"}
       </button>
     </div>
@@ -61,13 +61,13 @@ const StoreInformationForm = ({ values, errors, saving, message, onChange, onSav
 );
 
 const Field = ({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) => (
-  <label className="block min-w-0 text-[11px]! font-medium! text-gray-700!">
+  <label className="block min-w-0 text-[length:var(--vs-font-size-11)]! font-medium! text-[color:var(--vs-color-neutral-700)]!">
     <span>{label}</span>
-    <div className="mt-1.5">{children}</div>
-    {error && <span className="mt-1 block text-[10px]! font-normal! text-red-600!">{error}</span>}
+    <div className="mt-[var(--vs-space-1-5)]">{children}</div>
+    {error && <span className="mt-[var(--vs-space-1)] block text-[length:var(--vs-font-size-10)]! font-normal! text-[color:var(--vs-color-danger-600)]!">{error}</span>}
   </label>
 );
 
-const inputClass = (invalid: boolean) => `h-9 w-full rounded-lg! border! px-3 text-[11px]! text-gray-900! outline-none! focus:border-blue-500! ${invalid ? "border-red-400!" : "border-gray-300!"}`;
+const inputClass = (invalid: boolean) => `h-9 w-full rounded-[var(--vs-radius-lg)]! border! px-[var(--vs-space-3)] text-[length:var(--vs-font-size-11)]! text-[color:var(--vs-color-text-primary)]! outline-none! focus:border-[color:var(--vs-color-primary-500)]! ${invalid ? "border-[color:var(--vs-color-palette-red-400)]!" : "border-[color:var(--vs-color-border-strong)]!"}`;
 
 export default StoreInformationForm;

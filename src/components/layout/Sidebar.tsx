@@ -142,9 +142,9 @@ const Sidebar = ({
             w-full!
             cursor-pointer!
             items-center!
-            rounded-lg!
+            rounded-[var(--vs-radius-lg)]!
             text-left!
-            text-[13px]!
+            text-[length:var(--vs-font-size-13)]!
             font-semibold!
             transition-all!
             duration-150!
@@ -152,14 +152,14 @@ const Sidebar = ({
 
             ${
               collapsed && !mobile
-                ? "h-10! justify-center! px-2!"
-                : "h-10! gap-3! px-3!"
+                ? "h-10! justify-center! px-[var(--vs-space-2)]!"
+                : "h-10! gap-[var(--vs-space-3)]! px-[var(--vs-space-3)]!"
             }
 
             ${
               isActive
-                ? "bg-blue-100! text-gray-900!"
-                : "text-gray-600! hover:bg-gray-100! hover:text-gray-900!"
+                ? "bg-[color:var(--vs-color-surface-nav-active)]! text-[color:var(--vs-color-text-primary)]!"
+                : "text-[color:var(--vs-color-text-secondary)]! hover:bg-[color:var(--vs-color-state-hover-surface)]! hover:text-[color:var(--vs-color-text-primary)]!"
             }
 
             hover:translate-x-0.5!
@@ -179,8 +179,8 @@ const Sidebar = ({
 
                   ${
                     isActive
-                      ? "text-gray-900!"
-                      : "text-gray-500! group-hover:text-gray-900!"
+                      ? "text-[color:var(--vs-color-text-primary)]!"
+                      : "text-[color:var(--vs-color-text-secondary)]! group-hover:text-[color:var(--vs-color-text-primary)]!"
                   }
 
                   group-hover:scale-105!
@@ -188,7 +188,7 @@ const Sidebar = ({
               />
 
               {(!collapsed || mobile) && (
-                <span className="min-w-0! truncate! text-[13px]! font-semibold!">
+                <span className="min-w-0! truncate! text-[length:var(--vs-font-size-13)]! font-semibold!">
                   {item.label}
                 </span>
               )}
@@ -205,22 +205,22 @@ const Sidebar = ({
 
   if (mobile) {
     return (
-      <div className="flex! h-full! w-full! flex-col! overflow-hidden! bg-white! text-gray-600!">
+      <div className="flex! h-full! w-full! flex-col! overflow-hidden! bg-[color:var(--vs-color-surface-sidebar)]! text-[color:var(--vs-color-text-secondary)]!">
           {/* HEADER */}
 
           <div
             className="
               flex!
-              h-[64px]!
+              h-[var(--vs-size-sidebar-header-height)]!
               shrink-0!
               items-center!
               justify-between!
               border-b!
-              border-gray-100!
-              px-4!
+              border-[color:var(--vs-color-border-subtle)]!
+              px-[var(--vs-space-4)]!
             "
           >
-            <div className="flex! items-center! gap-2.5!">
+            <div className="flex! items-center! gap-[var(--vs-space-2-5)]!">
               <img
                 src="/favicon.png"
                 alt=""
@@ -236,10 +236,10 @@ const Sidebar = ({
               <span
                 className="
                   font-heading!
-                  text-[15px]!
+                  text-[length:var(--vs-font-size-15)]!
                   font-semibold!
                   tracking-tight!
-                  text-gray-900!
+                  text-[color:var(--vs-color-text-primary)]!
                 "
               >
                 VendorShell
@@ -262,12 +262,12 @@ const Sidebar = ({
                 w-8!
                 items-center!
                 justify-center!
-                rounded-lg!
-                text-gray-400!
+                rounded-[var(--vs-radius-lg)]!
+                text-[color:var(--vs-color-text-muted)]!
                 transition-all!
                 duration-200!
-                hover:bg-gray-100!
-                hover:text-gray-800!
+                hover:bg-[color:var(--vs-color-state-hover-surface)]!
+                hover:text-[color:var(--vs-color-text-primary)]!
                 active:scale-90!
               "
             >
@@ -286,7 +286,7 @@ const Sidebar = ({
 
           {/* SEARCH */}
 
-          <div className="shrink-0! px-4! py-3!">
+          <div className="shrink-0! px-[var(--vs-space-4)]! py-[var(--vs-space-3)]!">
             <div className="relative!">
               <Search
                 size={15}
@@ -296,7 +296,7 @@ const Sidebar = ({
                   left-3!
                   top-1/2!
                   -translate-y-1/2!
-                  text-gray-400!
+                  text-[color:var(--vs-color-text-muted)]!
                 "
               />
 
@@ -306,23 +306,23 @@ const Sidebar = ({
                 className="
                   h-9!
                   w-full!
-                  rounded-full!
+                  rounded-[var(--vs-radius-full)]!
                   border!
-                  border-gray-200!
-                  bg-white!
+                  border-[color:var(--vs-color-border-default)]!
+                  bg-[color:var(--vs-color-surface-card)]!
                   pl-9!
-                  pr-3!
+                  pr-[var(--vs-space-3)]!
                   text-xs!
                   font-semibold!
-                  text-gray-800!
+                  text-[color:var(--vs-color-text-primary)]!
                   outline-none!
                   placeholder:font-medium!
-                  placeholder:text-gray-400!
+                  placeholder:text-[color:var(--vs-color-text-muted)]!
                   transition-all!
                   duration-150!
-                  focus:border-gray-300!
+                  focus:border-[color:var(--vs-color-border-strong)]!
                   focus:ring-2!
-                  focus:ring-gray-900/5!
+                  focus:ring-[color:var(--vs-color-palette-gray-900)]/5!
                 "
               />
             </div>
@@ -332,31 +332,31 @@ const Sidebar = ({
 
           <div
             className="
-              mt-5!
+              mt-[var(--vs-space-5)]!
               min-h-0!
               flex-1!
               overflow-y-auto!
               overflow-x-hidden!
               overscroll-contain!
-              px-3!
-              pb-5!
+              px-[var(--vs-space-3)]!
+              pb-[var(--vs-space-5)]!
             "
           >
             <nav>
-              <div className="mb-2! flex! items-center! justify-between! px-2!">
+              <div className="mb-[var(--vs-space-2)]! flex! items-center! justify-between! px-[var(--vs-space-2)]!">
                 <span
                   className="
-                    text-[9px]!
+                    text-[length:var(--vs-font-size-9)]!
                     font-semibold!
                     uppercase!
-                    tracking-[0.08em]!
-                    text-gray-500!
+                    tracking-[var(--vs-letter-spacing-wide)]!
+                    text-[color:var(--vs-color-text-secondary)]!
                   "
                 >
                   Primary
                 </span>
 
-                <span className="text-[10px]! font-semibold! text-gray-400!">
+                <span className="text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-text-muted)]!">
                   ^
                 </span>
               </div>
@@ -367,20 +367,20 @@ const Sidebar = ({
             </nav>
 
             <nav className="mt-7!">
-              <div className="mb-2! flex! items-center! justify-between! px-2!">
+              <div className="mb-[var(--vs-space-2)]! flex! items-center! justify-between! px-[var(--vs-space-2)]!">
                 <span
                   className="
-                    text-[9px]!
+                    text-[length:var(--vs-font-size-9)]!
                     font-semibold!
                     uppercase!
-                    tracking-[0.08em]!
-                    text-gray-500!
+                    tracking-[var(--vs-letter-spacing-wide)]!
+                    text-[color:var(--vs-color-text-secondary)]!
                   "
                 >
                   Creator
                 </span>
 
-                <span className="text-[10px]! font-semibold! text-gray-400!">
+                <span className="text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-text-muted)]!">
                   ^
                 </span>
               </div>
@@ -391,20 +391,20 @@ const Sidebar = ({
             </nav>
 
             <nav className="mt-7!">
-              <div className="mb-2! flex! items-center! justify-between! px-2!">
+              <div className="mb-[var(--vs-space-2)]! flex! items-center! justify-between! px-[var(--vs-space-2)]!">
                 <span
                   className="
-                    text-[9px]!
+                    text-[length:var(--vs-font-size-9)]!
                     font-semibold!
                     uppercase!
-                    tracking-[0.08em]!
-                    text-gray-500!
+                    tracking-[var(--vs-letter-spacing-wide)]!
+                    text-[color:var(--vs-color-text-secondary)]!
                   "
                 >
                   Profil et assistance
                 </span>
 
-                <span className="text-[10px]! font-semibold! text-gray-400!">
+                <span className="text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-text-muted)]!">
                   ^
                 </span>
               </div>
@@ -433,7 +433,8 @@ const Sidebar = ({
         shrink-0!
         flex-col!
         overflow-hidden!
-        text-gray-600!
+        bg-[color:var(--vs-color-surface-sidebar)]!
+        text-[color:var(--vs-color-text-secondary)]!
         transition-[width]!
         duration-200!
         ease-out!
@@ -450,10 +451,10 @@ const Sidebar = ({
       <div
         className={`
           flex!
-          h-[64px]!
+          h-[var(--vs-size-sidebar-header-height)]!
           shrink-0!
           items-center!
-          px-4!
+          px-[var(--vs-space-4)]!
 
           ${
             collapsed
@@ -470,7 +471,7 @@ const Sidebar = ({
             ${
               collapsed
                 ? ""
-                : "gap-2.5!"
+                : "gap-[var(--vs-space-2-5)]!"
             }
           `}
         >
@@ -488,7 +489,7 @@ const Sidebar = ({
                 "
               />
 
-              <span className="font-heading! text-[15px]! font-semibold! tracking-tight! text-gray-900!">
+              <span className="font-heading! text-[length:var(--vs-font-size-15)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]!">
                 VendorShell
               </span>
             </>
@@ -506,13 +507,13 @@ const Sidebar = ({
           className="
             group
             cursor-pointer!
-            rounded-lg!
-            p-1.5!
-            text-gray-400!
+            rounded-[var(--vs-radius-lg)]!
+            p-[var(--vs-space-1-5)]!
+            text-[color:var(--vs-color-text-muted)]!
             transition-all!
             duration-200!
-            hover:bg-gray-100!
-            hover:text-gray-800!
+            hover:bg-[color:var(--vs-color-state-hover-surface)]!
+            hover:text-[color:var(--vs-color-text-primary)]!
             active:scale-90!
           "
         >
@@ -535,12 +536,12 @@ const Sidebar = ({
       <div
         className={`
           shrink-0!
-          py-3!
+          py-[var(--vs-space-3)]!
 
           ${
             collapsed
-              ? "px-3!"
-              : "px-4!"
+              ? "px-[var(--vs-space-3)]!"
+              : "px-[var(--vs-space-4)]!"
           }
         `}
       >
@@ -554,12 +555,12 @@ const Sidebar = ({
               w-full!
               items-center!
               justify-center!
-              rounded-lg!
-              text-gray-500!
+              rounded-[var(--vs-radius-lg)]!
+              text-[color:var(--vs-color-text-secondary)]!
               transition-all!
               duration-150!
-              hover:bg-gray-100!
-              hover:text-gray-900!
+              hover:bg-[color:var(--vs-color-state-hover-surface)]!
+              hover:text-[color:var(--vs-color-text-primary)]!
               active:scale-95!
             "
           >
@@ -578,7 +579,7 @@ const Sidebar = ({
                 left-3!
                 top-1/2!
                 -translate-y-1/2!
-                text-gray-400!
+                text-[color:var(--vs-color-text-muted)]!
               "
             />
 
@@ -588,22 +589,22 @@ const Sidebar = ({
               className="
                 h-9!
                 w-full!
-                rounded-full!
+                rounded-[var(--vs-radius-full)]!
                 border!
-                border-gray-200!
-                bg-white!
+                border-[color:var(--vs-color-border-default)]!
+                bg-[color:var(--vs-color-surface-card)]!
                 pl-9!
-                pr-3!
+                pr-[var(--vs-space-3)]!
                 text-xs!
                 font-semibold!
-                text-gray-800!
+                text-[color:var(--vs-color-text-primary)]!
                 outline-none!
                 placeholder:font-medium!
-                placeholder:text-gray-400!
+                placeholder:text-[color:var(--vs-color-text-muted)]!
                 transition-all!
-                focus:border-gray-300!
+                focus:border-[color:var(--vs-color-border-strong)]!
                 focus:ring-2!
-                focus:ring-gray-900/5!
+                focus:ring-[color:var(--vs-color-palette-gray-900)]/5!
               "
             />
           </div>
@@ -614,33 +615,33 @@ const Sidebar = ({
 
       <div
         className="
-          mt-5!
+          mt-[var(--vs-space-5)]!
           min-h-0!
           flex-1!
           overflow-y-auto!
           overflow-x-hidden!
-          px-3!
-          pb-4!
+          px-[var(--vs-space-3)]!
+          pb-[var(--vs-space-4)]!
         "
       >
         {/* PRIMARY */}
 
         <nav>
           {!collapsed && (
-            <div className="mb-2! flex! items-center! justify-between! px-2!">
+            <div className="mb-[var(--vs-space-2)]! flex! items-center! justify-between! px-[var(--vs-space-2)]!">
               <span
                 className="
-                  text-[9px]!
+                  text-[length:var(--vs-font-size-9)]!
                   font-semibold!
                   uppercase!
-                  tracking-[0.08em]!
-                  text-gray-500!
+                  tracking-[var(--vs-letter-spacing-wide)]!
+                  text-[color:var(--vs-color-text-secondary)]!
                 "
               >
                 Primary
               </span>
 
-              <span className="text-[10px]! font-semibold! text-gray-400!">
+              <span className="text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-text-muted)]!">
                 ^
               </span>
             </div>
@@ -655,20 +656,20 @@ const Sidebar = ({
 
         <nav className="mt-7!">
           {!collapsed && (
-            <div className="mb-2! flex! items-center! justify-between! px-2!">
+            <div className="mb-[var(--vs-space-2)]! flex! items-center! justify-between! px-[var(--vs-space-2)]!">
               <span
                 className="
-                  text-[9px]!
+                  text-[length:var(--vs-font-size-9)]!
                   font-semibold!
                   uppercase!
-                  tracking-[0.08em]!
-                  text-gray-500!
+                  tracking-[var(--vs-letter-spacing-wide)]!
+                  text-[color:var(--vs-color-text-secondary)]!
                 "
               >
                 Creator
               </span>
 
-              <span className="text-[10px]! font-semibold! text-gray-400!">
+              <span className="text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-text-muted)]!">
                 ^
               </span>
             </div>
@@ -683,20 +684,20 @@ const Sidebar = ({
 
         <nav className="mt-7!">
           {!collapsed && (
-            <div className="mb-2! flex! items-center! justify-between! px-2!">
+            <div className="mb-[var(--vs-space-2)]! flex! items-center! justify-between! px-[var(--vs-space-2)]!">
               <span
                 className="
-                  text-[9px]!
+                  text-[length:var(--vs-font-size-9)]!
                   font-semibold!
                   uppercase!
-                  tracking-[0.08em]!
-                  text-gray-500!
+                  tracking-[var(--vs-letter-spacing-wide)]!
+                  text-[color:var(--vs-color-text-secondary)]!
                 "
               >
                 Profil et assistance
               </span>
 
-              <span className="text-[10px]! font-semibold! text-gray-400!">
+              <span className="text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-text-muted)]!">
                 ^
               </span>
             </div>

@@ -22,6 +22,7 @@ import {
   getMarketplaceProducts,
   subscribeToMarketplaceSales,
 } from "./marketplace.service";
+import { PRODUCT_CREATED_EVENT } from "@/lib/productEvents";
 
 /* =========================================================
    COMPONENT
@@ -130,6 +131,7 @@ const Marketplace = () => {
     };
 
     const unsubscribe = subscribeToMarketplaceSales(scheduleRefresh);
+    window.addEventListener(PRODUCT_CREATED_EVENT, scheduleRefresh);
 
     return () => {
       if (refreshTimer) {
@@ -137,6 +139,7 @@ const Marketplace = () => {
       }
 
       unsubscribe();
+      window.removeEventListener(PRODUCT_CREATED_EVENT, scheduleRefresh);
     };
   }, [loadProducts]);
 
@@ -275,20 +278,20 @@ const Marketplace = () => {
           min-h-full!
           w-full!
           min-w-0!
-          bg-[#fafafa]!
+          bg-[color:var(--vs-color-surface-canvas)]!
         "
       >
         <div
           className="
             mx-auto!
             w-full!
-            max-w-[1400px]!
-            px-3!
-            py-3!
-            sm:px-4!
-            sm:py-5!
-            lg:px-6!
-            lg:py-6!
+            max-w-[var(--vs-size-content-max-width)]!
+            px-[var(--vs-space-3)]!
+            py-[var(--vs-space-3)]!
+            sm:px-[var(--vs-space-4)]!
+            sm:py-[var(--vs-space-5)]!
+            lg:px-[var(--vs-space-6)]!
+            lg:py-[var(--vs-space-6)]!
           "
         >
           {/* HEADER */}
@@ -297,7 +300,7 @@ const Marketplace = () => {
 
           {/* TOOLBAR */}
 
-          <div className="mt-5!">
+          <div className="mt-[var(--vs-space-5)]!">
             <MarketplaceToolbar
               search={searchQuery}
               sort={sortBy}
@@ -309,7 +312,7 @@ const Marketplace = () => {
           {/* ERROR */}
 
           {error && (
-            <div className="mt-4!">
+            <div className="mt-[var(--vs-space-4)]!">
               <MarketplaceErrorState
                 message={error}
                 onRetry={
@@ -322,7 +325,7 @@ const Marketplace = () => {
           {/* CONTENT */}
 
           {!error && (
-            <div className="mt-5!">
+            <div className="mt-[var(--vs-space-5)]!">
               {!isLoading &&
               products.length ===
                 0 ? (

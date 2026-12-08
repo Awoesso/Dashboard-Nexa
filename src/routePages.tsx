@@ -22,11 +22,10 @@ export const ResetPassword = lazy(() => import("./Pages/auth/ResetPassword"));
 
 export const RouteLoading = () => (
   <div
-    className="flex min-h-[40vh] items-center justify-center gap-3 bg-[#fafafa] text-sm text-gray-500"
+    className="flex min-h-screen items-center justify-center gap-[var(--vs-space-3)] bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-space-4)] text-sm text-[color:var(--vs-color-text-secondary)]"
     role="status"
     aria-live="polite"
   >
-    <span className="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
-    <span>Chargement de la page…</span>
+    <span className="sr-only">Chargement de la page…</span>
   </div>
 );

@@ -74,23 +74,23 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
   }, [imageRequestKey]);
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-4">
+    <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)]">
 
       {/* Header */}
 
       <div className="flex items-center justify-between">
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-[var(--vs-space-2)]">
 
-          <div className="rounded-full border border-gray-200 bg-white p-1">
+          <div className="rounded-[var(--vs-radius-full)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-1)]">
             <FileText
               size={15}
               strokeWidth={1.8}
-              className="text-gray-500"
+              className="text-[color:var(--vs-color-text-secondary)]"
             />
           </div>
 
-          <h2 className="app-section-title text-gray-900">
+          <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]">
             Produits les plus vendus
           </h2>
 
@@ -99,7 +99,7 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
         <Link
           type="button"
           to="/dashboard/marketplace"
-          className="rounded-full border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-900 transition hover:bg-gray-50"
+          className="rounded-[var(--vs-radius-full)] border border-[color:var(--vs-color-border-default)] px-[var(--vs-space-3)] py-[var(--vs-space-1-5)] text-xs font-semibold text-[color:var(--vs-color-text-primary)] transition hover:bg-[color:var(--vs-color-state-hover-surface)]"
         >
           Tout afficher
         </Link>
@@ -108,16 +108,16 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
 
       {/* Table */}
 
-      <div className="mt-4 overflow-hidden">
+      <div className="mt-[var(--vs-space-4)] overflow-hidden">
 
         {/* Table Header */}
 
-        <div className="grid grid-cols-[1.8fr_0.8fr_0.7fr_0.9fr_0.7fr] rounded-lg border border-gray-200 bg-gray-50 px-3 py-2">
+        <div className="grid grid-cols-[1.8fr_0.8fr_0.7fr_0.9fr_0.7fr] rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-3)] py-[var(--vs-space-2)]">
 
           {columns.map((column) => (
             <span
               key={column}
-              className="text-[10px] font-semibold uppercase tracking-wide text-gray-900"
+              className="text-[length:var(--vs-font-size-10)] font-semibold uppercase tracking-wide text-[color:var(--vs-color-text-primary)]"
             >
               {column}
             </span>
@@ -130,7 +130,7 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
         {/* Empty */}
 
         {products.length === 0 && (
-          <div className="py-8 text-center text-[11px] text-gray-400">
+          <div className="py-[var(--vs-space-8)] text-center text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-text-muted)]">
             Aucun produit n’a été trouvé.
           </div>
         )}
@@ -142,16 +142,16 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
               key={product.id}
               to={`/dashboard/marketplace/${product.id}`}
               aria-label={`Consulter le produit ${product.name}`}
-              className="grid grid-cols-[1.8fr_0.8fr_0.7fr_0.9fr_0.7fr] items-center border-b border-gray-100 px-3 py-2.5 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+              className="grid grid-cols-[1.8fr_0.8fr_0.7fr_0.9fr_0.7fr] items-center border-b border-[color:var(--vs-color-border-subtle)] px-[var(--vs-space-3)] py-[var(--vs-space-2-5)] transition-colors hover:bg-[color:var(--vs-color-state-hover-surface)] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--vs-color-primary-500)]"
             >
 
               {/* Product */}
 
-              <div    className="  flex min-w-0 items-center gap-2" >
+              <div    className="  flex min-w-0 items-center gap-[var(--vs-space-2)]" >
 
                 <div 
                
-                className="h-7 w-7 shrink-0 overflow-hidden rounded-md bg-gray-100">
+                className="h-7 w-7 shrink-0 overflow-hidden rounded-[var(--vs-radius-md)] bg-[color:var(--vs-color-neutral-100)]">
 
                   {imageUrls.requestKey === imageRequestKey &&
                   product.coverImageId &&
@@ -165,14 +165,14 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
                     <div className="flex h-full w-full items-center justify-center">
                       <FileText
                         size={13}
-                        className="text-gray-400"
+                        className="text-[color:var(--vs-color-text-muted)]"
                       />
                     </div>
                   )}
 
                 </div>
 
-                <span className="truncate text-[11px] font-medium text-gray-700">
+                <span className="truncate text-[length:var(--vs-font-size-11)] font-medium text-[color:var(--vs-color-neutral-700)]">
                   {product.name}
                 </span>
 
@@ -180,29 +180,29 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
 
               {/* Price */}
 
-              <span className="text-[11px] text-gray-700">
+              <span className="text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-neutral-700)]">
                 {formatCurrency(product.price, product.currency)}
               </span>
 
               {/* Downloads */}
 
-              <span className="text-[11px] text-gray-700">
+              <span className="text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-neutral-700)]">
                 {product.sales}
               </span>
 
               {/* Earnings */}
 
-              <span className="text-[11px] text-gray-700">
+              <span className="text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-neutral-700)]">
                 {formatCurrency(product.earnings, product.currency)}
               </span>
 
               {/* Status */}
 
               <span
-                className={`w-fit rounded-full px-2 py-0.5 text-[9px] font-semibold ${
+                className={`w-fit rounded-[var(--vs-radius-full)] px-[var(--vs-space-2)] py-0.5 text-[length:var(--vs-font-size-9)] font-semibold ${
                   product.status?.toLowerCase() === "published"
-                    ? "bg-green-100 text-green-700"
-                    : "bg-orange-100 text-orange-600"
+                    ? "bg-[color:var(--vs-color-success-100)] text-[color:var(--vs-color-status-success-text)]"
+                    : "bg-[color:var(--vs-color-warning-100)] text-[color:var(--vs-color-warning-600)]"
                 }`}
               >
                 {product.status === "published"

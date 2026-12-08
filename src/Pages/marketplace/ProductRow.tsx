@@ -46,8 +46,8 @@ const ProductRowSkeleton = () => {
     <article
       className="
         border-b!
-        border-gray-100!
-        bg-white!
+        border-[color:var(--vs-color-border-subtle)]!
+        bg-[color:var(--vs-color-surface-card)]!
         last:border-b-0!
       "
     >
@@ -56,20 +56,20 @@ const ProductRowSkeleton = () => {
           flex!
           min-w-0!
           items-center!
-          gap-3!
-          px-3!
-          py-3!
-          sm:gap-4!
-          sm:px-4!
-          sm:py-3.5!
+          gap-[var(--vs-space-3)]!
+          px-[var(--vs-space-3)]!
+          py-[var(--vs-space-3)]!
+          sm:gap-[var(--vs-space-4)]!
+          sm:px-[var(--vs-space-4)]!
+          sm:py-[var(--vs-space-3-5)]!
         "
       >
-        <div className="skeleton! h-11! w-11! shrink-0! rounded-xl! sm:h-12! sm:w-12!" />
+        <div className="skeleton! h-11! w-11! shrink-0! rounded-[var(--vs-radius-xl)]! sm:h-12! sm:w-12!" />
 
         <div className="min-w-0! flex-1!">
           <div className="skeleton! h-3! w-32! max-w-[75%]!" />
 
-          <div className="skeleton! mt-1.5! h-2! w-44! max-w-[90%]!" />
+          <div className="skeleton! mt-[var(--vs-space-1-5)]! h-2! w-44! max-w-[90%]!" />
         </div>
 
         <div className="hidden! shrink-0! sm:block! sm:w-28!">
@@ -88,7 +88,7 @@ const ProductRowSkeleton = () => {
           <div className="skeleton! h-2.5! w-16!" />
         </div>
 
-        <div className="skeleton! h-8! w-16! shrink-0! rounded-lg!" />
+        <div className="skeleton! h-8! w-16! shrink-0! rounded-[var(--vs-radius-lg)]!" />
       </div>
     </article>
   );
@@ -188,15 +188,15 @@ const ProductRow = ({
   const statusConfig = {
     published: {
       label: "Publié",
-      dot: "bg-green-500!",
+      dot: "bg-[color:var(--vs-color-success-500)]!",
     },
     draft: {
       label: "Brouillon",
-      dot: "bg-gray-400!",
+      dot: "bg-[color:var(--vs-color-palette-gray-400)]!",
     },
     archived: {
       label: "Archivé",
-      dot: "bg-gray-300!",
+      dot: "bg-[color:var(--vs-color-neutral-300)]!",
     },
   } as const;
 
@@ -213,11 +213,11 @@ const ProductRow = ({
         group!
         min-w-0!
         border-b!
-        border-gray-200!
-        bg-white!
+        border-[color:var(--vs-color-border-default)]!
+        bg-[color:var(--vs-color-surface-card)]!
         transition-colors!
         duration-150!
-        hover:bg-[#fafafa]!
+        hover:bg-[color:var(--vs-color-surface-canvas)]!
         last:border-b-0!
       "
     >
@@ -226,12 +226,12 @@ const ProductRow = ({
           flex!
           min-w-0!
           items-center!
-          gap-3!
-          px-3!
-          py-3!
-          sm:gap-4!
-          sm:px-4!
-          sm:py-3.5!
+          gap-[var(--vs-space-3)]!
+          px-[var(--vs-space-3)]!
+          py-[var(--vs-space-3)]!
+          sm:gap-[var(--vs-space-4)]!
+          sm:px-[var(--vs-space-4)]!
+          sm:py-[var(--vs-space-3-5)]!
         "
       >
         {/* =================================================
@@ -247,10 +247,10 @@ const ProductRow = ({
             w-11!
             shrink-0!
             overflow-hidden!
-            rounded-xl!
+            rounded-[var(--vs-radius-xl)]!
             border!
-            border-gray-100!
-            bg-[#fafafa]!
+            border-[color:var(--vs-color-border-subtle)]!
+            bg-[color:var(--vs-color-surface-canvas)]!
             sm:h-12!
             sm:w-12!
           "
@@ -270,7 +270,7 @@ const ProductRow = ({
               "
             />
           ) : (
-            <div className="flex! h-full! w-full! items-center! justify-center! text-gray-300!">
+            <div className="flex! h-full! w-full! items-center! justify-center! text-[color:var(--vs-color-neutral-300)]!">
               <Package
                 size={18}
                 strokeWidth={1.5}
@@ -291,13 +291,13 @@ const ProductRow = ({
             <p
               className="
                 truncate!
-                text-[11px]!
+                text-[length:var(--vs-font-size-11)]!
                 font-semibold!
                 tracking-tight!
-                text-gray-700!
+                text-[color:var(--vs-color-neutral-700)]!
                 transition-colors!
                 duration-150!
-                group-hover:text-gray-900!
+                group-hover:text-[color:var(--vs-color-text-primary)]!
                 sm:text-xs!
               "
             >
@@ -307,25 +307,25 @@ const ProductRow = ({
 
           <div
             className="
-              mt-1!
+              mt-[var(--vs-space-1)]!
               flex!
               min-w-0!
               items-center!
-              gap-1.5!
+              gap-[var(--vs-space-1-5)]!
             "
           >
-            <span className="truncate! text-[9px]! font-medium! text-gray-400!">
+            <span className="truncate! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
               {product.category ||
                 "Sans catégorie"}
             </span>
 
             {product.description && (
               <>
-                <span className="shrink-0! text-[9px]! text-gray-300!">
+                <span className="shrink-0! text-[length:var(--vs-font-size-9)]! text-[color:var(--vs-color-neutral-300)]!">
                   ·
                 </span>
 
-                <span className="hidden! min-w-0! truncate! text-[9px]! font-medium! text-gray-400! xl:block!">
+                <span className="hidden! min-w-0! truncate! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]! xl:block!">
                   {product.description}
                 </span>
               </>
@@ -338,12 +338,12 @@ const ProductRow = ({
         ================================================= */}
 
         <div className="hidden! min-w-0! shrink-0! sm:block! sm:w-28!">
-          <p className="flex! items-baseline! gap-1.5! truncate! text-xs! font-semibold! tracking-tight! text-gray-700!">
+          <p className="flex! items-baseline! gap-[var(--vs-space-1-5)]! truncate! text-xs! font-semibold! tracking-tight! text-[color:var(--vs-color-neutral-700)]!">
             <span className="truncate!">
               {formattedPrice}
             </span>
 
-            <span className="shrink-0! text-[9px]! font-medium! text-gray-400!">
+            <span className="shrink-0! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
               {product.currency}
             </span>
           </p>
@@ -354,7 +354,7 @@ const ProductRow = ({
         ================================================= */}
 
         <div className="hidden! shrink-0! lg:block! lg:w-16!">
-          <p className="text-[11px]! font-semibold! text-gray-800!">
+          <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-800)]!">
             {product.sales_count ??
               0}
           </p>
@@ -365,7 +365,7 @@ const ProductRow = ({
         ================================================= */}
 
         <div className="hidden! shrink-0! lg:block! lg:w-16!">
-          <p className="text-[11px]! font-semibold! text-gray-800!">
+          <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-800)]!">
             {product.view_count ??
               0}
           </p>
@@ -376,18 +376,18 @@ const ProductRow = ({
         ================================================= */}
 
         <div className="hidden! w-24! shrink-0! items-center! md:flex!">
-          <div className="flex! items-center! gap-1.5!">
+          <div className="flex! items-center! gap-[var(--vs-space-1-5)]!">
             <span
               className={`
                 h-1.5!
                 w-1.5!
                 shrink-0!
-                rounded-full!
+                rounded-[var(--vs-radius-full)]!
                 ${status.dot}
               `}
             />
 
-            <span className="text-[9px]! font-medium! text-gray-500!">
+            <span className="text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
               {status.label}
             </span>
           </div>
@@ -418,12 +418,12 @@ const ProductRow = ({
               w-8!
               items-center!
               justify-center!
-              rounded-lg!
-              text-gray-400!
+              rounded-[var(--vs-radius-lg)]!
+              text-[color:var(--vs-color-text-muted)]!
               transition-colors!
               duration-150!
-              hover:bg-gray-100!
-              hover:text-gray-700!
+              hover:bg-[color:var(--vs-color-neutral-100)]!
+              hover:text-[color:var(--vs-color-neutral-700)]!
               active:scale-[0.97]!
               sm:opacity-50!
               sm:group-hover:opacity-100!
@@ -455,12 +455,12 @@ const ProductRow = ({
               w-8!
               items-center!
               justify-center!
-              rounded-lg!
-              text-gray-400!
+              rounded-[var(--vs-radius-lg)]!
+              text-[color:var(--vs-color-text-muted)]!
               transition-colors!
               duration-150!
-              hover:bg-gray-100!
-              hover:text-gray-700!
+              hover:bg-[color:var(--vs-color-neutral-100)]!
+              hover:text-[color:var(--vs-color-neutral-700)]!
               active:scale-[0.97]!
               sm:opacity-50!
               sm:group-hover:opacity-100!
@@ -492,12 +492,12 @@ const ProductRow = ({
                 z-30!
                 w-54!
                 overflow-hidden!
-                rounded-xl!
+                rounded-[var(--vs-radius-xl)]!
                 border!
-                border-gray-200!
-                bg-white!
-                p-2!
-                shadow-lg!
+                border-[color:var(--vs-color-border-default)]!
+                bg-[color:var(--vs-color-surface-card)]!
+                p-[var(--vs-space-2)]!
+                shadow-[var(--vs-shadow-utility-lg)]!
               "
             >
               {/* VIEW PRODUCT */}
@@ -511,18 +511,18 @@ const ProductRow = ({
                   flex!
                   w-full!
                   items-center!
-                  gap-2!
-                  rounded-lg!
-                  px-2.5!
-                  py-2!
+                  gap-[var(--vs-space-2)]!
+                  rounded-[var(--vs-radius-lg)]!
+                  px-[var(--vs-space-2-5)]!
+                  py-[var(--vs-space-2)]!
                   text-left!
-                  text-[12px]!
+                  text-[length:var(--vs-font-size-12)]!
                   font-semibold!
-                  text-gray-600!
+                  text-[color:var(--vs-color-neutral-600)]!
                   transition-colors!
                   duration-150!
-                  hover:bg-gray-50!
-                  hover:text-gray-900!
+                  hover:bg-[color:var(--vs-color-surface-subtle)]!
+                  hover:text-[color:var(--vs-color-text-primary)]!
                 "
               >
              
@@ -540,17 +540,17 @@ const ProductRow = ({
                   flex!
                   w-full!
                   items-center!
-                  gap-2!
-                  rounded-lg!
-                  px-2.5!
-                  py-2!
-                  text-[12px]!
+                  gap-[var(--vs-space-2)]!
+                  rounded-[var(--vs-radius-lg)]!
+                  px-[var(--vs-space-2-5)]!
+                  py-[var(--vs-space-2)]!
+                  text-[length:var(--vs-font-size-12)]!
                   font-semibold!
-                  text-gray-600!
+                  text-[color:var(--vs-color-neutral-600)]!
                   transition-colors!
                   duration-150!
-                  hover:bg-gray-50!
-                  hover:text-gray-900!
+                  hover:bg-[color:var(--vs-color-surface-subtle)]!
+                  hover:text-[color:var(--vs-color-text-primary)]!
                 "
               >
               
@@ -558,7 +558,7 @@ const ProductRow = ({
                 Modifier le produit
               </Link>
 
-              <div className="my-1! h-px! bg-gray-100!" />
+              <div className="my-[var(--vs-space-1)]! h-px! bg-[color:var(--vs-color-neutral-100)]!" />
 
               {/* DELETE */}
 
@@ -572,17 +572,17 @@ const ProductRow = ({
                   flex!
                   w-full!
                   items-center!
-                  gap-2!
-                  rounded-lg!
-                  px-2.5!
-                  py-2!
+                  gap-[var(--vs-space-2)]!
+                  rounded-[var(--vs-radius-lg)]!
+                  px-[var(--vs-space-2-5)]!
+                  py-[var(--vs-space-2)]!
                   text-left!
-                  text-[12px]!
+                  text-[length:var(--vs-font-size-12)]!
                   font-semibold!
-                  text-red-600!
+                  text-[color:var(--vs-color-danger-600)]!
                   transition-colors!
                   duration-150!
-                  hover:bg-red-100!
+                  hover:bg-[color:var(--vs-color-danger-100)]!
                 "
               >
                 <Trash2
@@ -602,24 +602,24 @@ const ProductRow = ({
 
         <div className="flex! min-w-0! shrink-0! md:hidden!">
           <div className="text-right!">
-            <p className="truncate! text-xs! font-semibold! tracking-tight! text-gray-700!">
+            <p className="truncate! text-xs! font-semibold! tracking-tight! text-[color:var(--vs-color-neutral-700)]!">
               {formattedPrice}{" "}
-              <span className="text-[9px]! font-medium! text-gray-400!">
+              <span className="text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
                 {product.currency}
               </span>
             </p>
 
-            <div className="mt-0.5! flex! items-center! justify-end! gap-1.5!">
+            <div className="mt-0.5! flex! items-center! justify-end! gap-[var(--vs-space-1-5)]!">
               <span
                 className={`
                   h-1.5!
                   w-1.5!
-                  rounded-full!
+                  rounded-[var(--vs-radius-full)]!
                   ${status.dot}
                 `}
               />
 
-              <span className="text-[9px]! font-medium! text-gray-400!">
+              <span className="text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
                 {status.label}
               </span>
             </div>

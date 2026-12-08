@@ -37,15 +37,15 @@ const NotificationsPage = () => {
   };
 
   return (
-    <main className="mx-auto w-full max-w-5xl space-y-5 p-4 sm:p-6">
-      <header className="flex flex-wrap items-start justify-between gap-4">
+    <main className="mx-auto w-full max-w-5xl space-y-[var(--vs-space-5)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
+      <header className="flex flex-wrap items-start justify-between gap-[var(--vs-space-4)]">
         <div>
-          <h1 className="text-xl font-semibold text-gray-900">Notifications</h1>
-          <p className="mt-1 text-sm text-gray-600">
+          <h1 className="text-xl font-semibold text-[color:var(--vs-color-text-primary)]">Notifications</h1>
+          <p className="mt-[var(--vs-space-1)] text-sm text-[color:var(--vs-color-neutral-600)]">
             {unreadCount} notification{unreadCount === 1 ? "" : "s"} non lue{unreadCount === 1 ? "" : "s"}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-[var(--vs-space-2)]">
           <Button
             variant="secondary"
             type="button"
@@ -77,35 +77,35 @@ const NotificationsPage = () => {
       </header>
 
       {error && (
-        <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
+        <p className="rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-3)] text-sm text-[color:var(--vs-color-status-error-text)]" role="alert">
           {error}
         </p>
       )}
 
-      <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white" aria-label="Liste des notifications">
+      <section className="overflow-hidden rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)]" aria-label="Liste des notifications">
         {loading && notifications.length === 0 ? (
-          <p className="p-6 text-sm text-gray-500">Chargement des notifications…</p>
+          <p className="p-[var(--vs-space-6)] text-sm text-[color:var(--vs-color-text-secondary)]">Chargement des notifications…</p>
         ) : notifications.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 p-10 text-center">
-            <Bell size={24} className="text-gray-400" aria-hidden="true" />
-            <p className="font-medium text-gray-800">Aucune notification</p>
-            <p className="text-sm text-gray-500">Vos nouvelles notifications apparaîtront ici.</p>
+          <div className="flex flex-col items-center gap-[var(--vs-space-2)] p-[var(--vs-space-10)] text-center">
+            <Bell size={24} className="text-[color:var(--vs-color-text-muted)]" aria-hidden="true" />
+            <p className="font-medium text-[color:var(--vs-color-neutral-800)]">Aucune notification</p>
+            <p className="text-sm text-[color:var(--vs-color-text-secondary)]">Vos nouvelles notifications apparaîtront ici.</p>
           </div>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-[color:var(--vs-color-border-subtle)]">
             {notifications.map((notification) => (
-              <li key={notification.id} className={`flex items-start gap-3 p-4 ${notification.is_read ? "" : "bg-blue-50/40"}`}>
+              <li key={notification.id} className={`flex items-start gap-[var(--vs-space-3)] p-[var(--vs-space-4)] ${notification.is_read ? "" : "bg-[color:var(--vs-color-state-selected-surface)]/40"}`}>
                 <button
                   type="button"
                   onClick={() => openNotification(notification.id, notification)}
                   className="min-w-0 flex-1 text-left"
                 >
-                  <span className="flex items-center gap-2">
-                    {!notification.is_read && <span className="h-2 w-2 rounded-full bg-blue-600" aria-label="Non lue" />}
-                    <span className="truncate text-sm font-semibold text-gray-900">{notification.title}</span>
+                  <span className="flex items-center gap-[var(--vs-space-2)]">
+                    {!notification.is_read && <span className="h-2 w-2 rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-status-info-icon)]" aria-label="Non lue" />}
+                    <span className="truncate text-sm font-semibold text-[color:var(--vs-color-text-primary)]">{notification.title}</span>
                   </span>
-                  <span className="mt-1 block text-sm leading-5 text-gray-600">{notification.message}</span>
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs text-gray-500">
+                  <span className="mt-[var(--vs-space-1)] block text-sm leading-5 text-[color:var(--vs-color-neutral-600)]">{notification.message}</span>
+                  <span className="mt-[var(--vs-space-2)] inline-flex items-center gap-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-text-secondary)]">
                     <Clock3 size={12} aria-hidden="true" />
                     {formatDate(notification.created_at)}
                   </span>
@@ -114,7 +114,7 @@ const NotificationsPage = () => {
                   type="button"
                   onClick={() => void removeNotification(notification.id)}
                   aria-label={`Supprimer la notification : ${notification.title}`}
-                  className="rounded-md p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                  className="rounded-[var(--vs-radius-md)] p-[var(--vs-space-2)] text-[color:var(--vs-color-text-muted)] hover:bg-[color:var(--vs-color-status-error-surface)] hover:text-[color:var(--vs-color-danger-600)]"
                 >
                   <Trash2 size={15} aria-hidden="true" />
                 </button>

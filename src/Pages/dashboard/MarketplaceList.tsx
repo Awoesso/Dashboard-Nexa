@@ -14,7 +14,7 @@ const MarketplaceList = ({
   products,
 }: MarketplaceListProps) => {
   return (
-    <div className="min-w-0! overflow-hidden! rounded-2xl! border! border-gray-200! bg-white!">
+    <div className="min-w-0! overflow-hidden! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]!">
 
       {/* ===============================================
           TABLE HEADER
@@ -24,17 +24,17 @@ const MarketplaceList = ({
         className="
           hidden!
           items-center!
-          gap-4!
+          gap-[var(--vs-space-4)]!
           border-b!
-          border-gray-200!
-          bg-[#fafafa]!
-          px-4!
-          py-2.5!
-          text-[9px]!
+          border-[color:var(--vs-color-border-default)]!
+          bg-[color:var(--vs-color-surface-canvas)]!
+          px-[var(--vs-space-4)]!
+          py-[var(--vs-space-2-5)]!
+          text-[length:var(--vs-font-size-9)]!
           font-semibold!
           uppercase!
           tracking-wide!
-          text-gray-400!
+          text-[color:var(--vs-color-text-muted)]!
           sm:flex!
         "
       >
@@ -76,15 +76,15 @@ const MarketplaceList = ({
           FOOTER
       =============================================== */}
 
-      <div className="flex! items-center! justify-between! border-t! border-gray-100! px-3! py-3! sm:px-4!">
-        <div className="flex! items-center! gap-1.5!">
+      <div className="flex! items-center! justify-between! border-t! border-[color:var(--vs-color-border-subtle)]! px-[var(--vs-space-3)]! py-[var(--vs-space-3)]! sm:px-[var(--vs-space-4)]!">
+        <div className="flex! items-center! gap-[var(--vs-space-1-5)]!">
           <PackageOpen
             size={12}
             strokeWidth={1.8}
-            className="text-gray-400!"
+            className="text-[color:var(--vs-color-text-muted)]!"
           />
 
-          <span className="text-[9px]! font-medium! text-gray-400!">
+          <span className="text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
             {products.length} products
           </span>
         </div>

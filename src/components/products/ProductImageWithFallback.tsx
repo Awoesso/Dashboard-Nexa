@@ -13,7 +13,7 @@ const ProductImageWithFallback = ({
   productName,
   alt,
   imageClassName = "h-full w-full object-cover",
-  fallbackClassName = "flex h-full w-full items-center justify-center bg-gray-100 text-gray-500",
+  fallbackClassName = "flex h-full w-full items-center justify-center bg-[color:var(--vs-color-neutral-100)] text-[color:var(--vs-color-text-secondary)]",
 }: ProductImageWithFallbackProps) => {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 

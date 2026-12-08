@@ -24,32 +24,32 @@ const ProductPricingSkeleton = () => {
     <section
       className="
         overflow-hidden!
-        rounded-2xl!
+        rounded-[var(--vs-radius-2xl)]!
         app-form-squircle
         border!
-        border-gray-200!
-        bg-white!
+        border-[color:var(--vs-color-border-default)]!
+        bg-[color:var(--vs-color-surface-card)]!
       "
     >
-      <div className="border-b! border-gray-100! px-4! py-3.5! sm:px-5!">
-        <div className="skeleton h-4! w-20! rounded-md!" />
-        <div className="skeleton mt-1.5! h-2.5! w-48! max-w-full! rounded-md!" />
+      <div className="border-b! border-[color:var(--vs-color-border-subtle)]! px-[var(--vs-space-4)]! py-[var(--vs-space-3-5)]! sm:px-[var(--vs-space-5)]!">
+        <div className="skeleton h-4! w-20! rounded-[var(--vs-radius-md)]!" />
+        <div className="skeleton mt-[var(--vs-space-1-5)]! h-2.5! w-48! max-w-full! rounded-[var(--vs-radius-md)]!" />
       </div>
 
-      <div className="space-y-4! p-4! sm:p-5!">
-        <div className="grid! gap-4! sm:grid-cols-2!">
+      <div className="space-y-[var(--vs-space-4)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
+        <div className="grid! gap-[var(--vs-space-4)]! sm:grid-cols-2!">
           <div>
-            <div className="skeleton mb-2! h-2.5! w-12!" />
-            <div className="skeleton h-10! rounded-lg!" />
+            <div className="skeleton mb-[var(--vs-space-2)]! h-2.5! w-12!" />
+            <div className="skeleton h-10! rounded-[var(--vs-radius-lg)]!" />
           </div>
 
           <div>
-            <div className="skeleton mb-2! h-2.5! w-28!" />
-            <div className="skeleton h-10! rounded-lg!" />
+            <div className="skeleton mb-[var(--vs-space-2)]! h-2.5! w-28!" />
+            <div className="skeleton h-10! rounded-[var(--vs-radius-lg)]!" />
           </div>
         </div>
 
-        <div className="skeleton h-12! rounded-xl!" />
+        <div className="skeleton h-12! rounded-[var(--vs-radius-xl)]!" />
       </div>
     </section>
   );
@@ -69,11 +69,11 @@ const ProductPricing = ({
     <section
       className="
         overflow-hidden!
-        rounded-2xl!
+        rounded-[var(--vs-radius-2xl)]!
         app-form-squircle
         border!
-        border-gray-200!
-        bg-white!
+        border-[color:var(--vs-color-border-default)]!
+        bg-[color:var(--vs-color-surface-card)]!
       "
     >
       {/* HEADER */}
@@ -81,20 +81,20 @@ const ProductPricing = ({
       <div
         className="
           border-b!
-          border-gray-100!
-          px-4!
-          py-3.5!
-          sm:px-5!
+          border-[color:var(--vs-color-border-subtle)]!
+          px-[var(--vs-space-4)]!
+          py-[var(--vs-space-3-5)]!
+          sm:px-[var(--vs-space-5)]!
         "
       >
-        <div className="flex! items-center! gap-1.5!">
+        <div className="flex! items-center! gap-[var(--vs-space-1-5)]!">
         
           <h2
             className="
-              text-[14px]!
+              text-[length:var(--vs-font-size-14)]!
               font-semibold!
               tracking-tight!
-              text-gray-900!
+              text-[color:var(--vs-color-text-primary)]!
             "
           >
             Pricing
@@ -104,10 +104,10 @@ const ProductPricing = ({
         <p
           className="
             mt-0.5!
-            text-[10px]!
+            text-[length:var(--vs-font-size-10)]!
             font-medium!
-            text-gray-500!
-            sm:text-[11px]!
+            text-[color:var(--vs-color-text-secondary)]!
+            sm:text-[length:var(--vs-font-size-11)]!
           "
         >
           Définissez le prix de vente de votre produit.
@@ -116,8 +116,8 @@ const ProductPricing = ({
 
       {/* CONTENT */}
 
-      <div className="space-y-4! p-4! sm:p-5!">
-        <div className="grid! gap-4! sm:grid-cols-2!">
+      <div className="space-y-[var(--vs-space-4)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
+        <div className="grid! gap-[var(--vs-space-4)]! sm:grid-cols-2!">
           {/* PRICE */}
 
           <PriceField
@@ -138,7 +138,7 @@ const ProductPricing = ({
             label={
               <>
                 Compare at price{" "}
-                <span className="font-medium! text-gray-400!">
+                <span className="font-medium! text-[color:var(--vs-color-text-muted)]!">
                   (Optional)
                 </span>
               </>
@@ -162,28 +162,28 @@ const ProductPricing = ({
             flex!
             min-w-0!
             items-center!
-            gap-2!
-            rounded-xl!
+            gap-[var(--vs-space-2)]!
+            rounded-[var(--vs-radius-xl)]!
             border!
-            border-gray-100!
-            bg-[#fafafa]!
-            px-3!
-            py-2.5!
+            border-[color:var(--vs-color-border-subtle)]!
+            bg-[color:var(--vs-color-surface-canvas)]!
+            px-[var(--vs-space-3)]!
+            py-[var(--vs-space-2-5)]!
           "
         >
           <Tag
             size={12}
             strokeWidth={1.8}
-            className="shrink-0! text-gray-400!"
+            className="shrink-0! text-[color:var(--vs-color-text-muted)]!"
           />
 
           <p
             className="
               min-w-0!
-              text-[9px]!
+              text-[length:var(--vs-font-size-9)]!
               font-medium!
               leading-4!
-              text-gray-500!
+              text-[color:var(--vs-color-text-secondary)]!
             "
           >
             Prices are displayed in XOF.
@@ -214,11 +214,11 @@ const PriceField = ({
       <label
         htmlFor={id}
         className="
-          mb-1.5!
+          mb-[var(--vs-space-1-5)]!
           block!
-          text-[11px]!
+          text-[length:var(--vs-font-size-11)]!
           font-semibold!
-          text-gray-700!
+          text-[color:var(--vs-color-neutral-700)]!
         "
       >
         {label}
@@ -236,7 +236,7 @@ const PriceField = ({
           onChange={(event) =>
             onChange(event.target.value)
           }
-          className={`${formControlClassName} pr-12 font-semibold tabular-nums`}
+          className={`${formControlClassName} pr-[var(--vs-space-12)] font-semibold tabular-nums`}
         />
 
         <span
@@ -250,7 +250,7 @@ const PriceField = ({
             font-semibold!
             uppercase!
             tracking-wide!
-            text-gray-400!
+            text-[color:var(--vs-color-text-muted)]!
           "
         >
           XOF
@@ -258,7 +258,7 @@ const PriceField = ({
       </div>
 
       {error && (
-        <p id={`${id}-error`} className="mt-1.5! text-[9px]! font-medium! text-red-500!">
+        <p id={`${id}-error`} className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-danger-500)]!">
           {error}
         </p>
       )}

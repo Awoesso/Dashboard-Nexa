@@ -23,31 +23,31 @@ const ProductShipping = ({
   updateForm,
 }: ProductShippingProps) => {
   return (
-    <section className="app-form-squircle rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
+    <section className="app-form-squircle rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
       {/* HEADER */}
-      <div className="mb-4! flex! items-start! gap-3!">
+      <div className="mb-[var(--vs-space-4)]! flex! items-start! gap-[var(--vs-space-3)]!">
        
         <div className="min-w-0!">
-          <h2 className="app-section-title text-gray-900!">
+          <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]!">
             Livraison
           </h2>
 
-          <p className="mt-0.5! text-[10px]! font-medium! leading-relaxed! text-gray-500! sm:text-[11px]!">
+          <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
             Add the physical dimensions and weight of the product.
           </p>
         </div>
       </div>
 
       {/* WEIGHT */}
-      <div className="mb-4!">
-        <div className="mb-1.5! flex! items-center! gap-1.5!">
+      <div className="mb-[var(--vs-space-4)]!">
+        <div className="mb-[var(--vs-space-1-5)]! flex! items-center! gap-[var(--vs-space-1-5)]!">
           <Weight
             size={13}
             strokeWidth={1.8}
-            className="text-gray-500!"
+            className="text-[color:var(--vs-color-text-secondary)]!"
           />
 
-          <label htmlFor="product-weight" className="text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
+          <label htmlFor="product-weight" className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-700)]! sm:text-[length:var(--vs-font-size-12)]!">
             Poids
           </label>
         </div>
@@ -68,38 +68,38 @@ const ProductShipping = ({
               )
             }
             placeholder="0"
-            className={`${formControlClassName} pr-12`}
+            className={`${formControlClassName} pr-[var(--vs-space-12)]`}
           />
 
-          <span className="pointer-events-none! absolute! right-3! top-1/2! -translate-y-1/2! text-[10px]! font-medium! text-gray-400!">
+          <span className="pointer-events-none! absolute! right-3! top-1/2! -translate-y-1/2! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
             kg
           </span>
         </div>
-        {errors.weight && <p id="product-weight-error" className="mt-1 text-xs text-red-600">{errors.weight}</p>}
+        {errors.weight && <p id="product-weight-error" className="mt-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-danger-600)]">{errors.weight}</p>}
       </div>
 
       {/* DIMENSIONS */}
       <div>
-        <div className="mb-2! flex! items-center! gap-1.5!">
+        <div className="mb-[var(--vs-space-2)]! flex! items-center! gap-[var(--vs-space-1-5)]!">
           <Ruler
             size={13}
             strokeWidth={1.8}
-            className="text-gray-500!"
+            className="text-[color:var(--vs-color-text-secondary)]!"
           />
 
-          <span className="text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
+          <span className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-700)]! sm:text-[length:var(--vs-font-size-12)]!">
             Dimensions
           </span>
 
-          <span className="text-[10px]! font-medium! text-gray-400!">
+          <span className="text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
             (cm)
           </span>
         </div>
 
-        <div className="grid! grid-cols-1! gap-2! sm:grid-cols-3!">
+        <div className="grid! grid-cols-1! gap-[var(--vs-space-2)]! sm:grid-cols-3!">
           {/* LENGTH */}
           <div>
-            <label htmlFor="product-length" className="mb-1! block! text-[10px]! font-medium! text-gray-500!">
+            <label htmlFor="product-length" className="mb-[var(--vs-space-1)]! block! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
               Longueur
             </label>
 
@@ -120,12 +120,12 @@ const ProductShipping = ({
               placeholder="0"
               className={formControlClassName}
             />
-            {errors.length && <p id="product-length-error" className="mt-1 text-xs text-red-600">{errors.length}</p>}
+            {errors.length && <p id="product-length-error" className="mt-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-danger-600)]">{errors.length}</p>}
           </div>
 
           {/* WIDTH */}
           <div>
-            <label htmlFor="product-width" className="mb-1! block! text-[10px]! font-medium! text-gray-500!">
+            <label htmlFor="product-width" className="mb-[var(--vs-space-1)]! block! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
               Largeur
             </label>
 
@@ -146,12 +146,12 @@ const ProductShipping = ({
               placeholder="0"
               className={formControlClassName}
             />
-            {errors.width && <p id="product-width-error" className="mt-1 text-xs text-red-600">{errors.width}</p>}
+            {errors.width && <p id="product-width-error" className="mt-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-danger-600)]">{errors.width}</p>}
           </div>
 
           {/* HEIGHT */}
           <div>
-            <label htmlFor="product-height" className="mb-1! block! text-[10px]! font-medium! text-gray-500!">
+            <label htmlFor="product-height" className="mb-[var(--vs-space-1)]! block! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
               Height
             </label>
 
@@ -172,14 +172,14 @@ const ProductShipping = ({
               placeholder="0"
               className={formControlClassName}
             />
-            {errors.height && <p id="product-height-error" className="mt-1 text-xs text-red-600">{errors.height}</p>}
+            {errors.height && <p id="product-height-error" className="mt-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-danger-600)]">{errors.height}</p>}
           </div>
         </div>
       </div>
 
       {/* NOTE */}
-      <div className="mt-4! rounded-xl! border! border-gray-200! bg-[#fafafa]! px-3! py-2.5!">
-        <p className="text-[10px]! font-medium! leading-relaxed! text-gray-500!">
+      <div className="mt-[var(--vs-space-4)]! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! px-[var(--vs-space-3)]! py-[var(--vs-space-2-5)]!">
+        <p className="text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]!">
           Les informations de livraison sont facultatives et peuvent être renseignées ultérieurement.
         </p>
       </div>
@@ -195,38 +195,38 @@ export default ProductShipping;
 
 export const ProductShippingSkeleton = () => {
   return (
-    <section className="app-form-squircle rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
-      <div className="mb-4! flex! items-start! gap-3!">
-        <div className="skeleton! h-9! w-9! shrink-0! rounded-xl!" />
+    <section className="app-form-squircle rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
+      <div className="mb-[var(--vs-space-4)]! flex! items-start! gap-[var(--vs-space-3)]!">
+        <div className="skeleton! h-9! w-9! shrink-0! rounded-[var(--vs-radius-xl)]!" />
 
         <div className="min-w-0! flex-1!">
-          <div className="skeleton! h-4! w-20! rounded-md!" />
-          <div className="skeleton! mt-1.5! h-3! w-64! max-w-full! rounded-md!" />
+          <div className="skeleton! h-4! w-20! rounded-[var(--vs-radius-md)]!" />
+          <div className="skeleton! mt-[var(--vs-space-1-5)]! h-3! w-64! max-w-full! rounded-[var(--vs-radius-md)]!" />
         </div>
       </div>
 
-      <div className="mb-4!">
-        <div className="skeleton! mb-2! h-3! w-20! rounded-md!" />
-        <div className="skeleton! h-10! w-full! rounded-lg!" />
+      <div className="mb-[var(--vs-space-4)]!">
+        <div className="skeleton! mb-[var(--vs-space-2)]! h-3! w-20! rounded-[var(--vs-radius-md)]!" />
+        <div className="skeleton! h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
       </div>
 
       <div>
-        <div className="skeleton! mb-2! h-3! w-24! rounded-md!" />
+        <div className="skeleton! mb-[var(--vs-space-2)]! h-3! w-24! rounded-[var(--vs-radius-md)]!" />
 
-        <div className="grid! grid-cols-1! gap-2! sm:grid-cols-3!">
+        <div className="grid! grid-cols-1! gap-[var(--vs-space-2)]! sm:grid-cols-3!">
           <div>
-            <div className="skeleton! mb-1! h-3! w-14! rounded-md!" />
-            <div className="skeleton! h-10! w-full! rounded-lg!" />
+            <div className="skeleton! mb-[var(--vs-space-1)]! h-3! w-14! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton! h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
           </div>
 
           <div>
-            <div className="skeleton! mb-1! h-3! w-14! rounded-md!" />
-            <div className="skeleton! h-10! w-full! rounded-lg!" />
+            <div className="skeleton! mb-[var(--vs-space-1)]! h-3! w-14! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton! h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
           </div>
 
           <div>
-            <div className="skeleton! mb-1! h-3! w-14! rounded-md!" />
-            <div className="skeleton! h-10! w-full! rounded-lg!" />
+            <div className="skeleton! mb-[var(--vs-space-1)]! h-3! w-14! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton! h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
           </div>
         </div>
       </div>

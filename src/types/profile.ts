@@ -4,6 +4,7 @@ export interface Profile {
   last_name: string | null;
   avatar_url: string | null;
   phone: string | null;
+  phone_country_code: string | null;
   store_name?: string | null;
   bio?: string | null;
   created_at: string;

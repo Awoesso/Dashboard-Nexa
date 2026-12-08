@@ -49,13 +49,13 @@ const SummaryRow = ({
   children: React.ReactNode;
 }) => {
   return (
-    <div className="flex! min-w-0! items-start! justify-between! gap-3!">
-      <div className="flex! min-w-0! items-center! gap-2!">
-        <span className="shrink-0! text-gray-400!">
+    <div className="flex! min-w-0! items-start! justify-between! gap-[var(--vs-space-3)]!">
+      <div className="flex! min-w-0! items-center! gap-[var(--vs-space-2)]!">
+        <span className="shrink-0! text-[color:var(--vs-color-text-muted)]!">
           {icon}
         </span>
 
-        <span className="truncate! text-[10px]! font-medium! text-gray-500! sm:text-[11px]!">
+        <span className="truncate! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
           {label}
         </span>
       </div>
@@ -162,46 +162,46 @@ const ProductPreview = ({
     form.height.trim();
 
   return (
-    <section className={`${formSurfaceClassName} rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!`}>
+    <section className={`${formSurfaceClassName} rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!`}>
       {/* HEADER */}
-      <div className="mb-4! flex! items-start! justify-between! gap-3!">
+      <div className="mb-[var(--vs-space-4)]! flex! items-start! justify-between! gap-[var(--vs-space-3)]!">
         <div className="min-w-0!">
          
 
-          <h2 className="app-section-title mt-1! text-gray-900!">
+          <h2 className="app-section-title mt-[var(--vs-space-1)]! text-[color:var(--vs-color-text-primary)]!">
             Résumé du produit
           </h2>
         </div>
 
-        <span className="shrink-0! rounded-full! border! border-blue-200! bg-blue-50! px-2! py-1! text-[9px]! font-semibold! text-blue-600!">
+        <span className="shrink-0! rounded-[var(--vs-radius-full)]! border! border-[color:var(--vs-color-status-info-border)]! bg-[color:var(--vs-color-status-info-surface)]! px-[var(--vs-space-2)]! py-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-semibold! text-[color:var(--vs-color-action-link-text)]!">
           Aperçu
         </span>
       </div>
 
       {/* PRODUCT IDENTITY */}
-      <div className="rounded-2xl! border! border-gray-200! bg-[#fafafa]! p-3!">
-        <div className="flex! min-w-0! items-center! gap-3!">
+      <div className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! p-[var(--vs-space-3)]!">
+        <div className="flex! min-w-0! items-center! gap-[var(--vs-space-3)]!">
           <ProductImageWithFallback
             src={firstImage}
             productName={form.productName}
             alt={form.productName || "Aperçu du produit"}
-            imageClassName="h-14! w-14! shrink-0! rounded-xl! border! border-gray-200! object-cover!"
-            fallbackClassName="flex! h-14! w-14! shrink-0! items-center! justify-center! rounded-xl! border! border-gray-200! bg-white! text-lg! font-semibold! text-gray-500!"
+            imageClassName="h-14! w-14! shrink-0! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! object-cover!"
+            fallbackClassName="flex! h-14! w-14! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! text-lg! font-semibold! text-[color:var(--vs-color-text-secondary)]!"
           />
 
           <div className="min-w-0! flex-1!">
-            <h3 className="truncate! text-[12px]! font-semibold! tracking-tight! text-gray-900! sm:text-[13px]!">
+            <h3 className="truncate! text-[length:var(--vs-font-size-12)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]! sm:text-[length:var(--vs-font-size-13)]!">
               {form.productName.trim() ||
                 "Produit sans titre"}
             </h3>
 
-            <p className="mt-0.5! truncate! text-[10px]! font-medium! text-gray-500! sm:text-[11px]!">
+            <p className="mt-0.5! truncate! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
               {form.category ||
                 "Sans catégorie"}
             </p>
 
-            <div className="mt-2! flex! min-w-0! flex-wrap! items-center! gap-1.5!">
-              <span className="rounded-md! bg-white! px-2! py-1! text-[9px]! font-semibold! text-gray-600!">
+            <div className="mt-[var(--vs-space-2)]! flex! min-w-0! flex-wrap! items-center! gap-[var(--vs-space-1-5)]!">
+              <span className="rounded-[var(--vs-radius-md)]! bg-[color:var(--vs-color-surface-card)]! px-[var(--vs-space-2)]! py-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-semibold! text-[color:var(--vs-color-neutral-600)]!">
                 {form.productType ===
                 "digital"
                   ? "Numérique"
@@ -209,7 +209,7 @@ const ProductPreview = ({
               </span>
 
               {form.brand.trim() && (
-                <span className="max-w-[110px]! truncate! rounded-md! bg-white! px-2! py-1! text-[9px]! font-semibold! text-gray-600!">
+                <span className="max-w-[110px]! truncate! rounded-[var(--vs-radius-md)]! bg-[color:var(--vs-color-surface-card)]! px-[var(--vs-space-2)]! py-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-semibold! text-[color:var(--vs-color-neutral-600)]!">
                   {form.brand.trim()}
                 </span>
               )}
@@ -219,7 +219,7 @@ const ProductPreview = ({
       </div>
 
       {/* DETAILS */}
-      <div className="mt-4! space-y-4!">
+      <div className="mt-[var(--vs-space-4)]! space-y-[var(--vs-space-4)]!">
         {/* PRICE */}
         <SummaryRow
           icon={
@@ -230,13 +230,13 @@ const ProductPreview = ({
           }
           label="Prix"
         >
-          <div className="flex! flex-wrap! items-baseline! justify-end! gap-x-2! gap-y-0.5!">
-            <span className="text-[12px]! font-semibold! tracking-tight! text-gray-900!">
+          <div className="flex! flex-wrap! items-baseline! justify-end! gap-x-[var(--vs-space-2)]! gap-y-0.5!">
+            <span className="text-[length:var(--vs-font-size-12)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]!">
               {formatPrice(form.price)}
             </span>
 
             {form.comparePrice.trim() && (
-              <span className="text-[10px]! font-medium! text-gray-400! line-through!">
+              <span className="text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-muted)]! line-through!">
                 {formatPrice(
                   form.comparePrice,
                 )}
@@ -257,8 +257,8 @@ const ProductPreview = ({
             }
             label="Stock"
           >
-            <div className="flex! items-center! justify-end! gap-2!">
-              <span className="truncate! text-[10px]! font-semibold! text-gray-700!">
+            <div className="flex! items-center! justify-end! gap-[var(--vs-space-2)]!">
+              <span className="truncate! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-neutral-700)]!">
                 {stockLabel}
               </span>
 
@@ -267,15 +267,15 @@ const ProductPreview = ({
                   h-1.5!
                   w-1.5!
                   shrink-0!
-                  rounded-full!
+                  rounded-[var(--vs-radius-full)]!
                   ${
                     !form.trackInventory
-                      ? "bg-gray-300!"
+                      ? "bg-[color:var(--vs-color-neutral-300)]!"
                       : Number(
                             form.stock,
                           ) > 0
-                        ? "bg-green-500!"
-                        : "bg-red-500!"
+                        ? "bg-[color:var(--vs-color-success-500)]!"
+                        : "bg-[color:var(--vs-color-danger-500)]!"
                   }
                 `}
               />
@@ -297,12 +297,12 @@ const ProductPreview = ({
           >
             <span
               className={`
-                text-[10px]!
+                text-[length:var(--vs-font-size-10)]!
                 font-semibold!
                 ${
                   digitalFile
-                    ? "text-green-600!"
-                    : "text-gray-400!"
+                    ? "text-[color:var(--vs-color-success-600)]!"
+                    : "text-[color:var(--vs-color-text-muted)]!"
                 }
               `}
             >
@@ -327,7 +327,7 @@ const ProductPreview = ({
               "Déclinaisons"
             }
           >
-            <div className="flex! flex-wrap! justify-end! gap-1!">
+            <div className="flex! flex-wrap! justify-end! gap-[var(--vs-space-1)]!">
               {form.optionValues
                 .filter(
                   (value) =>
@@ -340,7 +340,7 @@ const ProductPreview = ({
                   ) => (
                     <span
                       key={`${value}-${index}`}
-                      className="max-w-[90px]! truncate! rounded-md! bg-gray-100! px-1.5! py-1! text-[9px]! font-semibold! text-gray-600!"
+                      className="max-w-[90px]! truncate! rounded-[var(--vs-radius-md)]! bg-[color:var(--vs-color-neutral-100)]! px-[var(--vs-space-1-5)]! py-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-semibold! text-[color:var(--vs-color-neutral-600)]!"
                     >
                       {value}
                     </span>
@@ -363,7 +363,7 @@ const ProductPreview = ({
               }
               label="Livraison"
             >
-              <div className="text-[10px]! font-medium! text-gray-700!">
+              <div className="text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-neutral-700)]!">
                 {form.weight.trim() && (
                   <span>
                     {form.weight} kg
@@ -373,7 +373,7 @@ const ProductPreview = ({
                 {(form.length.trim() ||
                   form.width.trim() ||
                   form.height.trim()) && (
-                  <span className="ml-1.5! text-gray-400!">
+                  <span className="ml-[var(--vs-space-1-5)]! text-[color:var(--vs-color-text-muted)]!">
                     (
                     {form.length ||
                       "0"}
@@ -400,40 +400,40 @@ const ProductPreview = ({
           }
           label="Galerie"
         >
-          <span className="text-[10px]! font-semibold! text-gray-700!">
+          <span className="text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-neutral-700)]!">
             {images.length} / {MAX_PRODUCT_IMAGES}
           </span>
         </SummaryRow>
       </div>
 
       {/* COMPLETION */}
-      <div className="mt-4! border-t! border-gray-100! pt-4!">
-        <div className="flex! items-center! justify-between! gap-3!">
+      <div className="mt-[var(--vs-space-4)]! border-t! border-[color:var(--vs-color-border-subtle)]! pt-[var(--vs-space-4)]!">
+        <div className="flex! items-center! justify-between! gap-[var(--vs-space-3)]!">
           <div className="min-w-0!">
-            <p className="text-[11px]! font-semibold! text-gray-900!">
+            <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]!">
               Complétion
             </p>
 
-            <p className="mt-0.5! text-[9px]! font-medium! text-gray-500!">
+            <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
               Progression de la configuration du produit.
             </p>
           </div>
 
-          <span className="shrink-0! text-[10px]! font-semibold! text-blue-600!">
+          <span className="shrink-0! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-action-link-text)]!">
             {completion}%
           </span>
         </div>
 
-        <div className="mt-2.5! h-1.5! w-full! overflow-hidden! rounded-full! bg-gray-100!">
+        <div className="mt-[var(--vs-space-2-5)]! h-1.5! w-full! overflow-hidden! rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-neutral-100)]!">
           <div
-            className="h-full! rounded-full! bg-blue-600! transition-all! duration-200!"
+            className="h-full! rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-action-primary-background)]! transition-all! duration-200!"
             style={{
               width: `${completion}%`,
             }}
           />
         </div>
 
-        <div className="mt-3! grid! grid-cols-2! gap-2!">
+        <div className="mt-[var(--vs-space-3)]! grid! grid-cols-2! gap-[var(--vs-space-2)]!">
           <CompletionCheck
             done={Boolean(
               form.productName.trim(),
@@ -492,7 +492,7 @@ const CompletionCheck = ({
   label: string;
 }) => {
   return (
-    <div className="flex! min-w-0! items-center! gap-1.5!">
+    <div className="flex! min-w-0! items-center! gap-[var(--vs-space-1-5)]!">
       <div
         className={`
           flex!
@@ -501,11 +501,11 @@ const CompletionCheck = ({
           shrink-0!
           items-center!
           justify-center!
-          rounded-full!
+          rounded-[var(--vs-radius-full)]!
           ${
             done
-              ? "bg-green-50! text-green-600!"
-              : "bg-gray-100! text-gray-400!"
+              ? "bg-[color:var(--vs-color-status-success-surface)]! text-[color:var(--vs-color-success-600)]!"
+              : "bg-[color:var(--vs-color-neutral-100)]! text-[color:var(--vs-color-text-muted)]!"
           }
         `}
       >
@@ -515,7 +515,7 @@ const CompletionCheck = ({
         />
       </div>
 
-      <span className="truncate! text-[9px]! font-medium! text-gray-500!">
+      <span className="truncate! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
         {label}
       </span>
     </div>
@@ -525,70 +525,70 @@ const CompletionCheck = ({
 export const ProductPreviewSkeleton=
   () => {
     return (
-      <section className={`${formSurfaceClassName} rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!`}>
+      <section className={`${formSurfaceClassName} rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!`}>
         {/* HEADER */}
-        <div className="mb-4! flex! items-start! justify-between! gap-3!">
+        <div className="mb-[var(--vs-space-4)]! flex! items-start! justify-between! gap-[var(--vs-space-3)]!">
           <div className="min-w-0!">
-            <div className="skeleton h-3! w-20! rounded-md!" />
-            <div className="skeleton mt-1.5! h-4! w-32! rounded-md!" />
+            <div className="skeleton h-3! w-20! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton mt-[var(--vs-space-1-5)]! h-4! w-32! rounded-[var(--vs-radius-md)]!" />
           </div>
 
-          <div className="skeleton h-6! w-14! shrink-0! rounded-full!" />
+          <div className="skeleton h-6! w-14! shrink-0! rounded-[var(--vs-radius-full)]!" />
         </div>
 
         {/* IDENTITY */}
-        <div className="rounded-2xl! border! border-gray-200! bg-[#fafafa]! p-3!">
-          <div className="flex! items-center! gap-3!">
-            <div className="skeleton h-14! w-14! shrink-0! rounded-xl!" />
+        <div className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! p-[var(--vs-space-3)]!">
+          <div className="flex! items-center! gap-[var(--vs-space-3)]!">
+            <div className="skeleton h-14! w-14! shrink-0! rounded-[var(--vs-radius-xl)]!" />
 
             <div className="min-w-0! flex-1!">
-              <div className="skeleton h-4! w-3/4! rounded-md!" />
-              <div className="skeleton mt-1.5! h-3! w-1/2! rounded-md!" />
+              <div className="skeleton h-4! w-3/4! rounded-[var(--vs-radius-md)]!" />
+              <div className="skeleton mt-[var(--vs-space-1-5)]! h-3! w-1/2! rounded-[var(--vs-radius-md)]!" />
 
-              <div className="mt-2! flex! gap-1.5!">
-                <div className="skeleton h-5! w-14! rounded-md!" />
-                <div className="skeleton h-5! w-16! rounded-md!" />
+              <div className="mt-[var(--vs-space-2)]! flex! gap-[var(--vs-space-1-5)]!">
+                <div className="skeleton h-5! w-14! rounded-[var(--vs-radius-md)]!" />
+                <div className="skeleton h-5! w-16! rounded-[var(--vs-radius-md)]!" />
               </div>
             </div>
           </div>
         </div>
 
         {/* DETAILS */}
-        <div className="mt-4! space-y-5!">
-          <div className="flex! justify-between! gap-4!">
-            <div className="skeleton h-3! w-16! rounded-md!" />
-            <div className="skeleton h-4! w-24! rounded-md!" />
+        <div className="mt-[var(--vs-space-4)]! space-y-[var(--vs-space-5)]!">
+          <div className="flex! justify-between! gap-[var(--vs-space-4)]!">
+            <div className="skeleton h-3! w-16! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton h-4! w-24! rounded-[var(--vs-radius-md)]!" />
           </div>
 
-          <div className="flex! justify-between! gap-4!">
-            <div className="skeleton h-3! w-20! rounded-md!" />
-            <div className="skeleton h-4! w-20! rounded-md!" />
+          <div className="flex! justify-between! gap-[var(--vs-space-4)]!">
+            <div className="skeleton h-3! w-20! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton h-4! w-20! rounded-[var(--vs-radius-md)]!" />
           </div>
 
-          <div className="flex! justify-between! gap-4!">
-            <div className="skeleton h-3! w-16! rounded-md!" />
-            <div className="skeleton h-4! w-14! rounded-md!" />
+          <div className="flex! justify-between! gap-[var(--vs-space-4)]!">
+            <div className="skeleton h-3! w-16! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton h-4! w-14! rounded-[var(--vs-radius-md)]!" />
           </div>
         </div>
 
         {/* COMPLETION */}
-        <div className="mt-4! border-t! border-gray-100! pt-4!">
+        <div className="mt-[var(--vs-space-4)]! border-t! border-[color:var(--vs-color-border-subtle)]! pt-[var(--vs-space-4)]!">
           <div className="flex! justify-between!">
             <div>
-              <div className="skeleton h-3! w-20! rounded-md!" />
-              <div className="skeleton mt-1.5! h-2.5! w-28! rounded-md!" />
+              <div className="skeleton h-3! w-20! rounded-[var(--vs-radius-md)]!" />
+              <div className="skeleton mt-[var(--vs-space-1-5)]! h-2.5! w-28! rounded-[var(--vs-radius-md)]!" />
             </div>
 
-            <div className="skeleton h-3! w-8! rounded-md!" />
+            <div className="skeleton h-3! w-8! rounded-[var(--vs-radius-md)]!" />
           </div>
 
-          <div className="skeleton mt-2.5! h-1.5! w-full! rounded-full!" />
+          <div className="skeleton mt-[var(--vs-space-2-5)]! h-1.5! w-full! rounded-[var(--vs-radius-full)]!" />
 
-          <div className="mt-3! grid! grid-cols-2! gap-2!">
-            <div className="skeleton h-4! w-full! rounded-md!" />
-            <div className="skeleton h-4! w-full! rounded-md!" />
-            <div className="skeleton h-4! w-full! rounded-md!" />
-            <div className="skeleton h-4! w-full! rounded-md!" />
+          <div className="mt-[var(--vs-space-3)]! grid! grid-cols-2! gap-[var(--vs-space-2)]!">
+            <div className="skeleton h-4! w-full! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton h-4! w-full! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton h-4! w-full! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton h-4! w-full! rounded-[var(--vs-radius-md)]!" />
           </div>
         </div>
       </section>

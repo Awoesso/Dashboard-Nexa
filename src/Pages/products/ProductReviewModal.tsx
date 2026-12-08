@@ -7,6 +7,11 @@ import {
   Package,
   Layers3,
 } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  type KeyboardEvent,
+} from "react";
 
 import type {
   ProductFormData,
@@ -35,6 +40,8 @@ const ProductReviewModal = ({
   onClose,
   onCreate,
 }: Props) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const formatPrice = (value: string) => {
     const amount = parseProductPrice(value);
     return amount === null
@@ -48,33 +55,80 @@ const ProductReviewModal = ({
 
   const isPhysical = form.productType === "physical";
 
+  useEffect(() => {
+    const previouslyFocused = document.activeElement;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+        previouslyFocused.focus();
+      }
+    };
+  }, []);
+
+  const handleDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!isCreating) {
+        onClose();
+      }
+      return;
+    }
+
+    if (event.key !== "Tab") {
+      return;
+    }
+
+    const focusableElements = Array.from(
+      dialogRef.current?.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])",
+      ) ?? [],
+    ).filter((element) => element.offsetParent !== null);
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements.at(-1);
+
+    if (!firstElement || !lastElement) {
+      event.preventDefault();
+      dialogRef.current?.focus();
+    } else if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  };
+
   return (
-    <div className="fixed! inset-0! z-[100]! flex! items-center! justify-center! bg-black/45! p-3! backdrop-blur-sm! sm:p-5!">
+    <div className="fixed! inset-0! z-[100]! flex! items-center! justify-center! bg-[color:var(--vs-color-palette-black)]/45! p-[var(--vs-space-3)]! backdrop-blur-sm! sm:p-[var(--vs-space-5)]!">
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-review-title"
         aria-describedby="product-review-description"
-        className="flex! max-h-[92vh]! w-full! max-w-3xl! flex-col! overflow-hidden! rounded-2xl! border! border-gray-200! bg-white! shadow-2xl!"
+        onKeyDown={handleDialogKeyDown}
+        className="flex! max-h-[92vh]! w-full! max-w-3xl! flex-col! overflow-hidden! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! shadow-[var(--vs-shadow-utility-2xl)]!"
       >
         {/* =====================================================
             HEADER
         ===================================================== */}
 
-        <div className="flex! items-center! justify-between! border-b! border-gray-200! px-4! py-4! sm:px-6!">
+        <div className="flex! items-center! justify-between! border-b! border-[color:var(--vs-color-border-default)]! px-[var(--vs-space-4)]! py-[var(--vs-space-4)]! sm:px-[var(--vs-space-6)]!">
           <div className="min-w-0!">
           
 
             <h2
               id="product-review-title"
-              className="mt-0.5! text-base! font-bold! tracking-tight! text-gray-900! sm:text-lg!"
+              className="mt-0.5! text-base! font-bold! tracking-tight! text-[color:var(--vs-color-text-primary)]! sm:text-lg!"
             >
               Vérifier le produit
             </h2>
 
             <p
               id="product-review-description"
-              className="mt-1! text-[11px]! font-medium! text-gray-500!"
+              className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-11)]! font-medium! text-[color:var(--vs-color-text-secondary)]!"
             >
               {isEditing
                 ? "Vérifiez les changements avant de les enregistrer."
@@ -83,11 +137,12 @@ const ProductReviewModal = ({
           </div>
 
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             disabled={isCreating}
             aria-label="Fermer la vérification du produit"
-            className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-lg! text-gray-400! transition-colors! hover:bg-gray-100! hover:text-gray-700! disabled:opacity-50!"
+            className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-lg)]! text-[color:var(--vs-color-text-muted)]! transition-colors! hover:bg-[color:var(--vs-color-neutral-100)]! hover:text-[color:var(--vs-color-neutral-700)]! disabled:opacity-50!"
           >
             <X size={17} aria-hidden="true" />
           </button>
@@ -97,28 +152,28 @@ const ProductReviewModal = ({
             CONTENT
         ===================================================== */}
 
-        <div className="min-h-0! flex-1! overflow-y-auto! px-4! py-4! sm:px-6! sm:py-5!">
+        <div className="min-h-0! flex-1! overflow-y-auto! px-[var(--vs-space-4)]! py-[var(--vs-space-4)]! sm:px-[var(--vs-space-6)]! sm:py-[var(--vs-space-5)]!">
           {/* ===================================================
               PRODUCT HERO
           =================================================== */}
 
-          <div className="grid! grid-cols-1! gap-4! sm:grid-cols-[180px_minmax(0,1fr)]!">
+          <div className="grid! grid-cols-1! gap-[var(--vs-space-4)]! sm:grid-cols-[180px_minmax(0,1fr)]!">
             {/* IMAGE */}
 
-            <div className="overflow-hidden! rounded-xl! border! border-gray-200! bg-gray-50!">
+            <div className="overflow-hidden! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-subtle)]!">
               <div className="aspect-square!">
                 <ProductImageWithFallback
                   src={images[0]?.preview}
                   productName={form.productName}
                   alt={form.productName || "Produit"}
                   imageClassName="h-full! w-full! object-cover!"
-                  fallbackClassName="flex! h-full! w-full! items-center! justify-center! bg-gray-100! text-3xl! font-semibold! text-gray-500!"
+                  fallbackClassName="flex! h-full! w-full! items-center! justify-center! bg-[color:var(--vs-color-neutral-100)]! text-3xl! font-semibold! text-[color:var(--vs-color-text-secondary)]!"
                 />
               </div>
 
               {images.length > 1 && (
-                <div className="border-t! border-gray-200! px-3! py-2!">
-                  <span className="text-[10px]! font-semibold! text-gray-500!">
+                <div className="border-t! border-[color:var(--vs-color-border-default)]! px-[var(--vs-space-3)]! py-[var(--vs-space-2)]!">
+                  <span className="text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-text-secondary)]!">
                     {images.length} product images
                   </span>
                 </div>
@@ -127,13 +182,13 @@ const ProductReviewModal = ({
 
             {/* PRODUCT INFO */}
 
-            <div className="min-w-0! rounded-xl! border! border-gray-200! bg-gray-50/60! p-4!">
-              <div className="flex! flex-wrap! items-center! gap-2!">
-                <span className="rounded-full! bg-blue-50! px-2.5! py-1! text-[9px]! font-bold! uppercase! tracking-wide! text-blue-600!">
+            <div className="min-w-0! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-subtle)]/60! p-[var(--vs-space-4)]!">
+              <div className="flex! flex-wrap! items-center! gap-[var(--vs-space-2)]!">
+                <span className="rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-status-info-surface)]! px-[var(--vs-space-2-5)]! py-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-bold! uppercase! tracking-wide! text-[color:var(--vs-color-action-link-text)]!">
                   {form.category}
                 </span>
 
-                <span className="inline-flex! items-center! gap-1! rounded-full! border! border-gray-200! bg-white! px-2.5! py-1! text-[9px]! font-bold! capitalize! text-gray-600!">
+                <span className="inline-flex! items-center! gap-[var(--vs-space-1)]! rounded-[var(--vs-radius-full)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! px-[var(--vs-space-2-5)]! py-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-bold! capitalize! text-[color:var(--vs-color-neutral-600)]!">
                   {isPhysical ? (
                     <Box size={10} />
                   ) : (
@@ -143,39 +198,39 @@ const ProductReviewModal = ({
                   {form.productType}
                 </span>
 
-                <span className="rounded-full! border! border-gray-200! bg-white! px-2.5! py-1! text-[9px]! font-bold! capitalize! text-gray-600!">
+                <span className="rounded-[var(--vs-radius-full)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! px-[var(--vs-space-2-5)]! py-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-bold! capitalize! text-[color:var(--vs-color-neutral-600)]!">
                   {form.status}
                 </span>
               </div>
 
-              <h3 className="mt-3! line-clamp-2! text-lg! font-bold! tracking-tight! text-gray-900!">
+              <h3 className="mt-[var(--vs-space-3)]! line-clamp-2! text-lg! font-bold! tracking-tight! text-[color:var(--vs-color-text-primary)]!">
                 {form.productName || "Nom du produit"}
               </h3>
 
               {form.brand && (
-                <p className="mt-1! text-xs! font-medium! text-gray-500!">
+                <p className="mt-[var(--vs-space-1)]! text-xs! font-medium! text-[color:var(--vs-color-text-secondary)]!">
                   {form.brand}
                 </p>
               )}
 
-              <div className="mt-4! flex! flex-wrap! items-end! gap-2!">
-                <span className="text-xl! font-extrabold! tracking-tight! text-gray-900!">
+              <div className="mt-[var(--vs-space-4)]! flex! flex-wrap! items-end! gap-[var(--vs-space-2)]!">
+                <span className="text-xl! font-extrabold! tracking-tight! text-[color:var(--vs-color-text-primary)]!">
                   {price}
                 </span>
 
                 {comparePrice && (
-                  <span className="pb-0.5! text-xs! font-medium! text-gray-400! line-through!">
+                  <span className="pb-0.5! text-xs! font-medium! text-[color:var(--vs-color-text-muted)]! line-through!">
                     {comparePrice}
                   </span>
                 )}
               </div>
 
-              <div className="mt-4! flex! items-center! gap-2! text-[10px]! font-medium! text-gray-500!">
+              <div className="mt-[var(--vs-space-4)]! flex! items-center! gap-[var(--vs-space-2)]! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
                 {isPhysical ? (
                   <>
                     <Package
                       size={12}
-                      className="text-gray-400!"
+                      className="text-[color:var(--vs-color-text-muted)]!"
                     />
                     <span>
                       {form.trackInventory
@@ -187,7 +242,7 @@ const ProductReviewModal = ({
                   <>
                     <FileText
                       size={12}
-                      className="text-gray-400!"
+                      className="text-[color:var(--vs-color-text-muted)]!"
                     />
                     <span>Livraison numérique</span>
                   </>
@@ -200,18 +255,18 @@ const ProductReviewModal = ({
               DETAILS
           =================================================== */}
 
-          <div className="mt-5!">
-            <div className="mb-2.5! flex! items-center! gap-2!">
-              <div className="flex! h-6! w-6! items-center! justify-center! rounded-lg! bg-gray-900! text-white!">
+          <div className="mt-[var(--vs-space-5)]!">
+            <div className="mb-[var(--vs-space-2-5)]! flex! items-center! gap-[var(--vs-space-2)]!">
+              <div className="flex! h-6! w-6! items-center! justify-center! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-neutral-900)]! text-[color:var(--vs-color-neutral-0)]!">
                 <Layers3 size={12} />
               </div>
 
-              <h3 className="text-xs! font-bold! text-gray-900!">
+              <h3 className="text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
                 Product details
               </h3>
             </div>
 
-            <div className="grid! grid-cols-1! gap-2! sm:grid-cols-2!">
+            <div className="grid! grid-cols-1! gap-[var(--vs-space-2)]! sm:grid-cols-2!">
               <ReviewItem
                 label="Référence"
                 value={form.sku || "Non renseignée"}
@@ -239,19 +294,19 @@ const ProductReviewModal = ({
           =================================================== */}
 
           {form.description && (
-            <div className="mt-5!">
-              <div className="mb-2.5! flex! items-center! gap-2!">
-                <div className="flex! h-6! w-6! items-center! justify-center! rounded-lg! bg-gray-900! text-white!">
+            <div className="mt-[var(--vs-space-5)]!">
+              <div className="mb-[var(--vs-space-2-5)]! flex! items-center! gap-[var(--vs-space-2)]!">
+                <div className="flex! h-6! w-6! items-center! justify-center! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-neutral-900)]! text-[color:var(--vs-color-neutral-0)]!">
                   <Tag size={12} />
                 </div>
 
-                <h3 className="text-xs! font-bold! text-gray-900!">
+                <h3 className="text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
                   Description
                 </h3>
               </div>
 
-              <div className="rounded-xl! border! border-gray-200! bg-gray-50/60! p-3!">
-                <p className="whitespace-pre-wrap! text-xs! leading-relaxed! text-gray-600!">
+              <div className="rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-subtle)]/60! p-[var(--vs-space-3)]!">
+                <p className="whitespace-pre-wrap! text-xs! leading-relaxed! text-[color:var(--vs-color-neutral-600)]!">
                   {form.description}
                 </p>
               </div>
@@ -266,18 +321,18 @@ const ProductReviewModal = ({
             form.optionValues.some(
               (value) => value.trim() !== "",
             ) && (
-              <div className="mt-5!">
-                <div className="mb-2.5! flex! items-center! gap-2!">
-                  <div className="flex! h-6! w-6! items-center! justify-center! rounded-lg! bg-gray-900! text-white!">
+              <div className="mt-[var(--vs-space-5)]!">
+                <div className="mb-[var(--vs-space-2-5)]! flex! items-center! gap-[var(--vs-space-2)]!">
+                  <div className="flex! h-6! w-6! items-center! justify-center! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-neutral-900)]! text-[color:var(--vs-color-neutral-0)]!">
                     <Tag size={12} />
                   </div>
 
-                  <h3 className="text-xs! font-bold! text-gray-900!">
+                  <h3 className="text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
                     {form.optionName}
                   </h3>
                 </div>
 
-                <div className="flex! flex-wrap! gap-1.5!">
+                <div className="flex! flex-wrap! gap-[var(--vs-space-1-5)]!">
                   {form.optionValues
                     .filter(
                       (value) => value.trim() !== "",
@@ -285,7 +340,7 @@ const ProductReviewModal = ({
                     .map((value, index) => (
                       <span
                         key={`${value}-${index}`}
-                        className="rounded-lg! border! border-gray-200! bg-white! px-2.5! py-1.5! text-[10px]! font-semibold! text-gray-600!"
+                        className="rounded-[var(--vs-radius-lg)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! px-[var(--vs-space-2-5)]! py-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-neutral-600)]!"
                       >
                         {value}
                       </span>
@@ -299,18 +354,18 @@ const ProductReviewModal = ({
           =================================================== */}
 
           {isPhysical && (
-            <div className="mt-5!">
-              <div className="mb-2.5! flex! items-center! gap-2!">
-                <div className="flex! h-6! w-6! items-center! justify-center! rounded-lg! bg-gray-900! text-white!">
+            <div className="mt-[var(--vs-space-5)]!">
+              <div className="mb-[var(--vs-space-2-5)]! flex! items-center! gap-[var(--vs-space-2)]!">
+                <div className="flex! h-6! w-6! items-center! justify-center! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-neutral-900)]! text-[color:var(--vs-color-neutral-0)]!">
                   <Package size={12} />
                 </div>
 
-                <h3 className="text-xs! font-bold! text-gray-900!">
+                <h3 className="text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
                   Inventory & shipping
                 </h3>
               </div>
 
-              <div className="grid! grid-cols-1! gap-2! sm:grid-cols-2!">
+              <div className="grid! grid-cols-1! gap-[var(--vs-space-2)]! sm:grid-cols-2!">
                 <ReviewItem
                   label="Stock"
                   value={
@@ -355,28 +410,28 @@ const ProductReviewModal = ({
           =================================================== */}
 
           {!isPhysical && digitalFile && (
-            <div className="mt-5!">
-              <div className="mb-2.5! flex! items-center! gap-2!">
-                <div className="flex! h-6! w-6! items-center! justify-center! rounded-lg! bg-gray-900! text-white!">
+            <div className="mt-[var(--vs-space-5)]!">
+              <div className="mb-[var(--vs-space-2-5)]! flex! items-center! gap-[var(--vs-space-2)]!">
+                <div className="flex! h-6! w-6! items-center! justify-center! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-neutral-900)]! text-[color:var(--vs-color-neutral-0)]!">
                   <FileText size={12} />
                 </div>
 
-                <h3 className="text-xs! font-bold! text-gray-900!">
+                <h3 className="text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
                   Fichier numérique
                 </h3>
               </div>
 
-              <div className="flex! items-center! gap-3! rounded-xl! border! border-gray-200! bg-gray-50/60! p-3!">
-                <div className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-lg! bg-white! text-gray-500!">
+              <div className="flex! items-center! gap-[var(--vs-space-3)]! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-subtle)]/60! p-[var(--vs-space-3)]!">
+                <div className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-surface-card)]! text-[color:var(--vs-color-text-secondary)]!">
                   <FileText size={16} />
                 </div>
 
                 <div className="min-w-0!">
-                  <p className="truncate! text-xs! font-bold! text-gray-900!">
+                  <p className="truncate! text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
                     {digitalFile.name}
                   </p>
 
-                  <p className="mt-0.5! text-[10px]! font-medium! text-gray-400!">
+                  <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
                     {(
                       digitalFile.size /
                       1024 /
@@ -394,7 +449,7 @@ const ProductReviewModal = ({
             FOOTER
         ===================================================== */}
 
-        <div className="flex! flex-col-reverse! gap-2! border-t! border-gray-200! bg-white! p-3! sm:flex-row! sm:justify-end! sm:px-6! sm:py-4!">
+        <div className="flex! flex-col-reverse! gap-[var(--vs-space-2)]! border-t! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-3)]! sm:flex-row! sm:justify-end! sm:px-[var(--vs-space-6)]! sm:py-[var(--vs-space-4)]!">
           <Button
             variant="secondary"
             onClick={onClose}
@@ -413,7 +468,7 @@ const ProductReviewModal = ({
           >
             {isCreating ? (
               <>
-                <span className="h-3.5! w-3.5! animate-spin! rounded-full! border-2! border-white/30! border-t-white!" />
+                <span className="h-3.5! w-3.5! animate-spin! rounded-[var(--vs-radius-full)]! border-2! border-[color:var(--vs-color-neutral-0)]/30! border-t-white!" />
                 {isEditing ? "Enregistrement..." : "Creating..."}
               </>
             ) : (
@@ -439,12 +494,12 @@ const ReviewItem = ({
   value,
 }: ReviewItemProps) => {
   return (
-    <div className="min-w-0! rounded-xl! border! border-gray-200! bg-gray-50/60! p-3!">
-      <p className="text-[9px]! font-bold! uppercase! tracking-[0.1em]! text-gray-400!">
+    <div className="min-w-0! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-subtle)]/60! p-[var(--vs-space-3)]!">
+      <p className="text-[length:var(--vs-font-size-9)]! font-bold! uppercase! tracking-[0.1em]! text-[color:var(--vs-color-text-muted)]!">
         {label}
       </p>
 
-      <p className="mt-1! truncate! text-xs! font-bold! capitalize! text-gray-900!">
+      <p className="mt-[var(--vs-space-1)]! truncate! text-xs! font-bold! capitalize! text-[color:var(--vs-color-text-primary)]!">
         {value}
       </p>
     </div>

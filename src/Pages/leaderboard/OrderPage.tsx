@@ -75,13 +75,13 @@ const PAYMENT_LABELS: Record<string, string> = {
 };
 
 const STATUS_STYLES: Record<string, string> = {
-  pending: "bg-amber-50 text-amber-700 border-amber-200",
-  confirmed: "bg-blue-50 text-blue-700 border-blue-200",
-  processing: "bg-violet-50 text-violet-700 border-violet-200",
-  shipped: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  delivered: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  cancelled: "bg-rose-50 text-rose-700 border-rose-200",
-  returned: "bg-violet-50 text-violet-700 border-violet-200",
+  pending: "bg-[color:var(--vs-color-palette-amber-50)] text-[color:var(--vs-color-palette-amber-700)] border-[color:var(--vs-color-palette-amber-200)]",
+  confirmed: "bg-[color:var(--vs-color-status-info-surface)] text-[color:var(--vs-color-action-link-text-hover)] border-[color:var(--vs-color-status-info-border)]",
+  processing: "bg-[color:var(--vs-color-palette-violet-50)] text-[color:var(--vs-color-palette-violet-700)] border-[color:var(--vs-color-palette-violet-200)]",
+  shipped: "bg-[color:var(--vs-color-palette-indigo-50)] text-[color:var(--vs-color-palette-indigo-700)] border-[color:var(--vs-color-palette-indigo-200)]",
+  delivered: "bg-[color:var(--vs-color-palette-emerald-50)] text-[color:var(--vs-color-palette-emerald-700)] border-[color:var(--vs-color-palette-emerald-200)]",
+  cancelled: "bg-[color:var(--vs-color-palette-rose-50)] text-[color:var(--vs-color-palette-rose-700)] border-[color:var(--vs-color-palette-rose-200)]",
+  returned: "bg-[color:var(--vs-color-palette-violet-50)] text-[color:var(--vs-color-palette-violet-700)] border-[color:var(--vs-color-palette-violet-200)]",
 };
 
 const NEXT_ORDER_STATUSES: Record<string, OrderStatus[]> = {
@@ -93,10 +93,10 @@ const NEXT_ORDER_STATUSES: Record<string, OrderStatus[]> = {
 };
 
 const PAYMENT_STYLES: Record<string, string> = {
-  pending: "bg-amber-50 text-amber-700 border-amber-200",
-  paid: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  failed: "bg-rose-50 text-rose-700 border-rose-200",
-  refunded: "bg-violet-50 text-violet-700 border-violet-200",
+  pending: "bg-[color:var(--vs-color-palette-amber-50)] text-[color:var(--vs-color-palette-amber-700)] border-[color:var(--vs-color-palette-amber-200)]",
+  paid: "bg-[color:var(--vs-color-palette-emerald-50)] text-[color:var(--vs-color-palette-emerald-700)] border-[color:var(--vs-color-palette-emerald-200)]",
+  failed: "bg-[color:var(--vs-color-palette-rose-50)] text-[color:var(--vs-color-palette-rose-700)] border-[color:var(--vs-color-palette-rose-200)]",
+  refunded: "bg-[color:var(--vs-color-palette-violet-50)] text-[color:var(--vs-color-palette-violet-700)] border-[color:var(--vs-color-palette-violet-200)]",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -105,52 +105,52 @@ const PAYMENT_STYLES: Record<string, string> = {
 
 const OrderPageSkeleton = () => {
   return (
-    <div className="min-h-screen bg-[#fafafa] px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6">
+    <div className="min-h-screen bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-space-3)] py-[var(--vs-space-4)] sm:px-[var(--vs-space-4)] sm:py-[var(--vs-space-5)] lg:px-[var(--vs-space-6)] lg:py-[var(--vs-space-6)]">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="skeleton h-9 w-9 rounded-full" />
+        <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
+          <div className="flex items-center gap-[var(--vs-space-3)]">
+            <div className="skeleton h-9 w-9 rounded-[var(--vs-radius-full)]" />
 
             <div>
               <div className="skeleton h-4 w-32" />
-              <div className="skeleton mt-2 h-3 w-24" />
+              <div className="skeleton mt-[var(--vs-space-2)] h-3 w-24" />
             </div>
           </div>
 
-          <div className="skeleton h-8 w-24 rounded-full" />
+          <div className="skeleton h-8 w-24 rounded-[var(--vs-radius-full)]" />
         </div>
 
         {/* Summary */}
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-[var(--vs-space-5)] grid gap-[var(--vs-space-3)] sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="rounded-2xl border border-gray-200 bg-white p-4"
+              className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)]"
             >
               <div className="skeleton h-3 w-24" />
-              <div className="skeleton mt-3 h-6 w-32" />
-              <div className="skeleton mt-2 h-3 w-20" />
+              <div className="skeleton mt-[var(--vs-space-3)] h-6 w-32" />
+              <div className="skeleton mt-[var(--vs-space-2)] h-3 w-20" />
             </div>
           ))}
         </div>
 
         {/* Main */}
-        <div className="mt-4 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
+        <div className="mt-[var(--vs-space-4)] grid gap-[var(--vs-space-4)] lg:grid-cols-[1.5fr_1fr]">
+          <div className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
             <div className="skeleton h-4 w-40" />
 
-            <div className="mt-5 space-y-4">
+            <div className="mt-[var(--vs-space-5)] space-y-[var(--vs-space-4)]">
               {[1, 2, 3].map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-3 border-b border-gray-100 pb-4"
+                  className="flex items-center gap-[var(--vs-space-3)] border-b border-[color:var(--vs-color-border-subtle)] pb-[var(--vs-space-4)]"
                 >
-                  <div className="skeleton h-12 w-12 rounded-xl" />
+                  <div className="skeleton h-12 w-12 rounded-[var(--vs-radius-xl)]" />
 
                   <div className="flex-1">
                     <div className="skeleton h-3 w-32" />
-                    <div className="skeleton mt-2 h-3 w-20" />
+                    <div className="skeleton mt-[var(--vs-space-2)] h-3 w-20" />
                   </div>
 
                   <div className="skeleton h-4 w-20" />
@@ -159,21 +159,21 @@ const OrderPageSkeleton = () => {
             </div>
           </div>
 
-          <div className="space-y-4">
-            <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
+          <div className="space-y-[var(--vs-space-4)]">
+            <div className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
               <div className="skeleton h-4 w-28" />
 
-              <div className="mt-5 space-y-4">
+              <div className="mt-[var(--vs-space-5)] space-y-[var(--vs-space-4)]">
                 <div className="skeleton h-4 w-40" />
                 <div className="skeleton h-4 w-32" />
                 <div className="skeleton h-4 w-48" />
               </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
+            <div className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
               <div className="skeleton h-4 w-32" />
-              <div className="skeleton mt-4 h-10 w-full rounded-xl" />
-              <div className="skeleton mt-3 h-10 w-full rounded-xl" />
+              <div className="skeleton mt-[var(--vs-space-4)] h-10 w-full rounded-[var(--vs-radius-xl)]" />
+              <div className="skeleton mt-[var(--vs-space-3)] h-10 w-full rounded-[var(--vs-radius-xl)]" />
             </div>
           </div>
         </div>
@@ -311,31 +311,31 @@ const OrderPage = () => {
 
   if (error || !order) {
     return (
-      <section className="min-h-screen bg-[#fafafa] px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6">
+      <section className="min-h-screen bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-space-3)] py-[var(--vs-space-4)] sm:px-[var(--vs-space-4)] sm:py-[var(--vs-space-5)] lg:px-[var(--vs-space-6)] lg:py-[var(--vs-space-6)]">
         <div className="mx-auto max-w-2xl">
           <Button
             variant="secondary"
             onClick={() => navigate(-1)}
-            className="mb-5!"
+            className="mb-[var(--vs-space-5)]!"
           >
             <ArrowLeft size={15} />
             Retour aux commandes
           </Button>
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center sm:p-8">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+          <div className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-6)] text-center sm:p-[var(--vs-space-8)]">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-palette-rose-50)] text-[color:var(--vs-color-palette-rose-600)]">
               !
             </div>
 
-            <h1 className="mt-4 text-sm font-semibold text-gray-900">
+            <h1 className="mt-[var(--vs-space-4)] text-sm font-semibold text-[color:var(--vs-color-text-primary)]">
               Impossible d'afficher la commande
             </h1>
 
-            <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-gray-500">
+            <p className="mx-auto mt-[var(--vs-space-2)] max-w-md text-xs leading-5 text-[color:var(--vs-color-text-secondary)]">
               {error ?? "Cette commande est introuvable."}
             </p>
 
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <div className="mt-[var(--vs-space-5)] flex flex-wrap justify-center gap-[var(--vs-space-2)]">
               <Button
                 variant="primary"
                 type="button"
@@ -364,38 +364,38 @@ const OrderPage = () => {
   /* ------------------------------------------------------------------------ */
 
   return (
-    <section className="min-h-screen bg-[#fafafa] px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6">
+    <section className="min-h-screen bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-space-3)] py-[var(--vs-space-4)] sm:px-[var(--vs-space-4)] sm:py-[var(--vs-space-5)] lg:px-[var(--vs-space-6)] lg:py-[var(--vs-space-6)]">
       <div className="mx-auto max-w-7xl">
         {/* ---------------------------------------------------------------- */}
         {/* HEADER                                                            */}
         {/* ---------------------------------------------------------------- */}
 
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
+        <header className="flex flex-wrap items-center justify-between gap-[var(--vs-space-3)]">
+          <div className="flex min-w-0 items-center gap-[var(--vs-space-3)]">
             <button
               type="button"
               onClick={() => navigate(-1)}
               aria-label="Retour"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 transition hover:bg-gray-50 hover:text-gray-900"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--vs-radius-full)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] text-[color:var(--vs-color-neutral-600)] transition hover:bg-[color:var(--vs-color-surface-subtle)] hover:text-[color:var(--vs-color-text-primary)]"
             >
               <ArrowLeft size={16} />
             </button>
 
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="truncate text-sm font-semibold text-gray-900 sm:text-base">
+              <div className="flex flex-wrap items-center gap-[var(--vs-space-2)]">
+                <h1 className="truncate text-sm font-semibold text-[color:var(--vs-color-text-primary)] sm:text-base">
                   Commande #{order.order_number}
                 </h1>
 
                 <span
                   className={`
                     inline-flex
-                    rounded-full
+                    rounded-[var(--vs-radius-full)]
                     border
-                    px-2 py-1
-                    text-[10px]
+                    px-[var(--vs-space-2)] py-[var(--vs-space-1)]
+                    text-[length:var(--vs-font-size-10)]
                     font-medium
-                    ${STATUS_STYLES[order.order_status] ?? "border-gray-200 bg-gray-50 text-gray-600"}
+                    ${STATUS_STYLES[order.order_status] ?? "border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-subtle)] text-[color:var(--vs-color-neutral-600)]"}
                   `}
                 >
                   {STATUS_LABELS[order.order_status] ??
@@ -403,7 +403,7 @@ const OrderPage = () => {
                 </span>
               </div>
 
-              <p className="mt-1 flex items-center gap-1.5 text-[10px] text-gray-400 sm:text-xs">
+              <p className="mt-[var(--vs-space-1)] flex items-center gap-[var(--vs-space-1-5)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)] sm:text-xs">
                 <Clock3 size={11} />
                 {formatDate(order.created_at)}
               </p>
@@ -427,7 +427,7 @@ const OrderPage = () => {
         {/* ---------------------------------------------------------------- */}
 
         {error && (
-          <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-700">
+          <div className="mt-[var(--vs-space-4)] flex items-center justify-between gap-[var(--vs-space-3)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-palette-rose-200)] bg-[color:var(--vs-color-palette-rose-50)] px-[var(--vs-space-3)] py-[var(--vs-space-2-5)] text-xs text-[color:var(--vs-color-palette-rose-700)]">
             <span className="min-w-0">{error}</span>
 
             <Button
@@ -445,21 +445,21 @@ const OrderPage = () => {
         {/* SUMMARY                                                           */}
         {/* ---------------------------------------------------------------- */}
 
-        <section className="mt-5 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3">
+        <section className="mt-[var(--vs-space-5)] grid min-w-0 grid-cols-1 gap-[var(--vs-space-3)] sm:grid-cols-3">
           {/* Total */}
-          <div className="flex min-w-0 flex-col justify-between rounded-xl border border-gray-200 bg-white px-3.5 py-3 shadow-xs sm:px-4">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-gray-700">
+          <div className="flex min-w-0 flex-col justify-between rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-3-5)] py-[var(--vs-space-3)] shadow-xs sm:px-[var(--vs-space-4)]">
+            <div className="flex items-center justify-between gap-[var(--vs-space-2)]">
+              <p className="text-xs font-semibold text-[color:var(--vs-color-neutral-700)]">
                 Total commande
               </p>
 
               <CreditCard
                 size={14}
-                className="text-gray-400"
+                className="text-[color:var(--vs-color-text-muted)]"
               />
             </div>
 
-            <p className="mt-2 truncate font-mono text-lg font-semibold tracking-tight text-gray-900 sm:text-xl">
+            <p className="mt-[var(--vs-space-2)] truncate font-mono text-lg font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-xl">
               {formatAmount(
                 order.total_amount,
                 order.currency
@@ -468,44 +468,44 @@ const OrderPage = () => {
           </div>
 
           {/* Articles */}
-          <div className="flex min-w-0 flex-col justify-between rounded-xl border border-gray-200 bg-white px-3.5 py-3 shadow-xs sm:px-4">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-gray-700">
+          <div className="flex min-w-0 flex-col justify-between rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-3-5)] py-[var(--vs-space-3)] shadow-xs sm:px-[var(--vs-space-4)]">
+            <div className="flex items-center justify-between gap-[var(--vs-space-2)]">
+              <p className="text-xs font-semibold text-[color:var(--vs-color-neutral-700)]">
                 Articles
               </p>
 
               <ShoppingBag
                 size={14}
-                className="text-gray-400"
+                className="text-[color:var(--vs-color-text-muted)]"
               />
             </div>
 
-            <p className="mt-2 font-mono text-lg font-semibold tracking-tight text-gray-900 sm:text-xl">
+            <p className="mt-[var(--vs-space-2)] font-mono text-lg font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-xl">
               {totalQuantity}
             </p>
 
-            <p className="mt-1 text-[10px] text-gray-400">
+            <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
               {items.length} produit
               {items.length > 1 ? "s" : ""}
             </p>
           </div>
 
           {/* Paiement */}
-          <div className="flex min-w-0 flex-col justify-between rounded-xl border border-gray-200 bg-white px-3.5 py-3 shadow-xs sm:px-4">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-gray-700">
+          <div className="flex min-w-0 flex-col justify-between rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-3-5)] py-[var(--vs-space-3)] shadow-xs sm:px-[var(--vs-space-4)]">
+            <div className="flex items-center justify-between gap-[var(--vs-space-2)]">
+              <p className="text-xs font-semibold text-[color:var(--vs-color-neutral-700)]">
                 Paiement
               </p>
 
               <span
                 className={`
                   inline-flex
-                  rounded-full
+                  rounded-[var(--vs-radius-full)]
                   border
-                  px-2 py-1
-                  text-[10px]
+                  px-[var(--vs-space-2)] py-[var(--vs-space-1)]
+                  text-[length:var(--vs-font-size-10)]
                   font-medium
-                  ${PAYMENT_STYLES[order.payment_status] ?? "border-gray-200 bg-gray-50 text-gray-600"}
+                  ${PAYMENT_STYLES[order.payment_status] ?? "border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-subtle)] text-[color:var(--vs-color-neutral-600)]"}
                 `}
               >
                 {PAYMENT_LABELS[order.payment_status] ??
@@ -513,7 +513,7 @@ const OrderPage = () => {
               </span>
             </div>
 
-            <p className="mt-2 truncate text-sm font-semibold text-gray-900">
+            <p className="mt-[var(--vs-space-2)] truncate text-sm font-semibold text-[color:var(--vs-color-text-primary)]">
               {order.payment_method}
             </p>
           </div>
@@ -523,44 +523,44 @@ const OrderPage = () => {
         {/* MAIN                                                              */}
         {/* ---------------------------------------------------------------- */}
 
-        <div className="mt-4 grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
+        <div className="mt-[var(--vs-space-4)] grid min-w-0 gap-[var(--vs-space-4)] lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
           {/* ============================================================ */}
           {/* LEFT                                                           */}
           {/* ============================================================ */}
 
-          <div className="min-w-0 space-y-4">
+          <div className="min-w-0 space-y-[var(--vs-space-4)]">
             {/* Articles */}
-            <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-              <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3.5 sm:px-5">
+            <section className="overflow-hidden rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)]">
+              <div className="flex items-center justify-between gap-[var(--vs-space-3)] border-b border-[color:var(--vs-color-border-subtle)] px-[var(--vs-space-4)] py-[var(--vs-space-3-5)] sm:px-[var(--vs-space-5)]">
                 <div>
-                  <h2 className="text-xs font-semibold text-gray-900 sm:text-sm">
+                  <h2 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
                     Articles commandés
                   </h2>
 
-                  <p className="mt-1 text-[10px] text-gray-400">
+                  <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                     Détail des produits de cette commande
                   </p>
                 </div>
 
                 <Package
                   size={16}
-                  className="shrink-0 text-gray-400"
+                  className="shrink-0 text-[color:var(--vs-color-text-muted)]"
                 />
               </div>
 
               {items.length === 0 ? (
-                <div className="px-4 py-10 text-center">
+                <div className="px-[var(--vs-space-4)] py-[var(--vs-space-10)] text-center">
                   <ShoppingBag
                     size={22}
-                    className="mx-auto text-gray-300"
+                    className="mx-auto text-[color:var(--vs-color-neutral-300)]"
                   />
 
-                  <p className="mt-3 text-xs font-medium text-gray-600">
+                  <p className="mt-[var(--vs-space-3)] text-xs font-medium text-[color:var(--vs-color-neutral-600)]">
                     Aucun article trouvé
                   </p>
                 </div>
               ) : (
-                <div className="divide-y divide-gray-100">
+                <div className="divide-y divide-[color:var(--vs-color-border-subtle)]">
                   {items.map((item) => {
                     const subtotal =
                       Number(item.unit_price) * item.quantity;
@@ -568,28 +568,28 @@ const OrderPage = () => {
                     return (
                       <div
                         key={item.id}
-                        className="flex min-w-0 flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-5"
+                        className="flex min-w-0 flex-col gap-[var(--vs-space-3)] px-[var(--vs-space-4)] py-[var(--vs-space-4)] sm:flex-row sm:items-center sm:px-[var(--vs-space-5)]"
                       >
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gray-100">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--vs-radius-xl)] bg-[color:var(--vs-color-neutral-100)]">
                           <Package
                             size={17}
-                            className="text-gray-500"
+                            className="text-[color:var(--vs-color-text-secondary)]"
                           />
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-semibold text-gray-900 sm:text-sm">
+                          <p className="truncate text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
                             {item.product_name}
                           </p>
 
                           {item.selected_variant && (
-                            <p className="mt-1 truncate text-[10px] text-gray-400">
+                            <p className="mt-[var(--vs-space-1)] truncate text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                               Variante :{" "}
                               {item.selected_variant}
                             </p>
                           )}
 
-                          <p className="mt-1 text-[10px] text-gray-400">
+                          <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                             {formatAmount(
                               item.unit_price,
                               order.currency
@@ -598,12 +598,12 @@ const OrderPage = () => {
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between gap-4 sm:block sm:text-right">
-                          <span className="text-[10px] text-gray-400 sm:hidden">
+                        <div className="flex items-center justify-between gap-[var(--vs-space-4)] sm:block sm:text-right">
+                          <span className="text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)] sm:hidden">
                             Sous-total
                           </span>
 
-                          <p className="font-mono text-xs font-semibold text-gray-900">
+                          <p className="font-mono text-xs font-semibold text-[color:var(--vs-color-text-primary)]">
                             {formatAmount(
                               subtotal,
                               order.currency
@@ -617,13 +617,13 @@ const OrderPage = () => {
               )}
 
               {/* Total */}
-              <div className="border-t border-gray-100 bg-gray-50/60 px-4 py-4 sm:px-5">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-xs font-medium text-gray-500">
+              <div className="border-t border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-subtle)]/60 px-[var(--vs-space-4)] py-[var(--vs-space-4)] sm:px-[var(--vs-space-5)]">
+                <div className="flex items-center justify-between gap-[var(--vs-space-4)]">
+                  <span className="text-xs font-medium text-[color:var(--vs-color-text-secondary)]">
                     Total
                   </span>
 
-                  <span className="font-mono text-sm font-semibold text-gray-900">
+                  <span className="font-mono text-sm font-semibold text-[color:var(--vs-color-text-primary)]">
                     {formatAmount(
                       order.total_amount,
                       order.currency
@@ -632,7 +632,7 @@ const OrderPage = () => {
                 </div>
 
                 {itemsTotal !== Number(order.total_amount) && (
-                  <p className="mt-2 text-[10px] text-gray-400">
+                  <p className="mt-[var(--vs-space-2)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                     Le total des articles est de{" "}
                     {formatAmount(
                       itemsTotal,
@@ -646,12 +646,12 @@ const OrderPage = () => {
 
             {/* Notes */}
             {order.notes && (
-              <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
-                <h2 className="text-xs font-semibold text-gray-900 sm:text-sm">
+              <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
+                <h2 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
                   Notes
                 </h2>
 
-                <p className="mt-3 whitespace-pre-wrap text-xs leading-5 text-gray-600">
+                <p className="mt-[var(--vs-space-3)] whitespace-pre-wrap text-xs leading-5 text-[color:var(--vs-color-neutral-600)]">
                   {order.notes}
                 </p>
               </section>
@@ -662,70 +662,70 @@ const OrderPage = () => {
           {/* RIGHT                                                          */}
           {/* ============================================================ */}
 
-          <div className="min-w-0 space-y-4">
+          <div className="min-w-0 space-y-[var(--vs-space-4)]">
             {/* Client */}
-            <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
-              <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-900 text-white">
+            <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
+              <div className="flex items-center gap-[var(--vs-space-2)]">
+                <div className="flex h-7 w-7 items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-neutral-900)] text-[color:var(--vs-color-neutral-0)]">
                   <User size={13} />
                 </div>
 
-                <h2 className="text-xs font-semibold text-gray-900 sm:text-sm">
+                <h2 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
                   Informations client
                 </h2>
               </div>
 
-              <div className="mt-5 space-y-4">
-                <div className="flex gap-3">
+              <div className="mt-[var(--vs-space-5)] space-y-[var(--vs-space-4)]">
+                <div className="flex gap-[var(--vs-space-3)]">
                   <User
                     size={15}
-                    className="mt-0.5 shrink-0 text-gray-400"
+                    className="mt-0.5 shrink-0 text-[color:var(--vs-color-text-muted)]"
                   />
 
                   <div className="min-w-0">
-                    <p className="text-[10px] text-gray-400">
+                    <p className="text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                       Client
                     </p>
 
-                    <p className="mt-1 truncate text-xs font-medium text-gray-900">
+                    <p className="mt-[var(--vs-space-1)] truncate text-xs font-medium text-[color:var(--vs-color-text-primary)]">
                       {order.customer_name}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex gap-[var(--vs-space-3)]">
                   <Phone
                     size={15}
-                    className="mt-0.5 shrink-0 text-gray-400"
+                    className="mt-0.5 shrink-0 text-[color:var(--vs-color-text-muted)]"
                   />
 
                   <div className="min-w-0">
-                    <p className="text-[10px] text-gray-400">
+                    <p className="text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                       Téléphone
                     </p>
 
-                    <p className="mt-1 truncate text-xs font-medium text-gray-900">
+                    <p className="mt-[var(--vs-space-1)] truncate text-xs font-medium text-[color:var(--vs-color-text-primary)]">
                       {order.customer_phone}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex gap-[var(--vs-space-3)]">
                   <MapPin
                     size={15}
-                    className="mt-0.5 shrink-0 text-gray-400"
+                    className="mt-0.5 shrink-0 text-[color:var(--vs-color-text-muted)]"
                   />
 
                   <div className="min-w-0">
-                    <p className="text-[10px] text-gray-400">
+                    <p className="text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                       Adresse
                     </p>
 
-                    <p className="mt-1 text-xs font-medium leading-5 text-gray-900">
+                    <p className="mt-[var(--vs-space-1)] text-xs font-medium leading-5 text-[color:var(--vs-color-text-primary)]">
                       {order.shipping_address}
                     </p>
 
-                    <p className="mt-1 text-[10px] text-gray-400">
+                    <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                       {order.city}
                     </p>
                   </div>
@@ -734,16 +734,16 @@ const OrderPage = () => {
             </section>
 
             {/* Statut commande */}
-            <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
-              <h2 className="text-xs font-semibold text-gray-900 sm:text-sm">
+            <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
+              <h2 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
                 Gestion de la commande
               </h2>
 
-              <p className="mt-1 text-[10px] text-gray-400">
+              <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                 Modifie le statut directement depuis cette page.
               </p>
 
-              <div className="relative mt-4">
+              <div className="relative mt-[var(--vs-space-4)]">
                 <button
                   type="button"
                   disabled={updatingOrder}
@@ -752,20 +752,20 @@ const OrderPage = () => {
                       (current) => !current
                     )
                   }
-                  className="flex min-h-10 w-full items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-3 text-xs font-medium text-gray-800 transition hover:bg-gray-50 disabled:opacity-60"
+                  className="flex min-h-10 w-full items-center justify-between gap-[var(--vs-space-3)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-3)] text-xs font-medium text-[color:var(--vs-color-neutral-800)] transition hover:bg-[color:var(--vs-color-surface-subtle)] disabled:opacity-60"
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-[var(--vs-space-2)]">
                     <span
                       className={`
-                        h-2 w-2 rounded-full
+                        h-2 w-2 rounded-[var(--vs-radius-full)]
                         ${
                           order.order_status ===
                           "cancelled"
-                            ? "bg-rose-500"
+                            ? "bg-[color:var(--vs-color-palette-rose-500)]"
                             : order.order_status ===
                                 "delivered"
-                              ? "bg-emerald-500"
-                              : "bg-amber-500"
+                              ? "bg-[color:var(--vs-color-palette-emerald-500)]"
+                              : "bg-[color:var(--vs-color-palette-amber-500)]"
                         }
                       `}
                     />
@@ -788,7 +788,7 @@ const OrderPage = () => {
                 </button>
 
                 {showOrderStatus && (
-                  <div className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-gray-200 bg-white p-1 shadow-lg">
+                  <div className="absolute z-20 mt-[var(--vs-space-2)] w-full overflow-hidden rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-1)] shadow-[var(--vs-shadow-utility-lg)]">
                     {(NEXT_ORDER_STATUSES[order.order_status] ?? []).map((status) => (
                       <button
                         key={status}
@@ -798,7 +798,7 @@ const OrderPage = () => {
                             status
                           )
                         }
-                        className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs text-gray-700 transition hover:bg-gray-50"
+                        className="flex w-full items-center justify-between rounded-[var(--vs-radius-lg)] px-[var(--vs-space-3)] py-[var(--vs-space-2-5)] text-left text-xs text-[color:var(--vs-color-neutral-700)] transition hover:bg-[color:var(--vs-color-surface-subtle)]"
                       >
                         {STATUS_LABELS[status]}
 
@@ -806,7 +806,7 @@ const OrderPage = () => {
                           status && (
                           <Check
                             size={14}
-                            className="text-gray-900"
+                            className="text-[color:var(--vs-color-text-primary)]"
                           />
                         )}
                       </button>
@@ -817,39 +817,39 @@ const OrderPage = () => {
             </section>
 
             {/* Paiement */}
-            <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
-              <h2 className="text-xs font-semibold text-gray-900 sm:text-sm">
+            <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
+              <h2 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
                 Paiement
               </h2>
 
-              <div className="mt-4">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-[10px] text-gray-400">
+              <div className="mt-[var(--vs-space-4)]">
+                <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
+                  <span className="text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                     Méthode
                   </span>
 
-                  <span className="text-xs font-medium text-gray-900">
+                  <span className="text-xs font-medium text-[color:var(--vs-color-text-primary)]">
                     {order.payment_method}
                   </span>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-3">
-                  <span className="text-[10px] text-gray-400">
+                <div className="mt-[var(--vs-space-3)] flex items-center justify-between gap-[var(--vs-space-3)]">
+                  <span className="text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
                     Statut
                   </span>
 
                   <span
                     className={`
-                      rounded-full
+                      rounded-[var(--vs-radius-full)]
                       border
-                      px-2 py-1
-                      text-[10px]
+                      px-[var(--vs-space-2)] py-[var(--vs-space-1)]
+                      text-[length:var(--vs-font-size-10)]
                       font-medium
                       ${
                         PAYMENT_STYLES[
                           order.payment_status
                         ] ??
-                        "border-gray-200 bg-gray-50 text-gray-600"
+                        "border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-subtle)] text-[color:var(--vs-color-neutral-600)]"
                       }
                     `}
                   >

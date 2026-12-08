@@ -88,6 +88,15 @@ export interface ProductFormData {
   optionValues: string[];
 }
 
+interface ProductsNewProps {
+  presentation?: "page" | "modal";
+  onCreated?: () => void;
+  onFormStateChange?: (state: {
+    isDirty: boolean;
+    isSubmitting: boolean;
+  }) => void;
+}
+
 /* =========================================================
    CONSTANTS
 ========================================================= */
@@ -123,10 +132,16 @@ const INITIAL_FORM: ProductFormData = {
    COMPONENT
 ========================================================= */
 
-const ProductsNew = () => {
+const ProductsNew = ({
+  presentation = "page",
+  onCreated,
+  onFormStateChange,
+}: ProductsNewProps) => {
   const navigate = useNavigate();
-  const { productId } = useParams<{ productId: string }>();
+  const routeParams = useParams<{ productId: string }>();
+  const productId = presentation === "modal" ? undefined : routeParams.productId;
   const isEditing = Boolean(productId);
+  const isModalPresentation = presentation === "modal";
 
   /* =======================================================
      REFS
@@ -265,6 +280,18 @@ const ProductsNew = () => {
     useState<ProductFormData>(
       INITIAL_FORM,
     );
+  const isDirty =
+    JSON.stringify(form) !== JSON.stringify(INITIAL_FORM) ||
+    images.length > 0 ||
+    digitalFile !== null ||
+    removeExistingDigitalFile;
+
+  useEffect(() => {
+    onFormStateChange?.({
+      isDirty,
+      isSubmitting: isCreating,
+    });
+  }, [isCreating, isDirty, onFormStateChange]);
 
   /* =======================================================
      KEEP IMAGE REF UPDATED
@@ -491,6 +518,10 @@ const ProductsNew = () => {
       return;
     }
 
+    onFormStateChange?.({
+      isDirty,
+      isSubmitting: true,
+    });
     setIsCreating(true);
 
     setErrors((current) => {
@@ -599,9 +630,11 @@ const ProductsNew = () => {
 
       setShowReview(false);
 
-      navigate(
-        "/dashboard/marketplace",
-      );
+      if (onCreated) {
+        onCreated();
+      } else {
+        navigate("/dashboard/marketplace");
+      }
     } catch (error) {
       console.error(
         "Save product failed:",
@@ -621,6 +654,10 @@ const ProductsNew = () => {
       setShowReview(false);
     } finally {
       setIsCreating(false);
+      onFormStateChange?.({
+        isDirty,
+        isSubmitting: false,
+      });
     }
   };
 
@@ -699,13 +736,13 @@ const ProductsNew = () => {
 
   if (loadError) {
     return (
-      <section className="mx-auto max-w-xl p-6" role="alert">
-        <h1 className="text-sm font-semibold text-gray-900">Produit indisponible</h1>
-        <p className="mt-2 text-xs text-gray-600">{loadError}</p>
+      <section className="mx-auto max-w-xl p-[var(--vs-space-6)]" role="alert">
+        <h1 className="text-sm font-semibold text-[color:var(--vs-color-text-primary)]">Produit indisponible</h1>
+        <p className="mt-[var(--vs-space-2)] text-xs text-[color:var(--vs-color-neutral-600)]">{loadError}</p>
         <Button
           variant="secondary"
           onClick={() => navigate("/dashboard/marketplace")}
-          className="mt-4!"
+          className="mt-[var(--vs-space-4)]!"
         >
           Retour au catalogue
         </Button>
@@ -720,17 +757,23 @@ const ProductsNew = () => {
   return (
     <>
       <div
-        className="
+        className={isModalPresentation ? `
+          w-full!
+          px-[var(--vs-space-3)]!
+          py-[var(--vs-space-3)]!
+          sm:px-[var(--vs-space-5)]!
+          sm:py-[var(--vs-space-5)]!
+        ` : `
           min-h-screen!
           w-full!
-          bg-[#fafafa]!
-          px-3!
-          py-3!
-          sm:px-4!
-          sm:py-5!
-          lg:px-6!
-          lg:py-6!
-        "
+          bg-[color:var(--vs-color-surface-canvas)]!
+          px-[var(--vs-space-3)]!
+          py-[var(--vs-space-3)]!
+          sm:px-[var(--vs-space-4)]!
+          sm:py-[var(--vs-space-5)]!
+          lg:px-[var(--vs-space-6)]!
+          lg:py-[var(--vs-space-6)]!
+        `}
       >
         <form
           ref={formRef}
@@ -744,6 +787,7 @@ const ProductsNew = () => {
           <ProductHeader
             status={form.status}
             isEditing={isEditing}
+            showCancelLink={!isModalPresentation}
           />
 
           {/* =================================================
@@ -753,21 +797,21 @@ const ProductsNew = () => {
           {errors.submit && (
             <div
               className="
-                mt-4!
+                mt-[var(--vs-space-4)]!
                 flex!
                 min-w-0!
                 items-start!
-                gap-2.5!
-                rounded-xl!
+                gap-[var(--vs-space-2-5)]!
+                rounded-[var(--vs-radius-xl)]!
                 border!
-                border-red-200!
-                bg-red-50!
-                px-3.5!
-                py-3!
-                text-[11px]!
+                border-[color:var(--vs-color-status-error-border)]!
+                bg-[color:var(--vs-color-status-error-surface)]!
+                px-[var(--vs-space-3-5)]!
+                py-[var(--vs-space-3)]!
+                text-[length:var(--vs-font-size-11)]!
                 font-semibold!
-                text-red-600!
-                sm:px-4!
+                text-[color:var(--vs-color-danger-600)]!
+                sm:px-[var(--vs-space-4)]!
               "
             >
               <AlertCircle
@@ -784,7 +828,7 @@ const ProductsNew = () => {
                 <button
                   type="button"
                   onClick={() => navigate("/dashboard/store")}
-                  className="inline-flex! shrink-0! items-center! gap-1.5! rounded-lg! border! border-red-300! bg-white! px-3! py-2! text-[11px]! font-semibold! text-red-700! hover:bg-red-100!"
+                  className="inline-flex! shrink-0! items-center! gap-[var(--vs-space-1-5)]! rounded-[var(--vs-radius-lg)]! border! border-[color:var(--vs-color-palette-red-300)]! bg-[color:var(--vs-color-surface-card)]! px-[var(--vs-space-3)]! py-[var(--vs-space-2)]! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-status-error-text)]! hover:bg-[color:var(--vs-color-danger-100)]!"
                 >
                   <Store size={14} />
                   Create store
@@ -799,15 +843,15 @@ const ProductsNew = () => {
 
           <div
             className="
-              mt-4!
+              mt-[var(--vs-space-4)]!
               grid!
               min-w-0!
               grid-cols-1!
-              gap-4!
-              sm:mt-5!
+              gap-[var(--vs-space-4)]!
+              sm:mt-[var(--vs-space-5)]!
               lg:grid-cols-[minmax(0,1fr)_320px]!
               xl:grid-cols-[minmax(0,1fr)_350px]!
-              lg:gap-5!
+              lg:gap-[var(--vs-space-5)]!
             "
           >
             {/* =================================================
@@ -817,7 +861,7 @@ const ProductsNew = () => {
             <div
               className="
                 min-w-0!
-                space-y-4!
+                space-y-[var(--vs-space-4)]!
               "
             >
               {/* PRODUCT DETAILS */}
@@ -926,7 +970,7 @@ const ProductsNew = () => {
             <aside
               className="
                 min-w-0!
-                space-y-4!
+                space-y-[var(--vs-space-4)]!
                 lg:sticky!
                 lg:top-4!
                 lg:self-start!
@@ -1016,30 +1060,30 @@ const ProductsNewSkeleton =
         className="
           min-h-screen!
           w-full!
-          bg-[#fafafa]!
-          px-3!
-          py-3!
-          sm:px-4!
-          sm:py-5!
-          lg:px-6!
-          lg:py-6!
+          bg-[color:var(--vs-color-surface-canvas)]!
+          px-[var(--vs-space-3)]!
+          py-[var(--vs-space-3)]!
+          sm:px-[var(--vs-space-4)]!
+          sm:py-[var(--vs-space-5)]!
+          lg:px-[var(--vs-space-6)]!
+          lg:py-[var(--vs-space-6)]!
         "
       >
         {/* HEADER */}
 
-        <div className="flex! min-w-0! items-center! justify-between! gap-3!">
-          <div className="flex! min-w-0! items-center! gap-3!">
-            <div className="skeleton! h-8! w-8! shrink-0! rounded-lg!" />
+        <div className="flex! min-w-0! items-center! justify-between! gap-[var(--vs-space-3)]!">
+          <div className="flex! min-w-0! items-center! gap-[var(--vs-space-3)]!">
+            <div className="skeleton! h-8! w-8! shrink-0! rounded-[var(--vs-radius-lg)]!" />
 
             <div className="min-w-0!">
-              <div className="skeleton! h-3! w-24! rounded-md!" />
-              <div className="skeleton! mt-1.5! h-5! w-36! rounded-md!" />
+              <div className="skeleton! h-3! w-24! rounded-[var(--vs-radius-md)]!" />
+              <div className="skeleton! mt-[var(--vs-space-1-5)]! h-5! w-36! rounded-[var(--vs-radius-md)]!" />
             </div>
           </div>
 
-          <div className="flex! shrink-0! gap-2!">
-            <div className="skeleton! h-9! w-20! rounded-lg!" />
-            <div className="skeleton! h-9! w-24! rounded-lg!" />
+          <div className="flex! shrink-0! gap-[var(--vs-space-2)]!">
+            <div className="skeleton! h-9! w-20! rounded-[var(--vs-radius-lg)]!" />
+            <div className="skeleton! h-9! w-24! rounded-[var(--vs-radius-lg)]!" />
           </div>
         </div>
 
@@ -1047,18 +1091,18 @@ const ProductsNewSkeleton =
 
         <div
           className="
-            mt-5!
+            mt-[var(--vs-space-5)]!
             grid!
             grid-cols-1!
-            gap-4!
+            gap-[var(--vs-space-4)]!
             lg:grid-cols-[minmax(0,1fr)_320px]!
             xl:grid-cols-[minmax(0,1fr)_350px]!
-            lg:gap-5!
+            lg:gap-[var(--vs-space-5)]!
           "
         >
           {/* LEFT */}
 
-          <div className="min-w-0! space-y-4!">
+          <div className="min-w-0! space-y-[var(--vs-space-4)]!">
             <PageSkeletonCard
               titleWidth="w-28!"
               descriptionWidth="w-64!"
@@ -1083,75 +1127,75 @@ const ProductsNewSkeleton =
               rows={3}
             />
 
-            <div className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
-              <div className="flex! items-start! gap-3!">
-                <div className="skeleton! h-9! w-9! shrink-0! rounded-xl!" />
+            <div className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
+              <div className="flex! items-start! gap-[var(--vs-space-3)]!">
+                <div className="skeleton! h-9! w-9! shrink-0! rounded-[var(--vs-radius-xl)]!" />
 
                 <div className="min-w-0! flex-1!">
-                  <div className="skeleton! h-4! w-28! rounded-md!" />
-                  <div className="skeleton! mt-1.5! h-3! w-64! max-w-full! rounded-md!" />
+                  <div className="skeleton! h-4! w-28! rounded-[var(--vs-radius-md)]!" />
+                  <div className="skeleton! mt-[var(--vs-space-1-5)]! h-3! w-64! max-w-full! rounded-[var(--vs-radius-md)]!" />
                 </div>
               </div>
 
-              <div className="skeleton! mt-4! h-40! w-full! rounded-2xl!" />
+              <div className="skeleton! mt-[var(--vs-space-4)]! h-40! w-full! rounded-[var(--vs-radius-2xl)]!" />
             </div>
           </div>
 
           {/* RIGHT */}
 
-          <div className="min-w-0! space-y-4!">
-            <div className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
+          <div className="min-w-0! space-y-[var(--vs-space-4)]!">
+            <div className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
               <div className="flex! items-start! justify-between!">
                 <div>
-                  <div className="skeleton! h-3! w-20! rounded-md!" />
-                  <div className="skeleton! mt-1.5! h-4! w-32! rounded-md!" />
+                  <div className="skeleton! h-3! w-20! rounded-[var(--vs-radius-md)]!" />
+                  <div className="skeleton! mt-[var(--vs-space-1-5)]! h-4! w-32! rounded-[var(--vs-radius-md)]!" />
                 </div>
 
-                <div className="skeleton! h-6! w-14! rounded-full!" />
+                <div className="skeleton! h-6! w-14! rounded-[var(--vs-radius-full)]!" />
               </div>
 
-              <div className="skeleton! mt-4! h-20! w-full! rounded-2xl!" />
+              <div className="skeleton! mt-[var(--vs-space-4)]! h-20! w-full! rounded-[var(--vs-radius-2xl)]!" />
 
-              <div className="mt-4! space-y-4!">
+              <div className="mt-[var(--vs-space-4)]! space-y-[var(--vs-space-4)]!">
                 <div className="flex! justify-between!">
-                  <div className="skeleton! h-3! w-16! rounded-md!" />
-                  <div className="skeleton! h-3! w-24! rounded-md!" />
+                  <div className="skeleton! h-3! w-16! rounded-[var(--vs-radius-md)]!" />
+                  <div className="skeleton! h-3! w-24! rounded-[var(--vs-radius-md)]!" />
                 </div>
 
                 <div className="flex! justify-between!">
-                  <div className="skeleton! h-3! w-20! rounded-md!" />
-                  <div className="skeleton! h-3! w-20! rounded-md!" />
+                  <div className="skeleton! h-3! w-20! rounded-[var(--vs-radius-md)]!" />
+                  <div className="skeleton! h-3! w-20! rounded-[var(--vs-radius-md)]!" />
                 </div>
 
                 <div className="flex! justify-between!">
-                  <div className="skeleton! h-3! w-16! rounded-md!" />
-                  <div className="skeleton! h-3! w-14! rounded-md!" />
+                  <div className="skeleton! h-3! w-16! rounded-[var(--vs-radius-md)]!" />
+                  <div className="skeleton! h-3! w-14! rounded-[var(--vs-radius-md)]!" />
                 </div>
               </div>
 
-              <div className="mt-4! border-t! border-gray-100! pt-4!">
+              <div className="mt-[var(--vs-space-4)]! border-t! border-[color:var(--vs-color-border-subtle)]! pt-[var(--vs-space-4)]!">
                 <div className="flex! justify-between!">
-                  <div className="skeleton! h-3! w-20! rounded-md!" />
-                  <div className="skeleton! h-3! w-8! rounded-md!" />
+                  <div className="skeleton! h-3! w-20! rounded-[var(--vs-radius-md)]!" />
+                  <div className="skeleton! h-3! w-8! rounded-[var(--vs-radius-md)]!" />
                 </div>
 
-                <div className="skeleton! mt-2.5! h-1.5! w-full! rounded-full!" />
-              </div>
-            </div>
-
-            <div className="rounded-2xl! border! border-gray-200! bg-white! p-4!">
-              <div className="skeleton! h-4! w-24! rounded-md!" />
-              <div className="skeleton! mt-1.5! h-3! w-48! rounded-md!" />
-
-              <div className="mt-4! space-y-2!">
-                <div className="skeleton! h-14! w-full! rounded-xl!" />
-                <div className="skeleton! h-14! w-full! rounded-xl!" />
+                <div className="skeleton! mt-[var(--vs-space-2-5)]! h-1.5! w-full! rounded-[var(--vs-radius-full)]!" />
               </div>
             </div>
 
-            <div className="rounded-2xl! border! border-gray-200! bg-white! p-4!">
-              <div className="skeleton! h-11! w-full! rounded-lg!" />
-              <div className="skeleton! mt-2! h-10! w-full! rounded-lg!" />
+            <div className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]!">
+              <div className="skeleton! h-4! w-24! rounded-[var(--vs-radius-md)]!" />
+              <div className="skeleton! mt-[var(--vs-space-1-5)]! h-3! w-48! rounded-[var(--vs-radius-md)]!" />
+
+              <div className="mt-[var(--vs-space-4)]! space-y-[var(--vs-space-2)]!">
+                <div className="skeleton! h-14! w-full! rounded-[var(--vs-radius-xl)]!" />
+                <div className="skeleton! h-14! w-full! rounded-[var(--vs-radius-xl)]!" />
+              </div>
+            </div>
+
+            <div className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]!">
+              <div className="skeleton! h-11! w-full! rounded-[var(--vs-radius-lg)]!" />
+              <div className="skeleton! mt-[var(--vs-space-2)]! h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
             </div>
           </div>
         </div>
@@ -1173,22 +1217,22 @@ const PageSkeletonCard = ({
   rows: number;
 }) => {
   return (
-    <section className="rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
-      <div className="flex! items-start! gap-3!">
-        <div className="skeleton! h-9! w-9! shrink-0! rounded-xl!" />
+    <section className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
+      <div className="flex! items-start! gap-[var(--vs-space-3)]!">
+        <div className="skeleton! h-9! w-9! shrink-0! rounded-[var(--vs-radius-xl)]!" />
 
         <div className="min-w-0! flex-1!">
           <div
-            className={`skeleton! h-4! ${titleWidth} rounded-md!`}
+            className={`skeleton! h-4! ${titleWidth} rounded-[var(--vs-radius-md)]!`}
           />
 
           <div
-            className={`skeleton! mt-1.5! h-3! ${descriptionWidth} max-w-full! rounded-md!`}
+            className={`skeleton! mt-[var(--vs-space-1-5)]! h-3! ${descriptionWidth} max-w-full! rounded-[var(--vs-radius-md)]!`}
           />
         </div>
       </div>
 
-      <div className="mt-4! grid! grid-cols-1! gap-3! sm:grid-cols-2!">
+      <div className="mt-[var(--vs-space-4)]! grid! grid-cols-1! gap-[var(--vs-space-3)]! sm:grid-cols-2!">
         {Array.from({
           length: rows,
         }).map((_, index) => (
@@ -1201,8 +1245,8 @@ const PageSkeletonCard = ({
                 : ""
             }
           >
-            <div className="skeleton! mb-1.5! h-3! w-20! rounded-md!" />
-            <div className="skeleton! h-10! w-full! rounded-lg!" />
+            <div className="skeleton! mb-[var(--vs-space-1-5)]! h-3! w-20! rounded-[var(--vs-radius-md)]!" />
+            <div className="skeleton! h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
           </div>
         ))}
       </div>

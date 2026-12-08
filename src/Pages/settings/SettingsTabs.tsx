@@ -34,9 +34,9 @@ const SettingsTabs = ({
   onChange,
 }: SettingsTabsProps) => {
   return (
-    <div className="w-full! overflow-x-auto! mb-3 border-b! border-gray-200!">
+    <div className="w-full! overflow-x-auto! mb-[var(--vs-space-3)] border-b! border-[color:var(--vs-color-border-default)]!">
       <nav
-        className="flex! min-w-max! items-center! gap-5! sm:gap-6!"
+        className="flex! min-w-max! items-center! gap-[var(--vs-spacing-tab-gap)]!"
         aria-label="Navigation des paramètres"
       >
         {tabs.map((tab) => {
@@ -51,20 +51,20 @@ const SettingsTabs = ({
               className={`
                 relative!
                 inline-flex!
-                h-11!
+                h-[var(--vs-control-height-large)]!
                 shrink-0!
                 items-center!
-                gap-1.5!
+                gap-[var(--vs-space-1-5)]!
                 border-b-2!
-                text-[11px]!
+                text-[length:var(--vs-font-size-11)]!
                 font-semibold!
                 transition-colors!
                 duration-150!
                 sm:text-xs!
                 ${
                   active
-                    ? "border-blue-600! text-blue-600!"
-                    : "border-transparent! text-gray-500! hover:text-gray-900!"
+                    ? "border-[color:var(--vs-color-primary-600)]! text-[color:var(--vs-color-action-link-text)]!"
+                    : "border-transparent! text-[color:var(--vs-color-text-secondary)]! hover:text-[color:var(--vs-color-text-primary)]!"
                 }
               `}
             >

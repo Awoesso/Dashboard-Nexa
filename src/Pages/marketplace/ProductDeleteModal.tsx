@@ -64,10 +64,10 @@ const ProductDeleteModal = ({
         flex!
         items-center!
         justify-center!
-        bg-black/35!
-        px-3!
-        py-6!
-        backdrop-blur-[2px]!
+        bg-[color:var(--vs-color-palette-black)]/35!
+        px-[var(--vs-space-3)]!
+        py-[var(--vs-space-6)]!
+        backdrop-blur-[var(--vs-blur-subtle)]!
       "
       role="dialog"
       aria-modal="true"
@@ -96,31 +96,31 @@ const ProductDeleteModal = ({
           w-full!
           max-w-md!
           overflow-hidden!
-          rounded-2xl!
+          rounded-[var(--vs-radius-2xl)]!
           border!
-          border-gray-200!
-          bg-white!
-          shadow-xl!
+          border-[color:var(--vs-color-border-default)]!
+          bg-[color:var(--vs-color-surface-card)]!
+          shadow-[var(--vs-shadow-utility-xl)]!
         "
       >
         {/* =================================================
             HEADER
         ================================================= */}
 
-        <div className="flex! items-start! justify-between! gap-3! p-4! sm:p-5!">
-          <div className="flex! min-w-0! items-start! gap-3!">
+        <div className="flex! items-start! justify-between! gap-[var(--vs-space-3)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
+          <div className="flex! min-w-0! items-start! gap-[var(--vs-space-3)]!">
            
             <div className="min-w-0!">
               <h2
                 id="delete-product-title"
-                className="text-[14px]! font-semibold! tracking-tight! text-gray-900! sm:text-[15px]!"
+                className="text-[length:var(--vs-font-size-14)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]! sm:text-[length:var(--vs-font-size-15)]!"
               >
                 Supprimer le produit
               </h2>
 
               <p
                 id="delete-product-description"
-                className="mt-1! text-[10px]! font-medium! leading-relaxed! text-gray-500! sm:text-[11px]!"
+                className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!"
               >
                 Cette action est irréversible.
               </p>
@@ -141,12 +141,12 @@ const ProductDeleteModal = ({
               shrink-0!
               items-center!
               justify-center!
-              rounded-lg!
-              text-gray-400!
+              rounded-[var(--vs-radius-lg)]!
+              text-[color:var(--vs-color-text-muted)]!
               transition!
               duration-150!
-              hover:bg-gray-100!
-              hover:text-gray-700!
+              hover:bg-[color:var(--vs-color-neutral-100)]!
+              hover:text-[color:var(--vs-color-neutral-700)]!
               disabled:cursor-not-allowed!
               disabled:opacity-40!
             "
@@ -162,24 +162,24 @@ const ProductDeleteModal = ({
             CONTENT
         ================================================= */}
 
-        <div className="px-4! pb-4! sm:px-5!">
+        <div className="px-[var(--vs-space-4)]! pb-[var(--vs-space-4)]! sm:px-[var(--vs-space-5)]!">
           <div
             className="
-              rounded-xl!
+              rounded-[var(--vs-radius-xl)]!
              
              
-              p-3!
+              p-[var(--vs-space-3)]!
             "
           >
-            <div className="flex! items-start! gap-2.5!">
+            <div className="flex! items-start! gap-[var(--vs-space-2-5)]!">
             
 
               <div className="min-w-0!">
-                <p className="truncate! text-[11px]! font-semibold! text-gray-900!">
+                <p className="truncate! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]!">
                   {productName}
                 </p>
 
-                <p className="mt-1! text-[11px]! font-medium! leading-relaxed! text-gray-500!">
+                <p className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-11)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]!">
                   Ce produit sera retiré de votre catalogue.
                 </p>
               </div>
@@ -195,13 +195,13 @@ const ProductDeleteModal = ({
           className="
             flex!
             flex-col-reverse!
-            gap-2!
+            gap-[var(--vs-space-2)]!
             border-t!
-            border-gray-200!
-            p-4!
+            border-[color:var(--vs-color-border-default)]!
+            p-[var(--vs-space-4)]!
             sm:flex-row!
             sm:justify-end!
-            sm:p-5!
+            sm:p-[var(--vs-space-5)]!
           "
         >
           <Button

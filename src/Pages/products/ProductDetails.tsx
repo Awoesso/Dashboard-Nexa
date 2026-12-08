@@ -28,56 +28,56 @@ const ProductDetailsSkeleton = () => {
     <section
       className="
         overflow-hidden!
-        rounded-2xl!
+        rounded-[var(--vs-radius-2xl)]!
         app-form-squircle
         border!
-        border-gray-200!
-        bg-white!
+        border-[color:var(--vs-color-border-default)]!
+        bg-[color:var(--vs-color-surface-card)]!
       "
     >
       <div
         className="
           border-b!
-          border-gray-100!
-          px-4!
-          py-3.5!
-          sm:px-5!
+          border-[color:var(--vs-color-border-subtle)]!
+          px-[var(--vs-space-4)]!
+          py-[var(--vs-space-3-5)]!
+          sm:px-[var(--vs-space-5)]!
         "
       >
-        <div className="skeleton h-4! w-28! rounded-md!" />
-        <div className="skeleton mt-1.5! h-2.5! w-48! max-w-full! rounded-md!" />
+        <div className="skeleton h-4! w-28! rounded-[var(--vs-radius-md)]!" />
+        <div className="skeleton mt-[var(--vs-space-1-5)]! h-2.5! w-48! max-w-full! rounded-[var(--vs-radius-md)]!" />
       </div>
 
-      <div className="space-y-5! p-4! sm:p-5!">
+      <div className="space-y-[var(--vs-space-5)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
         <div>
-          <div className="skeleton mb-2! h-2.5! w-20!" />
+          <div className="skeleton mb-[var(--vs-space-2)]! h-2.5! w-20!" />
 
-          <div className="grid! grid-cols-2! gap-2.5!">
-            <div className="skeleton h-16! rounded-xl!" />
-            <div className="skeleton h-16! rounded-xl!" />
+          <div className="grid! grid-cols-2! gap-[var(--vs-space-2-5)]!">
+            <div className="skeleton h-16! rounded-[var(--vs-radius-xl)]!" />
+            <div className="skeleton h-16! rounded-[var(--vs-radius-xl)]!" />
           </div>
         </div>
 
-        <div className="grid! gap-4! sm:grid-cols-2!">
+        <div className="grid! gap-[var(--vs-space-4)]! sm:grid-cols-2!">
           <div>
-            <div className="skeleton mb-2! h-2.5! w-24!" />
-            <div className="skeleton h-10! rounded-lg!" />
+            <div className="skeleton mb-[var(--vs-space-2)]! h-2.5! w-24!" />
+            <div className="skeleton h-10! rounded-[var(--vs-radius-lg)]!" />
           </div>
 
           <div>
-            <div className="skeleton mb-2! h-2.5! w-20!" />
-            <div className="skeleton h-10! rounded-lg!" />
+            <div className="skeleton mb-[var(--vs-space-2)]! h-2.5! w-20!" />
+            <div className="skeleton h-10! rounded-[var(--vs-radius-lg)]!" />
           </div>
         </div>
 
         <div>
-          <div className="skeleton mb-2! h-2.5! w-16!" />
-          <div className="skeleton h-10! rounded-lg!" />
+          <div className="skeleton mb-[var(--vs-space-2)]! h-2.5! w-16!" />
+          <div className="skeleton h-10! rounded-[var(--vs-radius-lg)]!" />
         </div>
 
         <div>
-          <div className="skeleton mb-2! h-2.5! w-24!" />
-          <div className="skeleton h-28! rounded-xl!" />
+          <div className="skeleton mb-[var(--vs-space-2)]! h-2.5! w-24!" />
+          <div className="skeleton h-28! rounded-[var(--vs-radius-xl)]!" />
         </div>
       </div>
     </section>
@@ -98,11 +98,11 @@ const ProductDetails = ({
     <section
       className="
         overflow-hidden!
-        rounded-2xl!
+        rounded-[var(--vs-radius-2xl)]!
         app-form-squircle
         border!
-        border-gray-200!
-        bg-white!
+        border-[color:var(--vs-color-border-default)]!
+        bg-[color:var(--vs-color-surface-card)]!
       "
     >
       {/* HEADER */}
@@ -110,19 +110,19 @@ const ProductDetails = ({
     
       {/* CONTENT */}
 
-      <div className="space-y-5! p-4! sm:p-5!">
+      <div className="space-y-[var(--vs-space-5)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
         {/* PRODUCT TYPE */}
 
         <div>
-          <div className="mb-2! flex! items-center! gap-1.5!">
+          <div className="mb-[var(--vs-space-2)]! flex! items-center! gap-[var(--vs-space-1-5)]!">
          
 
-            <label className="text-[11px]! font-semibold! text-gray-700!">
+            <label className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-700)]!">
               Type de produit
             </label>
           </div>
 
-          <div className="grid! grid-cols-2! gap-2.5!">
+          <div className="grid! grid-cols-2! gap-[var(--vs-space-2-5)]!">
             <TypeOption
               active={form.productType === "physical"}
               icon={<Box size={15} strokeWidth={1.8} />}
@@ -158,7 +158,7 @@ const ProductDetails = ({
 
         {/* NAME + CATEGORY */}
 
-        <div className="grid! min-w-0! gap-4! sm:grid-cols-2!">
+        <div className="grid! min-w-0! gap-[var(--vs-space-4)]! sm:grid-cols-2!">
           <Field
             id="product-name"
             label="Nom du produit"
@@ -174,11 +174,11 @@ const ProductDetails = ({
             <label
               htmlFor="product-category"
               className="
-                mb-1.5!
+                mb-[var(--vs-space-1-5)]!
                 block!
-                text-[11px]!
+                text-[length:var(--vs-font-size-11)]!
                 font-semibold!
-                text-gray-700!
+                text-[color:var(--vs-color-neutral-700)]!
               "
             >
               Catégorie
@@ -248,7 +248,7 @@ const ProductDetails = ({
                   right-3!
                   top-1/2!
                   -translate-y-1/2!
-                  text-gray-400!
+                  text-[color:var(--vs-color-text-muted)]!
                 "
               />
             </div>
@@ -268,7 +268,7 @@ const ProductDetails = ({
           label={
             <>
               Marque{" "}
-              <span className="font-medium! text-gray-400!">
+              <span className="font-medium! text-[color:var(--vs-color-text-muted)]!">
                 (Facultatif)
               </span>
             </>
@@ -283,16 +283,16 @@ const ProductDetails = ({
         {/* DESCRIPTION */}
 
         <div className="min-w-0!">
-          <div className="mb-1.5! flex! items-center! justify-between! gap-3!">
-            <div className="flex! items-center! gap-1.5!">
+          <div className="mb-[var(--vs-space-1-5)]! flex! items-center! justify-between! gap-[var(--vs-space-3)]!">
+            <div className="flex! items-center! gap-[var(--vs-space-1-5)]!">
              
 
               <label
                 htmlFor="product-description"
                 className="
-                  text-[11px]!
+                  text-[length:var(--vs-font-size-11)]!
                   font-semibold!
-                  text-gray-700!
+                  text-[color:var(--vs-color-neutral-700)]!
                 "
               >
                 Description
@@ -302,10 +302,10 @@ const ProductDetails = ({
             <span
               className="
                 shrink-0!
-                text-[9px]!
+                text-[length:var(--vs-font-size-9)]!
                 font-medium!
                 tabular-nums!
-                text-gray-400!
+                text-[color:var(--vs-color-text-muted)]!
               "
             >
               {form.description.length}/1000
@@ -359,11 +359,11 @@ const Field = ({
       <label
         htmlFor={id}
         className="
-          mb-1.5!
+          mb-[var(--vs-space-1-5)]!
           block!
-          text-[11px]!
+          text-[length:var(--vs-font-size-11)]!
           font-semibold!
-          text-gray-700!
+          text-[color:var(--vs-color-neutral-700)]!
         "
       >
         {label}
@@ -413,19 +413,19 @@ const TypeOption = ({
         flex!
         min-w-0!
         items-center!
-        gap-2.5!
-        rounded-xl!
+        gap-[var(--vs-space-2-5)]!
+        rounded-[var(--vs-radius-xl)]!
         border!
-        px-3!
-        py-3!
+        px-[var(--vs-space-3)]!
+        py-[var(--vs-space-3)]!
         text-left!
         transition-all!
         duration-150!
         active:scale-[0.995]!
         ${
           active
-            ? "border-blue-500! bg-blue-50/40!"
-            : "border-gray-200! bg-[#fafafa]! hover:border-gray-300! hover:bg-white!"
+            ? "border-[color:var(--vs-color-primary-500)]! bg-[color:var(--vs-color-state-selected-surface)]/40!"
+            : "border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! hover:border-[color:var(--vs-color-border-strong)]! hover:bg-[color:var(--vs-color-surface-card)]!"
         }
       `}
     >
@@ -437,12 +437,12 @@ const TypeOption = ({
           shrink-0!
           items-center!
           justify-center!
-          rounded-lg!
+          rounded-[var(--vs-radius-lg)]!
           border!
           ${
             active
-              ? "border-blue-200! bg-white! text-blue-600!"
-              : "border-gray-200! bg-white! text-gray-500!"
+              ? "border-[color:var(--vs-color-status-info-border)]! bg-[color:var(--vs-color-surface-card)]! text-[color:var(--vs-color-action-link-text)]!"
+              : "border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! text-[color:var(--vs-color-text-secondary)]!"
           }
         `}
       >
@@ -453,12 +453,12 @@ const TypeOption = ({
         <span
           className={`
             block!
-            text-[11px]!
+            text-[length:var(--vs-font-size-11)]!
             font-semibold!
             ${
               active
-                ? "text-gray-900!"
-                : "text-gray-800!"
+                ? "text-[color:var(--vs-color-text-primary)]!"
+                : "text-[color:var(--vs-color-neutral-800)]!"
             }
           `}
         >
@@ -470,9 +470,9 @@ const TypeOption = ({
             mt-0.5!
             block!
             truncate!
-            text-[9px]!
+            text-[length:var(--vs-font-size-9)]!
             font-medium!
-            text-gray-500!
+            text-[color:var(--vs-color-text-secondary)]!
           "
         >
           {description}
@@ -490,7 +490,7 @@ const ErrorText = ({
   children: React.ReactNode;
 }) => {
   return (
-    <p id={id} className="mt-1.5! text-[9px]! font-medium! text-red-500!">
+    <p id={id} className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-danger-500)]!">
       {children}
     </p>
   );

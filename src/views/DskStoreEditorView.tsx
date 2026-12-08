@@ -16,7 +16,7 @@ interface DskStoreEditorViewProps {
  */
 export const DskStoreEditorView: FC<DskStoreEditorViewProps> = ({ slug }) => {
   return (
-    <div className="w-full min-h-screen bg-slate-100">
+    <div className="w-full min-h-screen bg-[color:var(--vs-color-neutral-100)]">
       <StoreResolver slug={slug}>
         <StoreEditorPage slug={slug} />
       </StoreResolver>

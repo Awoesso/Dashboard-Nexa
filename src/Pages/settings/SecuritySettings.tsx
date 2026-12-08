@@ -72,16 +72,16 @@ const SecuritySettings = () => {
             HEADER
         =================================================== */}
 
-        <div className="mb-6!">
-          <div className="flex! items-center! gap-2!">
+        <div className="mb-[var(--vs-space-6)]!">
+          <div className="flex! items-center! gap-[var(--vs-space-2)]!">
            
 
-            <h2 className="app-section-title text-gray-900!">
+            <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]!">
               Sécurité
             </h2>
           </div>
 
-          <p className="mt-1! max-w-xl! text-[10px]! leading-5! text-gray-500! sm:text-[11px]!">
+          <p className="mt-[var(--vs-space-1)]! max-w-xl! text-[length:var(--vs-font-size-10)]! leading-5! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
             Gérez l’accès à votre compte et la session
             active.
           </p>
@@ -91,14 +91,14 @@ const SecuritySettings = () => {
             SETTINGS
         =================================================== */}
 
-        <div className="divide-y! divide-gray-200! border-y! border-gray-200!">
+        <div className="divide-y! divide-[color:var(--vs-color-border-default)]! border-y! border-[color:var(--vs-color-border-default)]!">
           {/* =================================================
               ACCOUNT STATUS
           ================================================= */}
 
-          <div className="flex! min-w-0! items-center! justify-between! gap-4! py-5!">
-            <div className="flex! min-w-0! items-center! gap-3!">
-              <div className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-lg! border! border-gray-200! bg-[#fafafa]! text-gray-500!">
+          <div className="flex! min-w-0! items-center! justify-between! gap-[var(--vs-space-4)]! py-[var(--vs-space-5)]!">
+            <div className="flex! min-w-0! items-center! gap-[var(--vs-space-3)]!">
+              <div className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-lg)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! text-[color:var(--vs-color-text-secondary)]!">
                 <CheckCircle2
                   size={15}
                   strokeWidth={1.9}
@@ -106,19 +106,19 @@ const SecuritySettings = () => {
               </div>
 
               <div className="min-w-0!">
-                <p className="text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
+                <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
                   Statut du compte
                 </p>
 
-                <p className="mt-0.5! text-[9px]! leading-4! text-gray-500! sm:text-[10px]!">
+                <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
                   Votre compte {APP_NAME} est authentifié
                   et actif.
                 </p>
               </div>
             </div>
 
-            <div className="flex! shrink-0! items-center! gap-1.5! text-[9px]! font-semibold! text-green-600!">
-              <span className="h-1.5! w-1.5! rounded-full! bg-green-500!" />
+            <div className="flex! shrink-0! items-center! gap-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-9)]! font-semibold! text-[color:var(--vs-color-success-600)]!">
+              <span className="h-1.5! w-1.5! rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-success-500)]!" />
               Actif
             </div>
           </div>
@@ -129,9 +129,9 @@ const SecuritySettings = () => {
               Session actuelle
           ================================================= */}
 
-          <div className="flex! min-w-0! items-center! justify-between! gap-4! py-5!">
-            <div className="flex! min-w-0! items-center! gap-3!">
-              <div className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-lg! border! border-gray-200! bg-[#fafafa]! text-gray-500!">
+          <div className="flex! min-w-0! items-center! justify-between! gap-[var(--vs-space-4)]! py-[var(--vs-space-5)]!">
+            <div className="flex! min-w-0! items-center! gap-[var(--vs-space-3)]!">
+              <div className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-lg)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! text-[color:var(--vs-color-text-secondary)]!">
                 <Smartphone
                   size={15}
                   strokeWidth={1.9}
@@ -139,18 +139,18 @@ const SecuritySettings = () => {
               </div>
 
               <div className="min-w-0!">
-                <p className="text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
+                <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
                   Session actuelle
                 </p>
 
-                <p className="mt-0.5! max-w-full! truncate! text-[9px]! leading-4! text-gray-500! sm:text-[10px]!">
+                <p className="mt-0.5! max-w-full! truncate! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
                   {session?.user?.email ||
                     "Authenticated user"}
                 </p>
               </div>
             </div>
 
-            <span className="shrink-0! text-[9px]! font-medium! text-gray-400!">
+            <span className="shrink-0! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
               Actuelle
             </span>
           </div>
@@ -159,20 +159,20 @@ const SecuritySettings = () => {
               PROTECTION
           ================================================= */}
 
-          <div className="py-5!">
-            <div className="flex! min-w-0! items-start! gap-3!">
+          <div className="py-[var(--vs-space-5)]!">
+            <div className="flex! min-w-0! items-start! gap-[var(--vs-space-3)]!">
               <ShieldCheck
                 size={15}
                 strokeWidth={1.9}
-                className="mt-0.5! shrink-0! text-gray-500!"
+                className="mt-0.5! shrink-0! text-[color:var(--vs-color-text-secondary)]!"
               />
 
               <div className="min-w-0!">
-                <p className="text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
+                <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
                   Account protection
                 </p>
 
-                <p className="mt-0.5! max-w-2xl! text-[9px]! leading-4! text-gray-500! sm:text-[10px]!">
+                <p className="mt-0.5! max-w-2xl! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
                   L’authentification et les sessions actives
                   sont sécurisées par votre fournisseur
                   d’authentification.
@@ -185,15 +185,15 @@ const SecuritySettings = () => {
               SIGN OUT
           ================================================= */}
 
-          <div className="flex! min-w-0! flex-col! gap-3! py-5! sm:flex-row! sm:items-center! sm:justify-between!">
-            <div className="flex! min-w-0! items-center! gap-3!">
+          <div className="flex! min-w-0! flex-col! gap-[var(--vs-space-3)]! py-[var(--vs-space-5)]! sm:flex-row! sm:items-center! sm:justify-between!">
+            <div className="flex! min-w-0! items-center! gap-[var(--vs-space-3)]!">
              
               <div className="min-w-0!">
-                <p className="text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
+                <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
                   Déconnexion
                 </p>
 
-                <p className="mt-0.5! text-[9px]! leading-4! text-gray-500! sm:text-[10px]!">
+                <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
                   Mettre fin à votre session {APP_NAME} sur cet appareil.
                 </p>
               </div>
@@ -232,8 +232,8 @@ const SecuritySettings = () => {
             flex!
             items-center!
             justify-center!
-            bg-gray-950/40!
-            p-4!
+            bg-[color:var(--vs-color-palette-gray-950)]/40!
+            p-[var(--vs-space-4)]!
             backdrop-blur-md!
           "
           role="dialog"
@@ -255,12 +255,12 @@ const SecuritySettings = () => {
               w-full!
               max-w-sm!
               overflow-hidden!
-              rounded-2xl!
+              rounded-[var(--vs-radius-2xl)]!
               border!
-              border-gray-200!
-              bg-white!
-              shadow-2xl!
-              shadow-gray-950/15!
+              border-[color:var(--vs-color-border-default)]!
+              bg-[color:var(--vs-color-surface-card)]!
+              shadow-[var(--vs-shadow-utility-2xl)]!
+              shadow-[color:var(--vs-color-palette-gray-950)]/15!
               animate-in!
               fade-in!
               zoom-in-95!
@@ -272,20 +272,20 @@ const SecuritySettings = () => {
           >
             {/* Modal header */}
 
-            <div className="flex! items-start! justify-between! gap-3! p-4! sm:p-5!">
-              <div className="flex! min-w-0! items-start! gap-3!">
+            <div className="flex! items-start! justify-between! gap-[var(--vs-space-3)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
+              <div className="flex! min-w-0! items-start! gap-[var(--vs-space-3)]!">
                 
                 <div className="min-w-0!">
                   <h3
                     id="logout-modal-title"
-                    className="font-heading! text-sm! font-semibold! tracking-tight! text-gray-900!"
+                    className="font-heading! text-sm! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]!"
                   >
                     Se déconnecter de {APP_NAME} ?
                   </h3>
 
                   <p
                     id="logout-modal-description"
-                    className="mt-1! text-[10px]! leading-relaxed! text-gray-500! sm:text-[11px]!"
+                    className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-10)]! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!"
                   >
                     Voulez-vous vraiment mettre fin à votre
                     session actuelle ?
@@ -307,12 +307,12 @@ const SecuritySettings = () => {
                     shrink-0!
                     items-center!
                     justify-center!
-                    rounded-lg!
-                    text-gray-400!
+                    rounded-[var(--vs-radius-lg)]!
+                    text-[color:var(--vs-color-text-muted)]!
                     transition-all!
                     duration-150!
-                    hover:bg-gray-100!
-                    hover:text-gray-700!
+                    hover:bg-[color:var(--vs-color-neutral-100)]!
+                    hover:text-[color:var(--vs-color-neutral-700)]!
                     active:scale-95!
                   "
                 >
@@ -326,14 +326,14 @@ const SecuritySettings = () => {
 
             {/* Modal information */}
 
-            <div className="border-y! border-gray-100! bg-[#fafafa]! px-4! py-3! sm:px-5!">
-              <div className="flex! items-start! gap-2!">
+            <div className="border-y! border-[color:var(--vs-color-border-subtle)]! bg-[color:var(--vs-color-surface-canvas)]! px-[var(--vs-space-4)]! py-[var(--vs-space-3)]! sm:px-[var(--vs-space-5)]!">
+              <div className="flex! items-start! gap-[var(--vs-space-2)]!">
                 <AlertTriangle
                   size={13}
-                  className="mt-0.5! shrink-0! text-gray-400!"
+                  className="mt-0.5! shrink-0! text-[color:var(--vs-color-text-muted)]!"
                 />
 
-                <p className="text-[9px]! leading-relaxed! text-gray-500! sm:text-[10px]!">
+                <p className="text-[length:var(--vs-font-size-9)]! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
                   Vous devrez vous reconnecter pour
                   accéder à votre tableau de bord.
                 </p>
@@ -342,7 +342,7 @@ const SecuritySettings = () => {
 
             {/* Modal actions */}
 
-            <div className="flex! flex-col-reverse! gap-2! p-4! sm:flex-row! sm:justify-end! sm:p-5!">
+            <div className="flex! flex-col-reverse! gap-[var(--vs-space-2)]! p-[var(--vs-space-4)]! sm:flex-row! sm:justify-end! sm:p-[var(--vs-space-5)]!">
               <Button
                 variant="secondary"
                 type="button"

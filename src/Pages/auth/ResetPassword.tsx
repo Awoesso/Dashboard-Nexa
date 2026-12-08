@@ -41,14 +41,14 @@ const ResetPassword = () => {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-8">
+    <main className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-4)] py-[var(--vs-space-8)]">
       <section className="w-full max-w-md">
-        <h1 className="text-2xl font-semibold text-gray-900">Créer un nouveau mot de passe</h1>
-        <p className="mt-2 text-sm text-gray-600">{passwordPolicyMessage}</p>
-        {error && <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <h1 className="text-2xl font-semibold text-[color:var(--vs-color-text-primary)]">Créer un nouveau mot de passe</h1>
+        <p className="mt-[var(--vs-space-2)] text-sm text-[color:var(--vs-color-neutral-600)]">{passwordPolicyMessage}</p>
+        {error && <p role="alert" className="mt-[var(--vs-space-4)] rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-3)] text-sm text-[color:var(--vs-color-status-error-text)]">{error}</p>}
+        <form onSubmit={handleSubmit} className="mt-[var(--vs-space-6)] space-y-[var(--vs-space-4)]">
           <div>
-            <label htmlFor="new-password" className="mb-1.5 block text-sm font-medium text-gray-800">Nouveau mot de passe</label>
+            <label htmlFor="new-password" className="mb-[var(--vs-space-1-5)] block text-sm font-medium text-[color:var(--vs-color-neutral-800)]">Nouveau mot de passe</label>
             <input
               id="new-password"
               type="password"
@@ -61,7 +61,7 @@ const ResetPassword = () => {
             />
           </div>
           <div>
-            <label htmlFor="confirm-password" className="mb-1.5 block text-sm font-medium text-gray-800">Confirmer le mot de passe</label>
+            <label htmlFor="confirm-password" className="mb-[var(--vs-space-1-5)] block text-sm font-medium text-[color:var(--vs-color-neutral-800)]">Confirmer le mot de passe</label>
             <input
               id="confirm-password"
               type="password"
@@ -77,7 +77,7 @@ const ResetPassword = () => {
             {isSubmitting ? "Mise à jour..." : "Mettre à jour le mot de passe"}
           </Button>
         </form>
-        {!session && !authLoading && <Link to="/forgot-password" className="mt-5 inline-block text-sm font-medium text-blue-700 underline">Demander un nouveau lien</Link>}
+        {!session && !authLoading && <Link to="/forgot-password" className="mt-[var(--vs-space-5)] inline-block text-sm font-medium text-[color:var(--vs-color-action-link-text-hover)] underline">Demander un nouveau lien</Link>}
       </section>
     </main>
   );

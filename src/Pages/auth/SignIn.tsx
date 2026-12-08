@@ -137,13 +137,13 @@ const SignIn = () => {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-8 sm:px-6 sm:py-10">
+    <main className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-4)] py-[var(--vs-space-8)] sm:px-[var(--vs-space-6)] sm:py-[var(--vs-space-10)]">
 
       <div className="w-full max-w-125">
 
         {/* ================= LOGO ================= */}
 
-        <div className="mb-6 flex justify-center sm:mb-7">
+        <div className="mb-[var(--vs-space-6)] flex justify-center sm:mb-7">
           <Link to="/" aria-label="VendorShell - accueil">
             <img src="/favicon.png" alt="VendorShell" width={48} height={48} className="h-12 w-12 object-contain" />
           </Link>
@@ -151,13 +151,13 @@ const SignIn = () => {
 
         {/* ================= HEADER ================= */}
 
-        <div className="mb-6 text-center sm:mb-7">
+        <div className="mb-[var(--vs-space-6)] text-center sm:mb-7">
 
-          <h1 className="text-2xl! font-semibold tracking-tight text-gray-900 sm:text-4xl! whitespace-nowrap">
+          <h1 className="text-2xl! font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-4xl! whitespace-nowrap">
           Heureux de vous retrouver
           </h1>
 
-          <p className="mx-auto mt-2 max-w-85 text-[12px]! leading-5 text-gray-500 sm:text-[13px]!">
+          <p className="mx-auto mt-[var(--vs-space-2)] max-w-85 text-[length:var(--vs-font-size-12)]! leading-5 text-[color:var(--vs-color-text-secondary)] sm:text-[length:var(--vs-font-size-13)]!">
             Connectez-vous pour accéder à votre espace et retrouver votre activité.
           </p>
 
@@ -165,11 +165,11 @@ const SignIn = () => {
 
         {/* ================= CARD ================= */}
 
-        <div className="app-form-squircle rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+        <div className="app-form-squircle rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] shadow-[var(--vs-shadow-utility-sm)] sm:p-[var(--vs-space-6)]">
 
           <form
             onSubmit={handleSubmit}
-            className="space-y-4 sm:space-y-5"
+            className="space-y-[var(--vs-space-4)] sm:space-y-[var(--vs-space-5)]"
             noValidate
           >
             {error && (
@@ -188,7 +188,7 @@ const SignIn = () => {
 
               <label
                 htmlFor="email"
-                className="mb-1.5 block text-[11px]! font-medium text-gray-800 sm:text-[12px]!"
+                className="mb-[var(--vs-space-1-5)] block text-[length:var(--vs-font-size-11)]! font-medium text-[color:var(--vs-color-neutral-800)] sm:text-[length:var(--vs-font-size-12)]!"
               >
                 Adresse e-mail
               </label>
@@ -207,7 +207,7 @@ const SignIn = () => {
                 className={formControlClassName}
               />
               {fieldErrors.email && (
-                <p id="email-error" className="mt-1.5 text-xs font-medium text-red-700" role="alert">
+                <p id="email-error" className="mt-[var(--vs-space-1-5)] text-xs font-medium text-[color:var(--vs-color-status-error-text)]" role="alert">
                   {fieldErrors.email}
                 </p>
               )}
@@ -218,11 +218,11 @@ const SignIn = () => {
 
             <div>
 
-              <div className="mb-1.5 flex items-center justify-between gap-2">
+              <div className="mb-[var(--vs-space-1-5)] flex items-center justify-between gap-[var(--vs-space-2)]">
 
                 <label
                   htmlFor="password"
-                  className="text-[11px]! font-medium text-gray-800 sm:text-[12px]!"
+                  className="text-[length:var(--vs-font-size-11)]! font-medium text-[color:var(--vs-color-neutral-800)] sm:text-[length:var(--vs-font-size-12)]!"
                 >
                   Mot de passe
                 </label>
@@ -230,12 +230,12 @@ const SignIn = () => {
                 <Link
                   to="/forgot-password"
                   className="
-                    text-[10px]!
+                    text-[length:var(--vs-font-size-10)]!
                     font-medium
-                    text-blue-600
+                    text-[color:var(--vs-color-action-link-text)]
                     transition
-                    hover:text-blue-700
-                    sm:text-[11px]!
+                    hover:text-[color:var(--vs-color-action-link-text-hover)]
+                    sm:text-[length:var(--vs-font-size-11)]!
                   "
                 >
                   Mot de passe oublié ?
@@ -260,7 +260,7 @@ const SignIn = () => {
                   required
                   aria-invalid={Boolean(fieldErrors.password)}
                   aria-describedby={fieldErrors.password ? "password-error" : undefined}
-                  className={`${formControlClassName} pr-10`}
+                  className={`${formControlClassName} pr-[var(--vs-space-10)]`}
                 />
 
                 <button
@@ -280,12 +280,12 @@ const SignIn = () => {
                     right-2.5
                     top-1/2
                     -translate-y-1/2
-                    rounded-md
-                    p-1
-                    text-gray-400
+                    rounded-[var(--vs-radius-md)]
+                    p-[var(--vs-space-1)]
+                    text-[color:var(--vs-color-text-muted)]
                     transition
-                    hover:bg-gray-50
-                    hover:text-gray-700
+                    hover:bg-[color:var(--vs-color-surface-subtle)]
+                    hover:text-[color:var(--vs-color-neutral-700)]
                   "
                 >
                   {showPassword ? (
@@ -303,7 +303,7 @@ const SignIn = () => {
 
               </div>
               {fieldErrors.password && (
-                <p id="password-error" className="mt-1.5 text-xs font-medium text-red-700" role="alert">
+                <p id="password-error" className="mt-[var(--vs-space-1-5)] text-xs font-medium text-[color:var(--vs-color-status-error-text)]" role="alert">
                   {fieldErrors.password}
                 </p>
               )}
@@ -312,7 +312,7 @@ const SignIn = () => {
 
             {/* REMEMBER */}
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-[var(--vs-space-2)]">
 
               <input
                 id="remember"
@@ -321,16 +321,16 @@ const SignIn = () => {
                   h-3.5!
                   w-3.5!
                   shrink-0
-                  rounded
-                  border-gray-300
-                  text-blue-600
-                  focus:ring-blue-500/20
+                  rounded-[var(--vs-radius-sm)]
+                  border-[color:var(--vs-color-border-strong)]
+                  text-[color:var(--vs-color-action-link-text)]
+                  focus:ring-[color:var(--vs-color-primary-500)]/20
                 "
               />
 
               <label
                 htmlFor="remember"
-                className="cursor-pointer text-[10px]! text-gray-500 sm:text-[11px]!"
+                className="cursor-pointer text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-text-secondary)] sm:text-[length:var(--vs-font-size-11)]!"
               >
                 Se souvenir de moi
               </label>
@@ -352,19 +352,19 @@ const SignIn = () => {
 
           {/* ================= DIVIDER ================= */}
 
-          <div className="my-5 flex items-center gap-3 sm:my-6">
+          <div className="my-[var(--vs-space-5)] flex items-center gap-[var(--vs-space-3)] sm:my-[var(--vs-space-6)]">
 
-            <div className="h-px flex-1 bg-gray-100" />
+            <div className="h-px flex-1 bg-[color:var(--vs-color-neutral-100)]" />
 
-            <span className="text-[9px]! text-gray-400 sm:text-[10px]!">
+            <span className="text-[length:var(--vs-font-size-9)]! text-[color:var(--vs-color-text-muted)] sm:text-[length:var(--vs-font-size-10)]!">
               OU
             </span>
 
-            <div className="h-px flex-1 bg-gray-100" />
+            <div className="h-px flex-1 bg-[color:var(--vs-color-neutral-100)]" />
 
           </div>
 
-          <div className="mb-5">
+          <div className="mb-[var(--vs-space-5)]">
             <Button variant="secondary" type="button" onClick={() => void handleGoogleOAuth()} disabled={loading} className="w-full!">
               {loading ? "Connexion à Google…" : "Continuer avec Google"}
             </Button>
@@ -372,13 +372,13 @@ const SignIn = () => {
 
           {/* ================= SIGN UP ================= */}
 
-          <p className="text-center text-[10px]! text-gray-500 sm:text-[11px]!">
+          <p className="text-center text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-text-secondary)] sm:text-[length:var(--vs-font-size-11)]!">
 
             Vous n'avez pas encore de compte ?{" "}
 
             <Link
               to="/signup"
-              className="font-medium text-blue-600! underline hover:text-blue-700!"
+              className="font-medium text-[color:var(--vs-color-action-link-text)]! underline hover:text-[color:var(--vs-color-action-link-text-hover)]!"
             >
               Créer un compte
             </Link>
@@ -389,7 +389,7 @@ const SignIn = () => {
 
         {/* ================= FOOTER ================= */}
 
-        <p className="mx-auto mt-4 max-w-90 text-center text-[9px]! leading-4 text-gray-400 sm:mt-5 sm:text-[10px]!">
+        <p className="mx-auto mt-[var(--vs-space-4)] max-w-90 text-center text-[length:var(--vs-font-size-9)]! leading-4 text-[color:var(--vs-color-text-muted)] sm:mt-[var(--vs-space-5)] sm:text-[length:var(--vs-font-size-10)]!">
           En vous connectant, vous acceptez nos conditions
           d'utilisation et notre politique de confidentialité.
         </p>

@@ -25,28 +25,28 @@ const StatCard = ({
         flex-1
         flex-col
         justify-between
-        rounded-xl
-        border border-gray-200
-        bg-white
-        px-3.5 py-3
+        rounded-[var(--vs-radius-xl)]
+        border border-[color:var(--vs-color-border-default)]
+        bg-[color:var(--vs-color-surface-card)]
+        px-[var(--vs-space-3-5)] py-[var(--vs-space-3)]
         shadow-xs
         transition-colors
         duration-150
-        hover:border-gray-300
-        sm:px-4
+        hover:border-[color:var(--vs-color-border-strong)]
+        sm:px-[var(--vs-space-4)]
       "
     >
 
       {/* Header */}
 
-      <div className="flex min-w-0 items-center justify-between gap-2">
+      <div className="flex min-w-0 items-center justify-between gap-[var(--vs-space-2)]">
 
-        <p className="min-w-0 truncate text-xs! font-semibold text-gray-700">
+        <p className="min-w-0 truncate text-xs! font-semibold text-[color:var(--vs-color-neutral-700)]">
           {title}
         </p>
 
         {period && (
-          <span className="shrink-0 text-[10px]! font-normal text-gray-400">
+          <span className="shrink-0 text-[length:var(--vs-font-size-10)]! font-normal text-[color:var(--vs-color-text-muted)]">
             {period}
           </span>
         )}
@@ -55,12 +55,12 @@ const StatCard = ({
 
       {/* Value + Change */}
 
-      <div className="mt-2 flex min-w-0 items-end gap-2">
+      <div className="mt-[var(--vs-space-2)] flex min-w-0 items-end gap-[var(--vs-space-2)]">
 
-        <p className="min-w-0 truncate font-mono text-sm! font-semibold tracking-tight text-gray-900 sm:text-[20px]!">
+        <p className="min-w-0 truncate font-mono text-sm! font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-20)]!">
  
           {currency && (
-            <span className="mr-1 font-sans text-sm! font-medium text-gray-600">
+            <span className="mr-[var(--vs-space-1)] font-sans text-sm! font-medium text-[color:var(--vs-color-neutral-600)]">
               {currency}
             </span>
           )}
@@ -73,12 +73,12 @@ const StatCard = ({
 
         <span
           title={isComparable ? "Évolution par rapport à la période précédente" : "Comparaison indisponible"}
-          className={`mb-0.5 shrink-0 rounded-full px-1.5 py-0.5 text-[10px]! font-medium ${
+          className={`mb-0.5 shrink-0 rounded-[var(--vs-radius-full)] px-[var(--vs-space-1-5)] py-0.5 text-[length:var(--vs-font-size-10)]! font-medium ${
             !isComparable
-              ? "bg-gray-100 text-gray-500"
+              ? "bg-[color:var(--vs-color-state-active-surface)] text-[color:var(--vs-color-text-secondary)]"
               : isPositive
-                ? "bg-green-100 text-green-700"
-                : "bg-red-100 text-red-700"
+                ? "bg-[color:var(--vs-color-success-100)] text-[color:var(--vs-color-status-success-text)]"
+                : "bg-[color:var(--vs-color-danger-100)] text-[color:var(--vs-color-status-error-text)]"
           }`}
         >
           {isComparable ? `${isPositive ? "+" : ""}${change.toFixed(1)}%` : "N/A"}

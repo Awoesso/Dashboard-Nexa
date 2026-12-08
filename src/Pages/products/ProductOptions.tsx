@@ -64,11 +64,11 @@ const ProductOptions = ({
   };
 
   return (
-    <section className="app-form-squircle rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
+    <section className="app-form-squircle rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
       {/* HEADER */}
-      <div className="flex! items-start! justify-between! gap-3!">
-        <div className="flex! min-w-0! items-start! gap-3!">
-          <div className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-xl! border! border-gray-200! bg-[#fafafa]! text-gray-600!">
+      <div className="flex! items-start! justify-between! gap-[var(--vs-space-3)]!">
+        <div className="flex! min-w-0! items-start! gap-[var(--vs-space-3)]!">
+          <div className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! text-[color:var(--vs-color-neutral-600)]!">
             <SlidersHorizontal
               size={16}
               strokeWidth={1.9}
@@ -76,11 +76,11 @@ const ProductOptions = ({
           </div>
 
           <div className="min-w-0!">
-            <h2 className="app-section-title text-gray-900!">
+            <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]!">
               Déclinaisons
             </h2>
 
-            <p className="mt-0.5! text-[10px]! font-medium! leading-relaxed! text-gray-500! sm:text-[11px]!">
+            <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
               Ajoutez des variantes, comme la couleur, la taille ou le format.
             </p>
           </div>
@@ -101,13 +101,13 @@ const ProductOptions = ({
             h-6!
             w-11!
             shrink-0!
-            rounded-full!
+            rounded-[var(--vs-radius-full)]!
             transition!
             duration-150!
             ${
               form.hasOptions
-                ? "bg-blue-600!"
-                : "bg-gray-200!"
+                ? "bg-[color:var(--vs-color-action-primary-background)]!"
+                : "bg-[color:var(--vs-color-neutral-200)]!"
             }
           `}
         >
@@ -118,9 +118,9 @@ const ProductOptions = ({
               top-0.5!
               h-5!
               w-5!
-              rounded-full!
-              bg-white!
-              shadow-sm!
+              rounded-[var(--vs-radius-full)]!
+              bg-[color:var(--vs-color-surface-card)]!
+              shadow-[var(--vs-shadow-utility-sm)]!
               transition!
               duration-150!
               ${
@@ -135,15 +135,15 @@ const ProductOptions = ({
 
       {/* DISABLED STATE */}
       {!form.hasOptions && (
-        <div className="mt-4! rounded-xl! border! border-gray-200! bg-[#fafafa]! px-3! py-3!">
-          <div className="flex! items-center! gap-2!">
+        <div className="mt-[var(--vs-space-4)]! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! px-[var(--vs-space-3)]! py-[var(--vs-space-3)]!">
+          <div className="flex! items-center! gap-[var(--vs-space-2)]!">
             <Check
               size={14}
               strokeWidth={2}
-              className="text-gray-400!"
+              className="text-[color:var(--vs-color-text-muted)]!"
             />
 
-            <p className="text-[11px]! font-medium! text-gray-500!">
+            <p className="text-[length:var(--vs-font-size-11)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
               No product options enabled.
             </p>
           </div>
@@ -152,10 +152,10 @@ const ProductOptions = ({
 
       {/* ENABLED */}
       {form.hasOptions && (
-        <div className="mt-4! space-y-4!">
+        <div className="mt-[var(--vs-space-4)]! space-y-[var(--vs-space-4)]!">
           {/* OPTION NAME */}
           <div>
-            <label htmlFor="product-option-name" className="mb-1.5! block! text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
+            <label htmlFor="product-option-name" className="mb-[var(--vs-space-1-5)]! block! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-700)]! sm:text-[length:var(--vs-font-size-12)]!">
               Nom de la déclinaison
             </label>
 
@@ -176,7 +176,7 @@ const ProductOptions = ({
             />
 
             {errors.optionName && (
-              <p id="product-option-name-error" className="mt-1.5! text-[10px]! font-medium! text-red-600!">
+              <p id="product-option-name-error" className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-danger-600)]!">
                 {errors.optionName}
               </p>
             )}
@@ -184,22 +184,22 @@ const ProductOptions = ({
 
           {/* VALUES */}
           <div>
-            <div className="mb-1.5! flex! items-center! justify-between! gap-2!">
-              <span className="text-[11px]! font-semibold! text-gray-700! sm:text-[12px]!">
+            <div className="mb-[var(--vs-space-1-5)]! flex! items-center! justify-between! gap-[var(--vs-space-2)]!">
+              <span className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-700)]! sm:text-[length:var(--vs-font-size-12)]!">
                 Values
               </span>
 
-              <span className="text-[10px]! font-medium! text-gray-400!">
+              <span className="text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
                 {form.optionValues.length}/10
               </span>
             </div>
 
-            <div className="space-y-2!">
+            <div className="space-y-[var(--vs-space-2)]!">
               {form.optionValues.map(
                 (value, index) => (
                   <div
                     key={`option-${index}`}
-                    className="flex! min-w-0! items-center! gap-2!"
+                    className="flex! min-w-0! items-center! gap-[var(--vs-space-2)]!"
                   >
                     <label htmlFor={`product-option-value-${index}`} className="sr-only">
                       Valeur {index + 1}
@@ -239,16 +239,16 @@ const ProductOptions = ({
                         shrink-0!
                         items-center!
                         justify-center!
-                        rounded-lg!
+                        rounded-[var(--vs-radius-lg)]!
                         border!
-                        border-gray-200!
-                        bg-white!
-                        text-gray-500!
+                        border-[color:var(--vs-color-border-default)]!
+                        bg-[color:var(--vs-color-surface-card)]!
+                        text-[color:var(--vs-color-text-secondary)]!
                         transition!
                         duration-150!
-                        hover:border-red-200!
-                        hover:bg-red-50!
-                        hover:text-red-600!
+                        hover:border-[color:var(--vs-color-status-error-border)]!
+                        hover:bg-[color:var(--vs-color-status-error-surface)]!
+                        hover:text-[color:var(--vs-color-danger-600)]!
                         disabled:cursor-not-allowed!
                         disabled:opacity-40!
                       "
@@ -264,7 +264,7 @@ const ProductOptions = ({
             </div>
 
             {errors.optionValues && (
-              <p id="product-option-values-error" className="mt-1.5! text-[10px]! font-medium! text-red-600!">
+              <p id="product-option-values-error" className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-danger-600)]!">
                 {errors.optionValues}
               </p>
             )}
@@ -276,7 +276,7 @@ const ProductOptions = ({
               disabled={
                 form.optionValues.length >= 10
               }
-              className="mt-2.5!"
+              className="mt-[var(--vs-space-2-5)]!"
             >
               <Plus
                 size={13}
@@ -300,25 +300,25 @@ export default ProductOptions;
 
 export const ProductOptionsSkeleton = () => {
   return (
-    <section className="app-form-squircle rounded-2xl! border! border-gray-200! bg-white! p-4! sm:p-5!">
-      <div className="flex! items-start! gap-3!">
-        <div className="skeleton! h-9! w-9! shrink-0! rounded-xl!" />
+    <section className="app-form-squircle rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
+      <div className="flex! items-start! gap-[var(--vs-space-3)]!">
+        <div className="skeleton! h-9! w-9! shrink-0! rounded-[var(--vs-radius-xl)]!" />
 
         <div className="min-w-0! flex-1!">
-          <div className="skeleton! h-4! w-20! rounded-md!" />
-          <div className="skeleton! mt-1.5! h-3! w-64! max-w-full! rounded-md!" />
+          <div className="skeleton! h-4! w-20! rounded-[var(--vs-radius-md)]!" />
+          <div className="skeleton! mt-[var(--vs-space-1-5)]! h-3! w-64! max-w-full! rounded-[var(--vs-radius-md)]!" />
         </div>
 
-        <div className="skeleton! h-6! w-11! shrink-0! rounded-full!" />
+        <div className="skeleton! h-6! w-11! shrink-0! rounded-[var(--vs-radius-full)]!" />
       </div>
 
-      <div className="mt-4!">
-        <div className="skeleton! h-10! w-full! rounded-lg!" />
+      <div className="mt-[var(--vs-space-4)]!">
+        <div className="skeleton! h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
       </div>
 
-      <div className="mt-4! space-y-2!">
-        <div className="skeleton! h-10! w-full! rounded-lg!" />
-        <div className="skeleton! h-10! w-full! rounded-lg!" />
+      <div className="mt-[var(--vs-space-4)]! space-y-[var(--vs-space-2)]!">
+        <div className="skeleton! h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
+        <div className="skeleton! h-10! w-full! rounded-[var(--vs-radius-lg)]!" />
       </div>
     </section>
   );

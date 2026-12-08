@@ -18,12 +18,12 @@ const MarketplaceEmptyState = ({
     <div
       className="
         flex!
-        min-h-[320px]!
+        min-h-[var(--vs-size-empty-state-min-height)]!
         items-center!
         justify-center!
-        px-4!
-        py-10!
-        sm:min-h-[380px]!
+        px-[var(--vs-space-4)]!
+        py-[var(--vs-space-10)]!
+        sm:min-h-[var(--vs-size-empty-state-min-height-responsive)]!
       "
     >
       <div className="w-full! max-w-sm! text-center!">
@@ -35,11 +35,11 @@ const MarketplaceEmptyState = ({
             w-11!
             items-center!
             justify-center!
-            rounded-xl!
+            rounded-[var(--vs-radius-xl)]!
             border!
-            border-gray-200!
-            bg-white!
-            text-gray-400!
+            border-[color:var(--vs-color-border-default)]!
+            bg-[color:var(--vs-color-surface-card)]!
+            text-[color:var(--vs-color-text-muted)]!
           "
         >
           {hasFilters ? (
@@ -57,12 +57,9 @@ const MarketplaceEmptyState = ({
 
         <h3
           className="
-            mt-3!
-            font-heading!
-            text-sm!
-            font-semibold!
-            tracking-tight!
-            text-gray-900!
+            mt-[var(--vs-space-3)]!
+            app-section-title
+            text-[color:var(--vs-color-text-primary)]!
           "
         >
           {hasFilters
@@ -72,11 +69,9 @@ const MarketplaceEmptyState = ({
 
         <p
           className="
-            mt-1.5!
-            text-[10px]!
-            leading-5!
-            text-gray-500!
-            sm:text-[11px]!
+            mt-[var(--vs-space-1-5)]!
+            app-section-description
+            text-[color:var(--vs-color-text-secondary)]!
           "
         >
           {hasFilters
@@ -90,7 +85,7 @@ const MarketplaceEmptyState = ({
               variant="secondary"
               type="button"
               onClick={onClearFilters}
-              className="mt-4!"
+              className="mt-[var(--vs-space-4)]!"
             >
               <RotateCcw
                 size={12}

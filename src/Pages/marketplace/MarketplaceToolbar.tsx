@@ -19,15 +19,15 @@ const MarketplaceToolbarSkeleton = () => {
         flex!
         min-w-0!
         flex-col!
-        gap-3!
+        gap-[var(--vs-space-3)]!
         sm:flex-row!
         sm:items-center!
         sm:justify-between!
       "
     >
-      <div className="skeleton h-10! w-full! rounded-lg! sm:max-w-[520px]!" />
+      <div className="skeleton h-10! w-full! rounded-[var(--vs-radius-lg)]! sm:max-w-[var(--vs-size-search-max-width)]!" />
 
-      <div className="skeleton h-10! w-28! shrink-0! rounded-lg!" />
+      <div className="skeleton h-10! w-28! shrink-0! rounded-[var(--vs-radius-lg)]!" />
     </div>
   );
 };
@@ -49,7 +49,7 @@ const MarketplaceToolbar = ({
         flex!
         min-w-0!
         flex-col!
-        gap-3!
+        gap-[var(--vs-space-3)]!
         sm:flex-row!
         sm:items-center!
         sm:justify-between!
@@ -57,7 +57,7 @@ const MarketplaceToolbar = ({
     >
       {/* SEARCH */}
 
-      <div className="relative! min-w-0! flex-1! sm:max-w-[520px]!">
+      <div className="relative! min-w-0! flex-1! sm:max-w-[var(--vs-size-search-max-width)]!">
         <Search
           size={14}
           strokeWidth={1.8}
@@ -67,7 +67,7 @@ const MarketplaceToolbar = ({
             left-3!
             top-1/2!
             -translate-y-1/2!
-            text-gray-400!
+            text-[color:var(--vs-color-text-muted)]!
           "
         />
 
@@ -84,23 +84,23 @@ const MarketplaceToolbar = ({
                 className="
                   h-9!
                   w-[60%]!
-                  rounded-full!
+                  rounded-[var(--vs-radius-full)]!
                   border!
-                  border-gray-200!
-                  bg-white!
+                  border-[color:var(--vs-color-border-default)]!
+                  bg-[color:var(--vs-color-surface-card)]!
                   pl-9!
-                  pr-3!
+                  pr-[var(--vs-space-3)]!
                   text-xs!
                   font-semibold!
-                  text-gray-800!
+                  text-[color:var(--vs-color-neutral-800)]!
                   outline-none!
                   placeholder:font-medium!
-                  placeholder:text-gray-400!
+                  placeholder:text-[color:var(--vs-color-text-muted)]!
                   transition-all!
                   duration-150!
-                  focus:border-gray-300!
+                  focus:border-[color:var(--vs-color-border-strong)]!
                   focus:ring-2!
-                  focus:ring-gray-900/5!
+                  focus:ring-[color:var(--vs-color-palette-gray-900)]/5!
                 "
         />
 
@@ -121,12 +121,12 @@ const MarketplaceToolbar = ({
               -translate-y-1/2!
               items-center!
               justify-center!
-              rounded-md!
-              text-gray-400!
+              rounded-[var(--vs-radius-md)]!
+              text-[color:var(--vs-color-text-muted)]!
               transition-colors!
               duration-150!
-              hover:bg-gray-100!
-              hover:text-gray-700!
+              hover:bg-[color:var(--vs-color-neutral-100)]!
+              hover:text-[color:var(--vs-color-neutral-700)]!
             "
           >
             <X
@@ -149,7 +149,7 @@ const MarketplaceToolbar = ({
             left-3!
             top-1/2!
             -translate-y-1/2!
-            text-gray-400!
+            text-[color:var(--vs-color-text-muted)]!
           "
         />
 
@@ -164,21 +164,21 @@ const MarketplaceToolbar = ({
             h-10!
             w-full!
             appearance-none!
-            rounded-lg!
+            rounded-[var(--vs-radius-lg)]!
             border!
-            border-gray-200!
-            bg-white!
-            pl-8!
-            pr-8!
-            text-[10px]!
+            border-[color:var(--vs-color-border-default)]!
+            bg-[color:var(--vs-color-surface-card)]!
+            pl-[var(--vs-space-8)]!
+            pr-[var(--vs-space-8)]!
+            text-[length:var(--vs-font-size-10)]!
             font-semibold!
-            text-gray-600!
+            text-[color:var(--vs-color-neutral-600)]!
             outline-none!
             transition-all!
             duration-150!
-             focus:border-gray-300!
+             focus:border-[color:var(--vs-color-border-strong)]!
                   focus:ring-2!
-                  focus:ring-gray-900/5!
+                  focus:ring-[color:var(--vs-color-palette-gray-900)]/5!
             sm:w-auto!
             sm:min-w-[118px]!
           "

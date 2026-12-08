@@ -24,30 +24,30 @@ const ProductInventorySkeleton = () => {
     <section
       className="
         overflow-hidden!
-        rounded-2xl!
+        rounded-[var(--vs-radius-2xl)]!
         app-form-squircle
         border!
-        border-gray-200!
-        bg-white!
+        border-[color:var(--vs-color-border-default)]!
+        bg-[color:var(--vs-color-surface-card)]!
       "
     >
-      <div className="border-b! border-gray-100! px-4! py-3.5! sm:px-5!">
-        <div className="skeleton h-4! w-24! rounded-md!" />
-        <div className="skeleton mt-1.5! h-2.5! w-48! max-w-full! rounded-md!" />
+      <div className="border-b! border-[color:var(--vs-color-border-subtle)]! px-[var(--vs-space-4)]! py-[var(--vs-space-3-5)]! sm:px-[var(--vs-space-5)]!">
+        <div className="skeleton h-4! w-24! rounded-[var(--vs-radius-md)]!" />
+        <div className="skeleton mt-[var(--vs-space-1-5)]! h-2.5! w-48! max-w-full! rounded-[var(--vs-radius-md)]!" />
       </div>
 
-      <div className="space-y-4! p-4! sm:p-5!">
-        <div className="skeleton h-11! rounded-xl!" />
+      <div className="space-y-[var(--vs-space-4)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
+        <div className="skeleton h-11! rounded-[var(--vs-radius-xl)]!" />
 
-        <div className="grid! gap-4! sm:grid-cols-2!">
+        <div className="grid! gap-[var(--vs-space-4)]! sm:grid-cols-2!">
           <div>
-            <div className="skeleton mb-2! h-2.5! w-12!" />
-            <div className="skeleton h-10! rounded-lg!" />
+            <div className="skeleton mb-[var(--vs-space-2)]! h-2.5! w-12!" />
+            <div className="skeleton h-10! rounded-[var(--vs-radius-lg)]!" />
           </div>
 
           <div>
-            <div className="skeleton mb-2! h-2.5! w-24!" />
-            <div className="skeleton h-10! rounded-lg!" />
+            <div className="skeleton mb-[var(--vs-space-2)]! h-2.5! w-24!" />
+            <div className="skeleton h-10! rounded-[var(--vs-radius-lg)]!" />
           </div>
         </div>
       </div>
@@ -69,11 +69,11 @@ const ProductInventory = ({
     <section
       className="
         overflow-hidden!
-        rounded-2xl!
+        rounded-[var(--vs-radius-2xl)]!
         app-form-squircle
         border!
-        border-gray-200!
-        bg-white!
+        border-[color:var(--vs-color-border-default)]!
+        bg-[color:var(--vs-color-surface-card)]!
       "
     >
       {/* HEADER */}
@@ -81,21 +81,21 @@ const ProductInventory = ({
       <div
         className="
           border-b!
-          border-gray-100!
-          px-4!
-          py-3.5!
-          sm:px-5!
+          border-[color:var(--vs-color-border-subtle)]!
+          px-[var(--vs-space-4)]!
+          py-[var(--vs-space-3-5)]!
+          sm:px-[var(--vs-space-5)]!
         "
       >
-        <div className="flex! items-center! gap-1.5!">
+        <div className="flex! items-center! gap-[var(--vs-space-1-5)]!">
    
 
           <h2
             className="
-              text-[14px]!
+              text-[length:var(--vs-font-size-14)]!
               font-semibold!
               tracking-tight!
-              text-gray-900!
+              text-[color:var(--vs-color-text-primary)]!
             "
           >
             Stock et références
@@ -105,10 +105,10 @@ const ProductInventory = ({
         <p
           className="
             mt-0.5!
-            text-[10px]!
+            text-[length:var(--vs-font-size-10)]!
             font-medium!
-            text-gray-500!
-            sm:text-[11px]!
+            text-[color:var(--vs-color-text-secondary)]!
+            sm:text-[length:var(--vs-font-size-11)]!
           "
         >
           Suivez les quantités disponibles et les références de vos produits.
@@ -117,7 +117,7 @@ const ProductInventory = ({
 
       {/* CONTENT */}
 
-      <div className="space-y-4! p-4! sm:p-5!">
+      <div className="space-y-[var(--vs-space-4)]! p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
         {/* TRACK INVENTORY */}
 
         <div
@@ -126,30 +126,30 @@ const ProductInventory = ({
             min-w-0!
             items-center!
             justify-between!
-            gap-3!
-            rounded-xl!
+            gap-[var(--vs-space-3)]!
+            rounded-[var(--vs-radius-xl)]!
             border!
-            px-3!
-            py-2.5!
+            px-[var(--vs-space-3)]!
+            py-[var(--vs-space-2-5)]!
             transition-colors!
             duration-150!
             ${
               form.trackInventory
-                ? "border-blue-100! bg-blue-50/30!"
-                : "border-gray-200! bg-[#fafafa]!"
+                ? "border-[color:var(--vs-color-primary-100)]! bg-[color:var(--vs-color-state-selected-surface)]/30!"
+                : "border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]!"
             }
           `}
         >
-          <div className="flex! min-w-0! items-center! gap-2.5!">
+          <div className="flex! min-w-0! items-center! gap-[var(--vs-space-2-5)]!">
           
 
             <div className="min-w-0!">
               <p
                 className="
                   truncate!
-                  text-[11px]!
+                  text-[length:var(--vs-font-size-11)]!
                   font-semibold!
-                  text-gray-900!
+                  text-[color:var(--vs-color-text-primary)]!
                 "
               >
                 Suivre le stock
@@ -159,9 +159,9 @@ const ProductInventory = ({
                 className="
                   mt-0.5!
                   truncate!
-                  text-[9px]!
+                  text-[length:var(--vs-font-size-9)]!
                   font-medium!
-                  text-gray-500!
+                  text-[color:var(--vs-color-text-secondary)]!
                 "
               >
                 Suivez le nombre d’unités disponibles.
@@ -185,17 +185,17 @@ const ProductInventory = ({
     h-6!
     w-10!
     shrink-0!
-    rounded-full!
+    rounded-[var(--vs-radius-full)]!
     transition-colors!
     duration-150!
     focus:outline-none!
     focus:ring-2!
-      focus:ring-blue-500/20!    ${
+      focus:ring-[color:var(--vs-color-primary-500)]/20!    ${
          form.trackInventory
 
-                  ? "bg-blue-600!"
+                  ? "bg-[color:var(--vs-color-action-primary-background)]!"
 
-                  : "bg-gray-300!"
+                  : "bg-[color:var(--vs-color-neutral-300)]!"
     }
   `}
 >
@@ -206,9 +206,9 @@ const ProductInventory = ({
       top-0.5!
       h-5!
       w-5!
-      rounded-full!
-      bg-white!
-      shadow-sm!
+      rounded-[var(--vs-radius-full)]!
+      bg-[color:var(--vs-color-surface-card)]!
+      shadow-[var(--vs-shadow-utility-sm)]!
       transition!
       duration-150!
       ${
@@ -223,7 +223,7 @@ const ProductInventory = ({
 
         {/* STOCK + SKU */}
 
-        <div className="grid! gap-4! sm:grid-cols-2!">
+        <div className="grid! gap-[var(--vs-space-4)]! sm:grid-cols-2!">
           <Field
             id="product-stock"
             label="Quantité en stock"
@@ -242,7 +242,7 @@ const ProductInventory = ({
             label={
               <>
                 SKU{" "}
-                <span className="font-medium! text-gray-400!">
+                <span className="font-medium! text-[color:var(--vs-color-text-muted)]!">
                   (Optional)
                 </span>
               </>
@@ -266,13 +266,13 @@ const ProductInventory = ({
             className="
               flex!
               items-center!
-              gap-2!
-              text-[9px]!
+              gap-[var(--vs-space-2)]!
+              text-[length:var(--vs-font-size-9)]!
               font-medium!
-              text-gray-500!
+              text-[color:var(--vs-color-text-secondary)]!
             "
           >
-            <span className="h-1.5! w-1.5! shrink-0! rounded-full! bg-gray-300!" />
+            <span className="h-1.5! w-1.5! shrink-0! rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-neutral-300)]!" />
             Inventory tracking is disabled for this product.
           </div>
         )}
@@ -307,11 +307,11 @@ const Field = ({
       <label
         htmlFor={id}
         className="
-          mb-1.5!
+          mb-[var(--vs-space-1-5)]!
           block!
-          text-[11px]!
+          text-[length:var(--vs-font-size-11)]!
           font-semibold!
-          text-gray-700!
+          text-[color:var(--vs-color-neutral-700)]!
         "
       >
         {label}
@@ -326,7 +326,7 @@ const Field = ({
               left-3!
               top-1/2!
               -translate-y-1/2!
-              text-gray-400!
+              text-[color:var(--vs-color-text-muted)]!
             "
           >
             {icon}
@@ -357,7 +357,7 @@ const Field = ({
             ${formControlClassName}
             ${
               icon
-                ? "pl-8 pr-3"
+                ? "pl-[var(--vs-space-8)] pr-[var(--vs-space-3)]"
                 : ""
             }
           `}
@@ -365,7 +365,7 @@ const Field = ({
       </div>
 
       {error && (
-        <p id={`${id}-error`} className="mt-1.5! text-[9px]! font-medium! text-red-500!">
+        <p id={`${id}-error`} className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-danger-500)]!">
           {error}
         </p>
       )}

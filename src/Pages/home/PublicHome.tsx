@@ -6,12 +6,12 @@ import PublicFooter from "./PublicFooter";
 
 const PublicHome = () => {
   return (
-    <main className="public-home px-4 sm:px-6 lg:px-24">
+    <main className="public-home px-[var(--vs-space-4)] sm:px-[var(--vs-space-6)] lg:px-[var(--vs-space-2)]4">
       <div className="h-17">
         <PublicHeader />
       </div>
 
-      <section className=" px-6 sm:px-8 ">
+      <section className=" px-[var(--vs-space-6)] sm:px-[var(--vs-space-8)] ">
         <PublicHero />
         <PublicCadreService />
         <PublicFooter/>

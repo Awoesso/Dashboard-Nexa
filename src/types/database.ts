@@ -161,14 +161,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_url": string | null,"bio": string | null,"created_at": string | null,"first_name": string | null,"id": string,"last_name": string | null,"phone": string | null,"store_name": string | null,"updated_at": string | null
+                    "avatar_url": string | null,"bio": string | null,"created_at": string | null,"first_name": string | null,"id": string,"last_name": string | null,"phone": string | null,"phone_country_code": string | null,"store_name": string | null,"updated_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_url"?: string | null,"bio"?: string | null,"created_at"?: string | null,"first_name"?: string | null,"id": string,"last_name"?: string | null,"phone"?: string | null,"store_name"?: string | null,"updated_at"?: string | null
+                    "avatar_url"?: string | null,"bio"?: string | null,"created_at"?: string | null,"first_name"?: string | null,"id": string,"last_name"?: string | null,"phone"?: string | null,"phone_country_code"?: string | null,"store_name"?: string | null,"updated_at"?: string | null
                   }
                   Update: {
-                    "avatar_url"?: string | null,"bio"?: string | null,"created_at"?: string | null,"first_name"?: string | null,"id"?: string,"last_name"?: string | null,"phone"?: string | null,"store_name"?: string | null,"updated_at"?: string | null
+                    "avatar_url"?: string | null,"bio"?: string | null,"created_at"?: string | null,"first_name"?: string | null,"id"?: string,"last_name"?: string | null,"phone"?: string | null,"phone_country_code"?: string | null,"store_name"?: string | null,"updated_at"?: string | null
                   }
                   Relationships: [
 

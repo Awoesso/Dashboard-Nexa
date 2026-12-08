@@ -101,23 +101,23 @@ const UserMenuPill = ({
           inline-flex!
           h-9!
           items-center!
-          gap-1.5!
-          rounded-full!
+          gap-[var(--vs-space-1-5)]!
+          rounded-[var(--vs-radius-full)]!
           border!
-          border-gray-200!
-          bg-white!
-          p-1!
-          pr-1.5!
+          border-[color:var(--vs-color-border-default)]!
+          bg-[color:var(--vs-color-surface-card)]!
+          p-[var(--vs-space-1)]!
+          pr-[var(--vs-space-1-5)]!
           transition-all!
-          hover:border-gray-300!
-          hover:bg-gray-50!
+          hover:border-[color:var(--vs-color-border-strong)]!
+          hover:bg-[color:var(--vs-color-surface-subtle)]!
           focus:outline-none!
           focus:ring-2!
-          focus:ring-orange-500/20!
+          focus:ring-[color:var(--vs-color-warning-500)]/20!
 
           sm:h-10!
-          sm:gap-2!
-          sm:pr-2!
+          sm:gap-[var(--vs-space-2)]!
+          sm:pr-[var(--vs-space-2)]!
 
           ${className}
         `}
@@ -127,10 +127,10 @@ const UserMenuPill = ({
             src={avatarUrl}
             alt={altText}
             onError={() => setAvatarLoadFailed(true)}
-            className="h-7! w-7! rounded-full! object-cover! sm:h-8! sm:w-8!"
+            className="h-7! w-7! rounded-[var(--vs-radius-full)]! object-cover! sm:h-8! sm:w-8!"
           />
         ) : (
-          <span className="flex h-7! w-7! items-center! justify-center! rounded-full! bg-gray-100! text-[10px]! font-semibold! text-gray-600! sm:h-8! sm:w-8!">
+          <span className="flex h-7! w-7! items-center! justify-center! rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-neutral-100)]! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-neutral-600)]! sm:h-8! sm:w-8!">
             {avatarInitials || <User size={16} aria-hidden="true" />}
           </span>
         )}
@@ -138,7 +138,7 @@ const UserMenuPill = ({
         <ChevronDown
           size={15}
           className={`
-            text-gray-500!
+            text-[color:var(--vs-color-text-secondary)]!
             transition-transform!
             duration-200!
 
@@ -157,17 +157,17 @@ const UserMenuPill = ({
             absolute!
             right-0!
             z-50!
-            mt-2!
+            mt-[var(--vs-space-2)]!
             w-44!
             origin-top-right!
-            rounded-xl!
+            rounded-[var(--vs-radius-xl)]!
             border!
-            border-gray-200!
-            bg-white!
-            p-1.5!
-            shadow-lg!
+            border-[color:var(--vs-color-border-default)]!
+            bg-[color:var(--vs-color-surface-card)]!
+            p-[var(--vs-space-1-5)]!
+            shadow-[var(--vs-shadow-utility-lg)]!
             ring-1!
-            ring-black/5!
+            ring-[color:var(--vs-color-palette-black)]/5!
 
             sm:w-48!
           "
@@ -181,24 +181,24 @@ const UserMenuPill = ({
               flex!
               w-full!
               items-center!
-              gap-2!
-              rounded-lg!
-              px-2.5!
-              py-2.5!
+              gap-[var(--vs-space-2)]!
+              rounded-[var(--vs-radius-lg)]!
+              px-[var(--vs-space-2-5)]!
+              py-[var(--vs-space-2-5)]!
               text-left!
-              text-[12px]!
+              text-[length:var(--vs-font-size-12)]!
               font-medium!
-              text-gray-700!
+              text-[color:var(--vs-color-neutral-700)]!
               transition-colors!
-              hover:bg-gray-100!
+              hover:bg-[color:var(--vs-color-neutral-100)]!
 
-              sm:px-3!
+              sm:px-[var(--vs-space-3)]!
               sm:text-sm!
             "
           >
             <User
               size={15}
-              className="shrink-0! text-gray-500!"
+              className="shrink-0! text-[color:var(--vs-color-text-secondary)]!"
             />
 
             <span>Profil</span>
@@ -213,30 +213,30 @@ const UserMenuPill = ({
               flex!
               w-full!
               items-center!
-              gap-2!
-              rounded-lg!
-              px-2.5!
-              py-2.5!
+              gap-[var(--vs-space-2)]!
+              rounded-[var(--vs-radius-lg)]!
+              px-[var(--vs-space-2-5)]!
+              py-[var(--vs-space-2-5)]!
               text-left!
-              text-[12px]!
+              text-[length:var(--vs-font-size-12)]!
               font-medium!
-              text-gray-700!
+              text-[color:var(--vs-color-neutral-700)]!
               transition-colors!
-              hover:bg-gray-100!
+              hover:bg-[color:var(--vs-color-neutral-100)]!
 
-              sm:px-3!
+              sm:px-[var(--vs-space-3)]!
               sm:text-sm!
             "
           >
             <Settings
               size={15}
-              className="shrink-0! text-gray-500!"
+              className="shrink-0! text-[color:var(--vs-color-text-secondary)]!"
             />
 
             <span>Paramètres</span>
           </Link>
 
-          <div className="my-1! h-px! bg-gray-100!" />
+          <div className="my-[var(--vs-space-1)]! h-px! bg-[color:var(--vs-color-neutral-100)]!" />
 
           {/* Logout */}
 
@@ -248,20 +248,20 @@ const UserMenuPill = ({
               flex!
               w-full!
               items-center!
-              gap-2!
-              rounded-lg!
-              px-2.5!
-              py-2.5!
+              gap-[var(--vs-space-2)]!
+              rounded-[var(--vs-radius-lg)]!
+              px-[var(--vs-space-2-5)]!
+              py-[var(--vs-space-2-5)]!
               text-left!
-              text-[12px]!
+              text-[length:var(--vs-font-size-12)]!
               font-medium!
-              text-red-500!
+              text-[color:var(--vs-color-danger-500)]!
               transition-colors!
-              hover:bg-red-50!
+              hover:bg-[color:var(--vs-color-status-error-surface)]!
               disabled:cursor-wait!
               disabled:opacity-60!
 
-              sm:px-3!
+              sm:px-[var(--vs-space-3)]!
               sm:text-sm!
             "
           >
@@ -273,7 +273,7 @@ const UserMenuPill = ({
             <span>{isSigningOut ? "Déconnexion…" : "Se déconnecter"}</span>
           </button>
           {signOutError && (
-            <p className="px-2.5 py-2 text-xs text-red-600" role="alert">
+            <p className="px-[var(--vs-space-2-5)] py-[var(--vs-space-2)] text-xs text-[color:var(--vs-color-danger-600)]" role="alert">
               {signOutError}
             </p>
           )}
@@ -285,10 +285,14 @@ const UserMenuPill = ({
 
 interface NavbarProps {
   onMenuClick?: () => void;
+  onAddProduct?: () => void;
+  isAddProductOpen?: boolean;
 }
 
 const Navbar = ({
   onMenuClick,
+  onAddProduct,
+  isAddProductOpen = false,
 }: NavbarProps) => {
   const { profile } = useProfile();
 
@@ -303,22 +307,22 @@ const Navbar = ({
         w-full!
         items-center!
         justify-between!
-        gap-2!
+        gap-[var(--vs-space-2)]!
         border-b!
-        border-gray-200!
-        bg-[#fafafa]!
-        px-3!
-        py-2!
+        border-[color:var(--vs-color-border-default)]!
+        bg-[color:var(--vs-color-surface-canvas)]!
+        px-[var(--vs-space-3)]!
+        py-[var(--vs-space-2)]!
 
-        sm:gap-3!
-        sm:px-4!
+        sm:gap-[var(--vs-space-3)]!
+        sm:px-[var(--vs-space-4)]!
 
-        lg:px-5!
+        lg:px-[var(--vs-space-5)]!
       "
     >
       {/* ================= LEFT SIDE ================= */}
 
-      <div className="flex! min-w-0! items-center! gap-2!">
+      <div className="flex! min-w-0! items-center! gap-[var(--vs-space-2)]!">
 
         {/* ================= MOBILE BURGER ================= */}
 
@@ -334,10 +338,10 @@ const Navbar = ({
     shrink-0!
     items-center!
     justify-center!
-    rounded-lg!
+    rounded-[var(--vs-radius-lg)]!
     
   
-    text-gray-600!
+    text-[color:var(--vs-color-neutral-600)]!
     transition-all!
     duration-200!
     ease-out!
@@ -347,7 +351,7 @@ const Navbar = ({
 
     focus:outline-none!
     focus:ring-2!
-    focus:ring-blue-500/20!
+    focus:ring-[color:var(--vs-color-primary-500)]/20!
 
     lg:hidden!
   "
@@ -371,7 +375,7 @@ const Navbar = ({
             truncate!
             app-page-title
             font-semibold!
-            text-gray-600!
+            text-[color:var(--vs-color-neutral-600)]!
           "
         >
           Tableau de bord
@@ -385,11 +389,11 @@ const Navbar = ({
           flex!
           shrink-0!
           items-center!
-          gap-1.5!
+          gap-[var(--vs-space-1-5)]!
 
-          sm:gap-3!
+          sm:gap-[var(--vs-space-3)]!
 
-          lg:gap-4!
+          lg:gap-[var(--vs-space-4)]!
         "
       >
         {/* ================= NOTIFICATIONS ================= */}
@@ -414,8 +418,12 @@ const Navbar = ({
         {/* ================= ADD PRODUCT ================= */}
 
     
-           <Link
-              to="/dashboard/products/new"
+           <button
+              type="button"
+              onClick={onAddProduct}
+              aria-label="Ajouter un produit"
+              aria-haspopup="dialog"
+              aria-expanded={isAddProductOpen}
               className="
                 inline-flex!
                 h-9!
@@ -424,19 +432,19 @@ const Navbar = ({
                 shrink-0!
                 items-center!
                 justify-center!
-                gap-1.5!
-                rounded-full!
-                bg-blue-600!
+                gap-[var(--vs-space-1-5)]!
+                rounded-[var(--vs-radius-full)]!
+                bg-[color:var(--vs-color-action-primary-background)]!
                 p-0!
-                sm:px-3.5!
-                text-[10px]!
+                sm:px-[var(--vs-space-3-5)]!
+                text-[length:var(--vs-font-size-10)]!
                 font-semibold!
-                text-white!
+                text-[color:var(--vs-color-neutral-0)]!
                 transition-all!
                 duration-150!
-                hover:bg-blue-700!
+                hover:bg-[color:var(--vs-color-action-primary-background-hover)]!
                 active:scale-[0.99]!
-                sm:text-[11px]!
+                sm:text-[length:var(--vs-font-size-11)]!
               "
             >
               <Plus
@@ -445,7 +453,7 @@ const Navbar = ({
               />
     
               <span className="hidden sm:inline">Ajouter un produit</span>
-            </Link>
+            </button>
       </div>
     </header>
   );

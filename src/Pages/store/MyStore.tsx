@@ -22,11 +22,11 @@ const MyStore = () => {
   };
 
   if (storeState.loading) {
-    return <section className="flex min-h-64 items-center justify-center text-[11px]! text-gray-500!" role="status">Chargement de votre boutique...</section>;
+    return <section className="flex min-h-64 items-center justify-center text-[length:var(--vs-font-size-11)]! text-[color:var(--vs-color-text-secondary)]!" role="status">Chargement de votre boutique...</section>;
   }
 
   return (
-    <div className="min-h-full! bg-[#fafafa]! px-3! py-4! sm:px-4! sm:py-5! lg:px-6! lg:py-6!">
+    <div className="min-h-full! bg-[color:var(--vs-color-surface-canvas)]! px-[var(--vs-space-3)]! py-[var(--vs-space-4)]! sm:px-[var(--vs-space-4)]! sm:py-[var(--vs-space-5)]! lg:px-[var(--vs-space-6)]! lg:py-[var(--vs-space-6)]!">
       <div className="mx-auto! w-full! max-w-[1280px]!">
         <StoreHeader
           name={storeState.store?.name ?? ""}
@@ -38,17 +38,17 @@ const MyStore = () => {
         />
 
         {storeState.error && (
-          <div className="mt-4 rounded-xl! border! border-red-200! bg-red-50! px-4 py-3 text-[11px]! text-red-700!" role="alert">
+          <div className="mt-[var(--vs-space-4)] rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-status-error-border)]! bg-[color:var(--vs-color-status-error-surface)]! px-[var(--vs-space-4)] py-[var(--vs-space-3)] text-[length:var(--vs-font-size-11)]! text-[color:var(--vs-color-status-error-text)]!" role="alert">
             {storeState.error}
           </div>
         )}
 
-        <div className="mt-5! grid! gap-5! lg:grid-cols-[190px_minmax(0,1fr)]! lg:gap-7!">
+        <div className="mt-[var(--vs-space-5)]! grid! gap-[var(--vs-space-5)]! lg:grid-cols-[190px_minmax(0,1fr)]! lg:gap-7!">
           <aside className="min-w-0! lg:sticky! lg:top-5! lg:self-start!">
             <StoreSidebar activeSection={activeSection} onSelect={selectSection} />
           </aside>
 
-          <main className="min-w-0! space-y-5!">
+          <main className="min-w-0! space-y-[var(--vs-space-5)]!">
             <StoreOverview
               store={storeState.store}
               productCount={storeState.productCount}

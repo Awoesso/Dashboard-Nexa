@@ -91,16 +91,16 @@ const NotificationSettings = () => {
           HEADER
       ===================================================== */}
 
-      <div className="mb-5!">
-        <div className="flex! items-center! gap-2.5!">
+      <div className="mb-[var(--vs-space-5)]!">
+        <div className="flex! items-center! gap-[var(--vs-space-2-5)]!">
         
 
-          <h2 className="app-section-title text-gray-900!">
+          <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]!">
             Notifications
           </h2>
         </div>
 
-        <p className="mt-1! max-w-xl! text-[10px]! font-medium! leading-relaxed! text-gray-500! sm:text-[11px]!">
+        <p className="mt-[var(--vs-space-1)]! max-w-xl! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
           Choisissez les activités pour lesquelles vous souhaitez recevoir des notifications.
         </p>
       </div>
@@ -109,7 +109,7 @@ const NotificationSettings = () => {
           SETTINGS LIST
       ===================================================== */}
 
-      <div className="divide-y! divide-gray-200! border-y! border-gray-200!">
+      <div className="divide-y! divide-[color:var(--vs-color-border-default)]! border-y! border-[color:var(--vs-color-border-default)]!">
         <NotificationItem
           icon={
             <ShoppingCart
@@ -171,16 +171,16 @@ const NotificationSettings = () => {
         />
       </div>
 
-      <div className="flex! min-w-0! items-center! justify-between! gap-4! border-b! border-gray-200! py-4!">
-        <div className="flex! min-w-0! items-start! gap-3!">
-          <div className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-xl! bg-blue-50! text-blue-600!">
+      <div className="flex! min-w-0! items-center! justify-between! gap-[var(--vs-space-4)]! border-b! border-[color:var(--vs-color-border-default)]! py-[var(--vs-space-4)]!">
+        <div className="flex! min-w-0! items-start! gap-[var(--vs-space-3)]!">
+          <div className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-[var(--vs-radius-xl)]! bg-[color:var(--vs-color-status-info-surface)]! text-[color:var(--vs-color-action-link-text)]!">
             <Bell size={15} strokeWidth={1.8} />
           </div>
           <div className="min-w-0!">
-            <p className="text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
+            <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
               Notifications push du navigateur
             </p>
-            <p className="mt-0.5! max-w-xl! text-[9px]! font-medium! leading-relaxed! text-gray-500! sm:text-[10px]!">
+            <p className="mt-0.5! max-w-xl! text-[length:var(--vs-font-size-9)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
               {permission === "denied"
                 ? "Les notifications sont bloquées dans les paramètres de votre navigateur."
                 : enabled
@@ -197,15 +197,15 @@ const NotificationSettings = () => {
           onClick={() => void (enabled ? disable() : enable())}
           disabled={!supported || permission === "denied" || pushLoading}
           className={`
-            relative! h-6! w-11! shrink-0! rounded-full! transition-colors!
-            focus:outline-none! focus:ring-1! focus:ring-blue-600/20!
+            relative! h-6! w-11! shrink-0! rounded-[var(--vs-radius-full)]! transition-colors!
+            focus:outline-none! focus:ring-1! focus:ring-[color:var(--vs-color-focus-ring)]/20!
             disabled:cursor-not-allowed! disabled:opacity-50!
-            ${enabled ? "bg-blue-600!" : "bg-gray-300!"}
+            ${enabled ? "bg-[color:var(--vs-color-action-primary-background)]!" : "bg-[color:var(--vs-color-neutral-300)]!"}
           `}
         >
           <span
             className={`
-              absolute! top-1! h-4! w-4! rounded-full! bg-white! shadow-sm!
+              absolute! top-1! h-4! w-4! rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-surface-card)]! shadow-[var(--vs-shadow-utility-sm)]!
               transition-transform! duration-200!
               ${enabled ? "translate-x-6!" : "translate-x-1!"}
             `}
@@ -214,7 +214,7 @@ const NotificationSettings = () => {
       </div>
 
       {pushError && (
-        <p role="alert" className="mt-2! text-[10px]! text-red-600!">
+        <p role="alert" className="mt-[var(--vs-space-2)]! text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-danger-600)]!">
           {pushError}
         </p>
       )}
@@ -224,13 +224,13 @@ const NotificationSettings = () => {
       ===================================================== */}
 
       {saved && (
-        <div className="mt-4! flex! items-center! gap-2! text-green-600!">
+        <div className="mt-[var(--vs-space-4)]! flex! items-center! gap-[var(--vs-space-2)]! text-[color:var(--vs-color-success-600)]!">
           <Check
             size={14}
             strokeWidth={2.2}
           />
 
-          <p className="text-[10px]! font-semibold! sm:text-[11px]!">
+          <p className="text-[length:var(--vs-font-size-10)]! font-semibold! sm:text-[length:var(--vs-font-size-11)]!">
             Notification preferences saved.
           </p>
         </div>
@@ -240,7 +240,7 @@ const NotificationSettings = () => {
           ACTIONS
       ===================================================== */}
 
-      <div className="mt-5! flex! justify-end!">
+      <div className="mt-[var(--vs-space-5)]! flex! justify-end!">
         <Button
           variant="primary"
           type="button"
@@ -275,8 +275,8 @@ const NotificationItem = ({
   onChange,
 }: NotificationItemProps) => {
   return (
-    <div className="flex! min-w-0! items-center! justify-between! gap-4! py-4!">
-      <div className="flex! min-w-0! flex-1! items-start! gap-3!">
+    <div className="flex! min-w-0! items-center! justify-between! gap-[var(--vs-space-4)]! py-[var(--vs-space-4)]!">
+      <div className="flex! min-w-0! flex-1! items-start! gap-[var(--vs-space-3)]!">
         {/* ICON */}
 
         <div
@@ -287,11 +287,11 @@ const NotificationItem = ({
             shrink-0!
             items-center!
             justify-center!
-            rounded-xl!
+            rounded-[var(--vs-radius-xl)]!
             ${
               checked
-                ? "bg-blue-50! text-blue-600!"
-                : "bg-gray-50! text-gray-500!"
+                ? "bg-[color:var(--vs-color-status-info-surface)]! text-[color:var(--vs-color-action-link-text)]!"
+                : "bg-[color:var(--vs-color-surface-subtle)]! text-[color:var(--vs-color-text-secondary)]!"
             }
           `}
         >
@@ -301,11 +301,11 @@ const NotificationItem = ({
         {/* TEXT */}
 
         <div className="min-w-0!">
-          <p className="text-[11px]! font-semibold! text-gray-900! sm:text-xs!">
+          <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
             {title}
           </p>
 
-          <p className="mt-0.5! max-w-xl! text-[9px]! font-medium! leading-relaxed! text-gray-500! sm:text-[10px]!">
+          <p className="mt-0.5! max-w-xl! text-[length:var(--vs-font-size-9)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
             {description}
           </p>
         </div>
@@ -324,16 +324,16 @@ const NotificationItem = ({
     h-6!
     w-11!
     shrink-0!
-    rounded-full!
+    rounded-[var(--vs-radius-full)]!
     transition-colors!
     duration-200!
     focus:outline-none!
     focus:ring-1!
-    focus:ring-blue-600/20!
+    focus:ring-[color:var(--vs-color-focus-ring)]/20!
     ${
       checked
-        ? "bg-blue-600!"
-        : "bg-gray-300!"
+        ? "bg-[color:var(--vs-color-action-primary-background)]!"
+        : "bg-[color:var(--vs-color-neutral-300)]!"
     }
   `}
 >
@@ -344,9 +344,9 @@ const NotificationItem = ({
       top-1!
       h-4!
       w-4!
-      rounded-full!
-      bg-white!
-      shadow-sm!
+      rounded-[var(--vs-radius-full)]!
+      bg-[color:var(--vs-color-surface-card)]!
+      shadow-[var(--vs-shadow-utility-sm)]!
       transition-transform!
       duration-200!
       ${

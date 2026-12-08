@@ -4,6 +4,7 @@ import {
   getProductImageAccessErrorMessage,
 } from "./productImageAccess";
 import {
+  MAX_PRODUCT_IMAGES,
   prepareProductImageForUpload,
   validateProductImageCount,
 } from "../lib/productImageUtils";
@@ -760,7 +761,11 @@ export const updateProductWithAssets = async (
   );
 
   const newImages = assets.images ?? [];
-  validateProductImageCount(requestedPaths.length + newImages.length);
+  if (newImages.length > 0 || requestedPaths.length <= MAX_PRODUCT_IMAGES) {
+    validateProductImageCount(requestedPaths.length + newImages.length);
+  } else if (requestedPaths.length > (currentImages ?? []).length) {
+    throw new Error("One or more selected product images are invalid.");
+  }
 
   const slug =
     product.name.trim() === existingProduct.name

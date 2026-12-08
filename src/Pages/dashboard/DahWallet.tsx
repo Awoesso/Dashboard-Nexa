@@ -161,21 +161,21 @@ const DahWallet = () => {
     : "—";
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
+    <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
 
       {/* ================= HEADER ================= */}
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
 
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-[var(--vs-space-2)]">
 
           <Wallet
             size={19}
             strokeWidth={1.8}
-            className="shrink-0 text-gray-500"
+            className="shrink-0 text-[color:var(--vs-color-text-secondary)]"
           />
 
-          <span className="truncate text-[14px]! font-semibold text-gray-900">
+          <span className="truncate text-[length:var(--vs-font-size-14)]! font-semibold text-[color:var(--vs-color-text-primary)]">
             Revenus encaissés
           </span>
 
@@ -187,43 +187,43 @@ const DahWallet = () => {
 
       <div
         className="
-          mt-4
-          rounded-2xl
+          mt-[var(--vs-space-4)]
+          rounded-[var(--vs-radius-2xl)]
           border
-          border-gray-200
-          bg-[#fafafa]
-          p-4
-          sm:p-5
+          border-[color:var(--vs-color-border-default)]
+          bg-[color:var(--vs-color-surface-canvas)]
+          p-[var(--vs-space-4)]
+          sm:p-[var(--vs-space-5)]
         "
       >
 
         <div className="text-center">
 
-          <p className="text-[10px]! font-medium text-gray-500">
+          <p className="text-[length:var(--vs-font-size-10)]! font-medium text-[color:var(--vs-color-text-secondary)]">
             Total des paiements reçus
           </p>
 
           {loading ? (
-            <p className="mt-1 text-[20px]! font-semibold tracking-tight text-gray-900 sm:text-[22px]!">
+            <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-20)]! font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-22)]!">
               —
             </p>
           ) : error ? (
-            <p className="mt-1 text-xs font-medium text-red-600">
+            <p className="mt-[var(--vs-space-1)] text-xs font-medium text-[color:var(--vs-color-danger-600)]">
               Revenus indisponibles
             </p>
           ) : wallet?.balances.length ? (
-            <ul className="mt-2 space-y-1">
+            <ul className="mt-[var(--vs-space-2)] space-y-[var(--vs-space-1)]">
               {wallet.balances.map(({ currency, amount }) => (
                 <li
                   key={currency}
-                  className="text-[20px] font-semibold tracking-tight text-gray-900 sm:text-[22px]"
+                  className="text-[length:var(--vs-font-size-20)] font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-22)]"
                 >
                   {formatAmount(amount, currency)}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-1 text-[20px]! font-semibold tracking-tight text-gray-900 sm:text-[22px]!">
+            <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-20)]! font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-22)]!">
               0 XOF
             </p>
           )}
@@ -233,25 +233,32 @@ const DahWallet = () => {
         <Link
           to="/dashboard/leaderboard"
           className="
-            mt-4
+            mt-[var(--vs-space-4)]
             inline-flex
+            h-9
+            min-h-9
             w-full
+            cursor-pointer
             items-center
             justify-center
-            gap-1.5
-            rounded-lg
-            bg-blue-900
-            px-4
-            py-2.5
-            text-[12px]!
+            gap-[var(--vs-space-1-5)]
+            rounded-[var(--vs-radius-full)]
+            bg-[color:var(--vs-color-action-primary-background)]
+            px-[var(--vs-space-3-5)]
+            text-[length:var(--vs-font-size-10)]!
             font-semibold
-            text-white
-            transition-colors
-            hover:bg-blue-800
-            focus:outline-none
-            focus:ring-2
-            focus:ring-blue-500/30
-            sm:text-[13px]!
+            leading-none
+            text-[color:var(--vs-color-action-primary-text)]
+            transition-all
+            duration-150
+            ease-in-out
+            hover:bg-[color:var(--vs-color-action-primary-background-hover)]
+            active:scale-[0.99]
+            focus-visible:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-[color:var(--vs-color-focus-ring)]
+            focus-visible:ring-offset-2
+            sm:text-[length:var(--vs-font-size-11)]!
           "
         >
           Consulter les commandes
@@ -263,7 +270,7 @@ const DahWallet = () => {
             type="button"
             onClick={retryWallet}
             disabled={loading}
-            className="mt-3! w-full!"
+            className="mt-[var(--vs-space-3)]! w-full!"
           >
             {loading ? "Actualisation en cours…" : "Réessayer"}
           </Button>
@@ -273,27 +280,27 @@ const DahWallet = () => {
 
       {/* ================= DETAILS ================= */}
 
-      <div className="mt-4 divide-y divide-gray-100 border-t border-gray-100">
+      <div className="mt-[var(--vs-space-4)] divide-y divide-[color:var(--vs-color-border-subtle)] border-t border-[color:var(--vs-color-border-subtle)]">
 
         {/* Activity */}
 
-        <div className="flex items-center justify-between gap-4 py-3">
+        <div className="flex items-center justify-between gap-[var(--vs-space-4)] py-[var(--vs-space-3)]">
 
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex min-w-0 items-center gap-[var(--vs-space-2)]">
 
             <Clock
               size={12}
               strokeWidth={1.8}
-              className="shrink-0 text-gray-600"
+              className="shrink-0 text-[color:var(--vs-color-neutral-600)]"
             />
 
-            <span className="truncate text-[12px]! font-medium text-gray-500">
+            <span className="truncate text-[length:var(--vs-font-size-12)]! font-medium text-[color:var(--vs-color-text-secondary)]">
               Dernière activité
             </span>
 
           </div>
 
-          <span className="shrink-0 text-[10px]! font-semibold text-gray-700">
+          <span className="shrink-0 text-[length:var(--vs-font-size-10)]! font-semibold text-[color:var(--vs-color-neutral-700)]">
             {loading ? "—" : lastActivity}
           </span>
 

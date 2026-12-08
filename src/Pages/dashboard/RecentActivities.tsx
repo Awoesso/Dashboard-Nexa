@@ -20,20 +20,20 @@ const activityStyles: Record<
 > = {
   order: {
     icon: Wallet,
-    container: "bg-orange-100",
-    iconColor: "text-orange-500",
+    container: "bg-[color:var(--vs-color-warning-100)]",
+    iconColor: "text-[color:var(--vs-color-warning-500)]",
   },
 
   notification: {
     icon: Download,
-    container: "bg-blue-100",
-    iconColor: "text-blue-500",
+    container: "bg-[color:var(--vs-color-info-100)]",
+    iconColor: "text-[color:var(--vs-color-info-500)]",
   },
 
   payment: {
     icon: CircleCheck,
-    container: "bg-green-100",
-    iconColor: "text-green-500",
+    container: "bg-[color:var(--vs-color-success-100)]",
+    iconColor: "text-[color:var(--vs-color-success-500)]",
   },
 };
 
@@ -129,13 +129,13 @@ const RecentActivities = ({
   ];
 
   return (
-    <section className="w-full min-w-0 rounded-2xl border border-gray-200 bg-white p-3.5 sm:p-4">
+    <section className="w-full min-w-0 rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-3-5)] sm:p-[var(--vs-space-4)]">
 
       {/* Header */}
 
-      <div className="flex min-w-0 items-center justify-between gap-3">
+      <div className="flex min-w-0 items-center justify-between gap-[var(--vs-space-3)]">
 
-        <h2 className="app-section-title min-w-0 truncate text-gray-900">
+        <h2 className="app-section-title min-w-0 truncate text-[color:var(--vs-color-text-primary)]">
           Activité récente
         </h2>
 
@@ -143,7 +143,7 @@ const RecentActivities = ({
           type="button"
           aria-expanded={showAll}
           onClick={() => setShowAll((current) => !current)}
-          className="shrink-0 rounded-full border border-gray-200 px-2.5 py-1 !text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50"
+          className="shrink-0 rounded-[var(--vs-radius-full)] border border-[color:var(--vs-color-border-default)] px-[var(--vs-space-2-5)] py-[var(--vs-space-1)] !text-xs font-medium text-[color:var(--vs-color-neutral-700)] transition-colors hover:bg-[color:var(--vs-color-state-hover-surface)]"
         >
           {showAll ? "Afficher moins" : "Tout afficher"}
         </button>
@@ -152,7 +152,7 @@ const RecentActivities = ({
 
       {/* Filter */}
 
-      <div className="mt-3 flex w-full gap-1 rounded-full border border-gray-200 bg-gray-50 p-1 sm:gap-1.5">
+      <div className="mt-[var(--vs-space-3)] flex w-full gap-[var(--vs-space-1)] rounded-[var(--vs-radius-full)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-subtle)] p-[var(--vs-space-1)] sm:gap-[var(--vs-space-1-5)]">
 
         {filters.map(({ id, label }) => (
           <button
@@ -163,10 +163,10 @@ const RecentActivities = ({
               setFilter(id);
               setShowAll(false);
             }}
-            className={`min-w-0 flex-1 rounded-full border px-1.5 py-2 !text-[11px] font-semibold transition-colors sm:!text-[11.5px] ${
+            className={`min-w-0 flex-1 rounded-[var(--vs-radius-full)] border px-[var(--vs-space-1-5)] py-[var(--vs-space-2)] !text-[length:var(--vs-font-size-11)] font-semibold transition-colors sm:!text-[11.5px] ${
               filter === id
-                ? "border-gray-200 bg-white text-gray-800 shadow-sm"
-                : "border-transparent text-gray-500 hover:text-gray-700"
+                ? "border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] text-[color:var(--vs-color-neutral-800)] shadow-[var(--vs-shadow-utility-sm)]"
+                : "border-transparent text-[color:var(--vs-color-text-secondary)] hover:text-[color:var(--vs-color-neutral-700)]"
             }`}
           >
             {label}
@@ -177,10 +177,10 @@ const RecentActivities = ({
 
       {/* Activities */}
 
-      <div className="mt-3 divide-y divide-gray-100">
+      <div className="mt-[var(--vs-space-3)] divide-y divide-[color:var(--vs-color-border-subtle)]">
 
         {filteredActivities.length === 0 ? (
-          <div className="py-6 text-center text-[11px] text-gray-400">
+          <div className="py-[var(--vs-space-6)] text-center text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-text-muted)]">
             Aucune activité pour cette période.
           </div>
         ) : (
@@ -195,9 +195,9 @@ const RecentActivities = ({
                   flex
                   min-w-0
                   items-center
-                  gap-2
-                  py-2.5
-                  sm:gap-2.5
+                  gap-[var(--vs-space-2)]
+                  py-[var(--vs-space-2-5)]
+                  sm:gap-[var(--vs-space-2-5)]
                 "
               >
 
@@ -209,7 +209,7 @@ const RecentActivities = ({
                     h-7 w-7
                     shrink-0
                     items-center justify-center
-                    rounded-full
+                    rounded-[var(--vs-radius-full)]
                     ${style.container}
                   `}
                 >
@@ -224,11 +224,11 @@ const RecentActivities = ({
 
                 <div className="min-w-0 flex-1">
 
-                  <p className="truncate !text-[12px] font-medium text-gray-800">
+                  <p className="truncate !text-[length:var(--vs-font-size-12)] font-medium text-[color:var(--vs-color-neutral-800)]">
                     {activity.title}
                   </p>
 
-                  <p className="truncate !text-[0.675rem] font-normal text-gray-400">
+                  <p className="truncate !text-[0.675rem] font-normal text-[color:var(--vs-color-text-muted)]">
                     {activity.description}
                   </p>
 
@@ -241,11 +241,11 @@ const RecentActivities = ({
                     max-w-[55px]
                     shrink-0
                     truncate
-                    !text-[9px]
+                    !text-[length:var(--vs-font-size-9)]
                     font-semibold
-                    text-gray-700
+                    text-[color:var(--vs-color-neutral-700)]
                     sm:max-w-none
-                    sm:!text-[10px]
+                    sm:!text-[length:var(--vs-font-size-10)]
                   "
                 >
                   {formatRelativeTime(activity.createdAt)}

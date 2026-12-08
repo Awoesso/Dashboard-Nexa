@@ -1,5 +1,4 @@
-import { lazy, Suspense, useState } from "react";
-import { RotateCw } from "lucide-react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useDashboard } from "@/hooks/useDashboard";
 import GlobalStatCard from "./GlobalStatCard";
 import DocPerformance from "./DOCPERFORMANCE";
@@ -15,23 +14,21 @@ const DashChart = lazy(() => import("./DashChart"));
 
 interface WelcomeMessage {
   title: string;
-  subtitle: string;
 }
 
 const WELCOME_MESSAGES: WelcomeMessage[] = [
   {
     title: "Ravi de vous retrouver",
-    subtitle: "Votre activité et vos produits sont réunis dans votre espace.",
   },
   {
     title: "Et si vous faisiez grandir votre activité ?",
-    subtitle: "Consultez vos statistiques et ajoutez de nouveaux produits.",
   },
   {
     title: "Bienvenue dans votre espace",
-    subtitle: "Suivez votre activité et gérez votre boutique en toute simplicité.",
   },
 ];
+
+const WELCOME_MESSAGE_INTERVAL = 20 * 60 * 60 * 1000;
 
 // ================= DASHBOARD =================
 
@@ -40,6 +37,14 @@ const Dashboard = () => {
     () => Math.floor(Math.random() * WELCOME_MESSAGES.length),
   );
   const currentMessage = WELCOME_MESSAGES[messageIndex];
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setMessageIndex((index) => (index + 1) % WELCOME_MESSAGES.length);
+    }, WELCOME_MESSAGE_INTERVAL);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   const {
     profile,
@@ -63,75 +68,79 @@ const Dashboard = () => {
 
   if (profileLoading || dashboardLoading) {
     return (
-      <div className="min-h-screen bg-[#fafafa] px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6">
-        <div className="animate-pulse">
+      <div
+        className="min-h-screen bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-spacing-page-inline)] py-[var(--vs-spacing-page-block)]"
+        role="status"
+        aria-label="Chargement du tableau de bord"
+      >
+        <div>
           {/* Header Skeleton */}
           <section>
-            <div className="skeleton h-5 w-48 rounded-md sm:h-6 sm:w-56" />
-            <div className="skeleton mt-2 h-3 w-64 max-w-full rounded-md sm:h-3.5 sm:w-80" />
+            <div className="skeleton h-5 w-48 rounded-[var(--vs-radius-md)] sm:h-6 sm:w-56" />
+            <div className="skeleton mt-[var(--vs-space-2)] h-3 w-64 max-w-full rounded-[var(--vs-radius-md)] sm:h-3.5 sm:w-80" />
           </section>
 
           {/* Grid Skeleton */}
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)]">
+          <div className="mt-[var(--vs-space-4)] grid grid-cols-1 gap-[var(--vs-space-4)] sm:mt-[var(--vs-space-5)] lg:grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)]">
             {/* Left Column */}
-            <div className="grid min-w-0 gap-4">
-              <section className="min-w-0 rounded-2xl border border-gray-200 bg-white p-3 sm:p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <div className="skeleton h-7 w-7 shrink-0 rounded-full" />
-                    <div className="skeleton h-3 w-32 rounded-md sm:h-3.5 sm:w-36" />
+            <div className="grid min-w-0 gap-[var(--vs-space-4)]">
+              <section className="min-w-0 rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-3)] sm:p-[var(--vs-space-4)]">
+                <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
+                  <div className="flex min-w-0 items-center gap-[var(--vs-space-2)]">
+                    <div className="skeleton h-7 w-7 shrink-0 rounded-[var(--vs-radius-full)]" />
+                    <div className="skeleton h-3 w-32 rounded-[var(--vs-radius-md)] sm:h-3.5 sm:w-36" />
                   </div>
-                  <div className="skeleton h-7 w-16 shrink-0 rounded-full sm:h-8 sm:w-20" />
+                  <div className="skeleton h-7 w-16 shrink-0 rounded-[var(--vs-radius-full)] sm:h-8 sm:w-20" />
                 </div>
 
-                <div className="mt-3 min-w-0 overflow-hidden">
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="mt-[var(--vs-space-3)] min-w-0 overflow-hidden">
+                  <div className="grid grid-cols-2 gap-[var(--vs-space-3)] sm:grid-cols-4">
                     {[...Array(4)].map((_, i) => (
-                      <div key={i} className="rounded-xl border border-gray-100 p-3">
-                        <div className="skeleton h-3 w-16 rounded-md" />
-                        <div className="skeleton mt-2 h-6 w-20 rounded-md" />
-                        <div className="skeleton mt-2 h-2.5 w-14 rounded-md" />
+                      <div key={i} className="rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-subtle)] p-[var(--vs-space-3)]">
+                        <div className="skeleton h-3 w-16 rounded-[var(--vs-radius-md)]" />
+                        <div className="skeleton mt-[var(--vs-space-2)] h-6 w-20 rounded-[var(--vs-radius-md)]" />
+                        <div className="skeleton mt-[var(--vs-space-2)] h-2.5 w-14 rounded-[var(--vs-radius-md)]" />
                       </div>
                     ))}
                   </div>
                 </div>
               </section>
 
-              <section className="min-w-0 rounded-2xl border border-gray-200 bg-white p-3 sm:p-4">
-                <div className="flex items-center justify-between gap-3">
+              <section className="min-w-0 rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-3)] sm:p-[var(--vs-space-4)]">
+                <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
                   <div>
-                    <div className="skeleton h-3.5 w-36 rounded-md" />
-                    <div className="skeleton mt-1.5 h-2.5 w-48 rounded-md" />
+                    <div className="skeleton h-3.5 w-36 rounded-[var(--vs-radius-md)]" />
+                    <div className="skeleton mt-[var(--vs-space-1-5)] h-2.5 w-48 rounded-[var(--vs-radius-md)]" />
                   </div>
-                  <div className="skeleton h-7 w-16 rounded-md" />
+                  <div className="skeleton h-7 w-16 rounded-[var(--vs-radius-md)]" />
                 </div>
-                <div className="mt-4 space-y-3">
-                  <div className="skeleton h-2.5 w-full rounded-full" />
-                  <div className="grid grid-cols-3 gap-3">
-                    <div className="skeleton h-8 rounded-lg" />
-                    <div className="skeleton h-8 rounded-lg" />
-                    <div className="skeleton h-8 rounded-lg" />
+                <div className="mt-[var(--vs-space-4)] space-y-[var(--vs-space-3)]">
+                  <div className="skeleton h-2.5 w-full rounded-[var(--vs-radius-full)]" />
+                  <div className="grid grid-cols-3 gap-[var(--vs-space-3)]">
+                    <div className="skeleton h-8 rounded-[var(--vs-radius-lg)]" />
+                    <div className="skeleton h-8 rounded-[var(--vs-radius-lg)]" />
+                    <div className="skeleton h-8 rounded-[var(--vs-radius-lg)]" />
                   </div>
-                  <div className="skeleton h-20 w-full rounded-xl" />
+                  <div className="skeleton h-20 w-full rounded-[var(--vs-radius-xl)]" />
                 </div>
               </section>
 
-              <section className="min-w-0 rounded-2xl border border-gray-200 bg-white p-3 sm:p-4">
-                <div className="flex items-center justify-between gap-3">
+              <section className="min-w-0 rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-3)] sm:p-[var(--vs-space-4)]">
+                <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
                   <div>
-                    <div className="skeleton h-3.5 w-28 rounded-md" />
-                    <div className="skeleton mt-1.5 h-2.5 w-44 rounded-md" />
+                    <div className="skeleton h-3.5 w-28 rounded-[var(--vs-radius-md)]" />
+                    <div className="skeleton mt-[var(--vs-space-1-5)] h-2.5 w-44 rounded-[var(--vs-radius-md)]" />
                   </div>
-                  <div className="skeleton h-7 w-20 rounded-md" />
+                  <div className="skeleton h-7 w-20 rounded-[var(--vs-radius-md)]" />
                 </div>
-                <div className="mt-5">
-                  <div className="relative h-56 overflow-hidden rounded-xl border border-gray-100 bg-gray-50/40">
+                <div className="mt-[var(--vs-space-5)]">
+                  <div className="relative h-56 overflow-hidden rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-subtle)]/40">
                     <div className="absolute inset-x-3 bottom-3 top-3 flex flex-col justify-between">
                       {[...Array(5)].map((_, i) => (
                         <div key={i} className="skeleton h-px w-full" />
                       ))}
                     </div>
-                    <div className="absolute bottom-6 left-4 right-4 flex h-36 items-end gap-2">
+                    <div className="absolute bottom-6 left-4 right-4 flex h-36 items-end gap-[var(--vs-space-2)]">
                       {[35, 50, 42, 67, 58, 75, 63, 82].map((height, i) => (
                         <div
                           key={i}
@@ -141,11 +150,11 @@ const Dashboard = () => {
                       ))}
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-3">
-                    <div className="skeleton h-2.5 w-16 rounded-md" />
-                    <div className="flex gap-2">
-                      <div className="skeleton h-2.5 w-12 rounded-md" />
-                      <div className="skeleton h-2.5 w-12 rounded-md" />
+                  <div className="mt-[var(--vs-space-3)] flex items-center justify-between gap-[var(--vs-space-3)]">
+                    <div className="skeleton h-2.5 w-16 rounded-[var(--vs-radius-md)]" />
+                    <div className="flex gap-[var(--vs-space-2)]">
+                      <div className="skeleton h-2.5 w-12 rounded-[var(--vs-radius-md)]" />
+                      <div className="skeleton h-2.5 w-12 rounded-[var(--vs-radius-md)]" />
                     </div>
                   </div>
                 </div>
@@ -153,49 +162,49 @@ const Dashboard = () => {
             </div>
 
             {/* Right Column */}
-            <div className="grid min-w-0 gap-4">
-              <section className="min-w-0 rounded-2xl border border-gray-200 bg-white p-3 sm:p-4">
+            <div className="grid min-w-0 gap-[var(--vs-space-4)]">
+              <section className="min-w-0 rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-3)] sm:p-[var(--vs-space-4)]">
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="skeleton h-3.5 w-20 rounded-md" />
-                    <div className="skeleton mt-1.5 h-2.5 w-32 rounded-md" />
+                    <div className="skeleton h-3.5 w-20 rounded-[var(--vs-radius-md)]" />
+                    <div className="skeleton mt-[var(--vs-space-1-5)] h-2.5 w-32 rounded-[var(--vs-radius-md)]" />
                   </div>
-                  <div className="skeleton h-7 w-7 rounded-lg" />
+                  <div className="skeleton h-7 w-7 rounded-[var(--vs-radius-lg)]" />
                 </div>
-                <div className="mt-5">
-                  <div className="skeleton h-7 w-32 rounded-md" />
-                  <div className="skeleton mt-2 h-2.5 w-28 rounded-md" />
+                <div className="mt-[var(--vs-space-5)]">
+                  <div className="skeleton h-7 w-32 rounded-[var(--vs-radius-md)]" />
+                  <div className="skeleton mt-[var(--vs-space-2)] h-2.5 w-28 rounded-[var(--vs-radius-md)]" />
                 </div>
-                <div className="mt-5 grid grid-cols-2 gap-2">
-                  <div className="rounded-lg bg-gray-50 p-3">
-                    <div className="skeleton h-2.5 w-16 rounded-md" />
-                    <div className="skeleton mt-2 h-4 w-20 rounded-md" />
+                <div className="mt-[var(--vs-space-5)] grid grid-cols-2 gap-[var(--vs-space-2)]">
+                  <div className="rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-surface-subtle)] p-[var(--vs-space-3)]">
+                    <div className="skeleton h-2.5 w-16 rounded-[var(--vs-radius-md)]" />
+                    <div className="skeleton mt-[var(--vs-space-2)] h-4 w-20 rounded-[var(--vs-radius-md)]" />
                   </div>
-                  <div className="rounded-lg bg-gray-50 p-3">
-                    <div className="skeleton h-2.5 w-16 rounded-md" />
-                    <div className="skeleton mt-2 h-4 w-20 rounded-md" />
+                  <div className="rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-surface-subtle)] p-[var(--vs-space-3)]">
+                    <div className="skeleton h-2.5 w-16 rounded-[var(--vs-radius-md)]" />
+                    <div className="skeleton mt-[var(--vs-space-2)] h-4 w-20 rounded-[var(--vs-radius-md)]" />
                   </div>
                 </div>
-                <div className="skeleton mt-4 h-9 w-full rounded-lg" />
+                <div className="skeleton mt-[var(--vs-space-4)] h-9 w-full rounded-[var(--vs-radius-lg)]" />
               </section>
 
-              <section className="min-w-0 rounded-2xl border border-gray-200 bg-white p-3 sm:p-4">
-                <div className="flex items-center justify-between gap-3">
+              <section className="min-w-0 rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-3)] sm:p-[var(--vs-space-4)]">
+                <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
                   <div>
-                    <div className="skeleton h-3.5 w-32 rounded-md" />
-                    <div className="skeleton mt-1.5 h-2.5 w-40 rounded-md" />
+                    <div className="skeleton h-3.5 w-32 rounded-[var(--vs-radius-md)]" />
+                    <div className="skeleton mt-[var(--vs-space-1-5)] h-2.5 w-40 rounded-[var(--vs-radius-md)]" />
                   </div>
-                  <div className="skeleton h-6 w-14 rounded-md" />
+                  <div className="skeleton h-6 w-14 rounded-[var(--vs-radius-md)]" />
                 </div>
-                <div className="mt-4 space-y-3">
+                <div className="mt-[var(--vs-space-4)] space-y-[var(--vs-space-3)]">
                   {[...Array(4)].map((_, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <div className="skeleton h-8 w-8 shrink-0 rounded-full" />
+                    <div key={i} className="flex items-center gap-[var(--vs-space-3)]">
+                      <div className="skeleton h-8 w-8 shrink-0 rounded-[var(--vs-radius-full)]" />
                       <div className="min-w-0 flex-1">
-                        <div className="skeleton h-2.5 w-24 rounded-md" />
-                        <div className="skeleton mt-1.5 h-2 w-32 rounded-md" />
+                        <div className="skeleton h-2.5 w-24 rounded-[var(--vs-radius-md)]" />
+                        <div className="skeleton mt-[var(--vs-space-1-5)] h-2 w-32 rounded-[var(--vs-radius-md)]" />
                       </div>
-                      <div className="skeleton h-2.5 w-10 rounded-md" />
+                      <div className="skeleton h-2.5 w-10 rounded-[var(--vs-radius-md)]" />
                     </div>
                   ))}
                 </div>
@@ -211,14 +220,14 @@ const Dashboard = () => {
 
   if (profileError || dashboardError) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#fafafa] px-4">
-        <div className="bg-white p-5 text-center rounded-xl border border-gray-200">
-          <p className="text-sm font-medium text-red-600">
+      <div className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-space-4)]">
+        <div className="rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-5)] text-center">
+          <p className="text-sm font-medium text-[color:var(--vs-color-danger-600)]">
             {profileError
               ? "Impossible de charger votre profil."
               : "Impossible de charger le dashboard."}
           </p>
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-text-secondary)]">
             {profileError ?? dashboardError}
           </p>
           <Button
@@ -228,7 +237,7 @@ const Dashboard = () => {
               void refreshProfile();
               void refreshDashboard();
             }}
-            className="mt-4!"
+            className="mt-[var(--vs-space-4)]!"
           >
             Réessayer
           </Button>
@@ -242,54 +251,39 @@ const Dashboard = () => {
   const firstName = profile?.first_name?.trim();
 
   return (
-    <div className="min-h-screen bg-[#fafafa] px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6">
+    <div className="min-h-screen bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-spacing-page-inline)] py-[var(--vs-spacing-page-block)]">
       {/* Header */}
       <section>
-        <h1 className="app-page-title text-gray-800">
+        <h1 className="app-page-title text-[color:var(--vs-color-text-primary)]">
           {firstName ? `Bonjour, ${firstName} !` : "Bienvenue !"}
         </h1>
-        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <p className="app-page-description text-gray-700">
+        <div className="mt-[var(--vs-space-1)]">
+          <p className="app-page-description text-[color:var(--vs-color-text-secondary)]">
             {currentMessage.title}
           </p>
-          <p className="app-page-description text-gray-500">
-            {currentMessage.subtitle}
-          </p>
-          <Button
-            variant="secondary"
-            type="button"
-            onClick={() =>
-              setMessageIndex((index) => (index + 1) % WELCOME_MESSAGES.length)
-            }
-            aria-label="Afficher un autre message de bienvenue"
-          >
-            <RotateCw size={12} />
-            Changer
-          </Button>
         </div>
       </section>
 
       {/* Grid */}
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)]">
+      <div className="mt-[var(--vs-space-4)] grid grid-cols-1 gap-[var(--vs-space-4)] sm:mt-[var(--vs-space-5)] lg:grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)]">
         {/* Left Column */}
-        <div className="grid min-w-0 gap-4">
-          <section className="min-w-0 rounded-2xl border border-gray-200 bg-white p-3 sm:p-4">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-2">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white">
-                  <span className="text-[10px]">✦</span>
+        <div className="grid min-w-0 gap-[var(--vs-space-4)]">
+          <section className="min-w-0 rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-3)] sm:p-[var(--vs-space-4)]">
+            <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
+              <div className="flex min-w-0 items-center gap-[var(--vs-space-2)]">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-surface-inverse)] text-[color:var(--vs-color-text-inverse)]">
+                  <span className="text-[length:var(--vs-font-size-10)]">✦</span>
                 </div>
-                <span className="app-section-title truncate text-gray-900">
+                <span className="app-section-title truncate text-[color:var(--vs-color-text-primary)]">
                   Résumé de votre activité
                 </span>
               </div>
 
             </div>
 
-            <div className="mt-3 min-w-0 overflow-hidden">
+            <div className="mt-[var(--vs-space-3)] min-w-0 overflow-hidden">
               <GlobalStatCard
                 stats={stats}
-                period="Depuis le début"
               />
             </div>
           </section>
@@ -310,7 +304,7 @@ const Dashboard = () => {
         </div>
 
         {/* Right Column */}
-        <div className="grid min-w-0 gap-4">
+        <div className="grid min-w-0 gap-[var(--vs-space-4)]">
           <div className="min-w-0">
             <DashWallet />
           </div>

@@ -135,41 +135,133 @@ after(async () => {
   await vite.close();
 });
 
-test("UI selection accepts six, rejects a seventh, and preserves cover order", () => {
-  const firstSix = Array.from({ length: 6 }, (_, index) =>
+test("UI selection accepts four, rejects a fifth, and preserves cover order", () => {
+  const firstFour = Array.from({ length: 4 }, (_, index) =>
     makeFile(`image-${index + 1}.jpg`, "image/jpeg", 10),
   );
-  const accepted = images.selectProductImageFiles(0, firstSix);
-  assert.equal(accepted.acceptedFiles.length, 6);
+  const accepted = images.selectProductImageFiles(0, firstFour);
+  assert.equal(accepted.acceptedFiles.length, 4);
   assert.equal(accepted.error, null);
-  assert.equal(accepted.acceptedFiles[0], firstSix[0]);
+  assert.equal(accepted.acceptedFiles[0], firstFour[0]);
 
   const overLimit = images.selectProductImageFiles(0, [
-    ...firstSix,
-    makeFile("image-7.jpg", "image/jpeg", 10),
+    ...firstFour,
+    makeFile("image-5.jpg", "image/jpeg", 10),
   ]);
-  assert.equal(overLimit.acceptedFiles.length, 6);
-  assert.match(overLimit.error, /6 images maximum/);
+  assert.equal(overLimit.acceptedFiles.length, 4);
+  assert.match(overLimit.error, /4 images maximum/);
 
-  const atLimit = images.selectProductImageFiles(6, [firstSix[0]]);
+  const atLimit = images.selectProductImageFiles(4, [firstFour[0]]);
   assert.equal(atLimit.acceptedFiles.length, 0);
-  assert.match(atLimit.error, /6 images maximum/);
+  assert.match(atLimit.error, /4 images maximum/);
 });
 
-test("service rejects seven images before creating a product", async () => {
-  const seventh = makeFile("image-7.jpg", "image/jpeg", 10);
-  images.validateProductImageCount(6);
-  assert.throws(() => images.validateProductImageCount(7), /6 images/);
-  await assert.rejects(
-    productsService.createProductWithAssets(
+test("service accepts four images and rejects a fifth before product creation", async () => {
+  const originalAuth = serviceSupabase.auth;
+  const originalFrom = serviceSupabase.from;
+  const originalStorage = serviceSupabase.storage;
+  const operations = [];
+
+  serviceSupabase.auth = {
+    async getUser() {
+      return { data: { user: { id: "owner" } }, error: null };
+    },
+  };
+  serviceSupabase.from = (table) => {
+    let operation = "select";
+    let values;
+    const builder = {
+      select() {
+        return this;
+      },
+      eq() {
+        return this;
+      },
+      insert(insertedValues) {
+        operation = "insert";
+        values = insertedValues;
+        if (table === "products") {
+          operations.push({ type: "create-product", values });
+        }
+        return this;
+      },
+      maybeSingle() {
+        return Promise.resolve({
+          data: table === "stores" ? { id: "test-store" } : null,
+          error: null,
+        });
+      },
+      single() {
+        if (table === "products" && operation === "insert") {
+          return Promise.resolve({ data: { id: "test-product" }, error: null });
+        }
+        if (table === "product_images" && operation === "insert") {
+          operations.push({ type: "insert-image-row", values });
+          return Promise.resolve({
+            data: { id: `image-${operations.length}` },
+            error: null,
+          });
+        }
+        return Promise.resolve({ data: {}, error: null });
+      },
+    };
+    return builder;
+  };
+  serviceSupabase.storage = {
+    from(bucket) {
+      return {
+        async upload(path, file, options) {
+          operations.push({ type: "upload-image", bucket, path, file, options });
+          return { error: null };
+        },
+        async remove() {
+          return { error: null };
+        },
+      };
+    },
+  };
+
+  try {
+    const fourImages = Array.from({ length: 4 }, (_, index) =>
+      makeFile(`image-${index + 1}.jpg`, "image/jpeg", 10),
+    );
+    await productsService.createProductWithAssets(
       { name: "Test", price: 1 },
-      { images: Array.from({ length: 7 }, () => seventh) },
-    ),
-    /6 images/,
-  );
+      { images: fourImages },
+    );
+
+    assert.equal(
+      operations.filter((operation) => operation.type === "insert-image-row").length,
+      4,
+    );
+    assert.deepEqual(
+      operations
+        .filter((operation) => operation.type === "insert-image-row")
+        .map((operation) => operation.values.sort_order),
+      [0, 1, 2, 3],
+    );
+
+    await assert.rejects(
+      productsService.createProductWithAssets(
+        { name: "Test", price: 1 },
+        { images: [...fourImages, makeFile("image-5.jpg", "image/jpeg", 10)] },
+      ),
+      /4 images/,
+    );
+    assert.equal(
+      operations.filter((operation) => operation.type === "create-product").length,
+      1,
+    );
+  } finally {
+    if (originalAuth === undefined) delete serviceSupabase.auth;
+    else serviceSupabase.auth = originalAuth;
+    if (originalFrom === undefined) delete serviceSupabase.from;
+    else serviceSupabase.from = originalFrom;
+    serviceSupabase.storage = originalStorage;
+  }
 });
 
-test("editing six images deletes the replaced row before inserting its replacement", async () => {
+test("legacy images can be removed, but new images cannot exceed four", async () => {
   const originalStorage = serviceSupabase.storage;
   const currentImages = Array.from({ length: 6 }, (_, index) => ({
     id: `image-${index}`,
@@ -177,9 +269,7 @@ test("editing six images deletes the replaced row before inserting its replaceme
     storage_bucket: "product-covers-draft",
     sort_order: index,
   }));
-  const removedImage = currentImages[0];
   const operations = [];
-  let productSelectCount = 0;
 
   serviceSupabase.auth = {
     async getUser() {
@@ -217,17 +307,14 @@ test("editing six images deletes the replaced row before inserting its replaceme
       },
       maybeSingle() {
         if (table === "products" && operation === "select") {
-          productSelectCount += 1;
           return Promise.resolve({
-            data: productSelectCount === 1
-              ? {
-                  id: "test-product",
-                  store_id: "test-store",
-                  name: "Test product",
-                  slug: "test-product",
-                  status: "draft",
-                }
-              : { id: "test-product" },
+            data: {
+              id: "test-product",
+              store_id: "test-store",
+              name: "Test product",
+              slug: "test-product",
+              status: "draft",
+            },
             error: null,
           });
         }
@@ -262,7 +349,7 @@ test("editing six images deletes the replaced row before inserting its replaceme
         if (table === "product_images" && operation === "delete") {
           operations.push({ type: "delete-image-row", ids });
           return Promise.resolve({
-            data: ids.includes(removedImage.id) ? [{ id: removedImage.id }] : [],
+            data: ids.map((id) => ({ id })),
             error: null,
           }).then(resolve, reject);
         }
@@ -298,7 +385,7 @@ test("editing six images deletes the replaced row before inserting its replaceme
         },
         {
           keepImageStoragePaths: currentImages
-            .slice(1)
+            .slice(0, 3)
             .map((image) => image.storage_path),
           images: [makeFile("replacement.jpg", "image/jpeg", 1024)],
         },
@@ -313,7 +400,53 @@ test("editing six images deletes the replaced row before inserting its replaceme
     );
     assert.ok(deletedAt >= 0);
     assert.ok(insertedAt > deletedAt);
-    assert.equal(operations[insertedAt].values.sort_order, 5);
+    assert.equal(operations[insertedAt].values.sort_order, 3);
+    assert.deepEqual(
+      operations[deletedAt].ids,
+      currentImages.slice(3).map((image) => image.id),
+    );
+
+    await productsService.updateProductWithAssets(
+      "test-product",
+      {
+        name: "Test product",
+        price: 1,
+        status: "draft",
+        product_type: "physical",
+      },
+      {
+        keepImageStoragePaths: currentImages
+          .slice(0, 5)
+          .map((image) => image.storage_path),
+      },
+    );
+    assert.equal(
+      operations.filter((operation) => operation.type === "insert-image-row").length,
+      1,
+    );
+
+    await assert.rejects(
+      productsService.updateProductWithAssets(
+        "test-product",
+        {
+          name: "Test product",
+          price: 1,
+          status: "draft",
+          product_type: "physical",
+        },
+        {
+          keepImageStoragePaths: currentImages
+            .slice(0, 4)
+            .map((image) => image.storage_path),
+          images: [makeFile("fifth-image.jpg", "image/jpeg", 1024)],
+        },
+      ),
+      /4 images/,
+    );
+    assert.equal(
+      operations.filter((operation) => operation.type === "upload-image").length,
+      1,
+    );
   } finally {
     delete serviceSupabase.auth;
     delete serviceSupabase.from;

@@ -27,18 +27,22 @@ const ProductActions = ({
 
   if (loading) {
     return (
-      <section className="w-full! min-w-0! rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! sm:p-5!">
-        <div className="animate-pulse! space-y-2.5!">
-          <Skeleton className="h-10! w-full! rounded-xl!" />
-          <Skeleton className="h-10! w-full! rounded-xl!" />
+      <section
+        className="w-full! min-w-0! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! shadow-[var(--vs-shadow-utility-sm)]! sm:p-[var(--vs-space-5)]!"
+        role="status"
+        aria-label="Chargement des actions produit"
+      >
+        <div className="space-y-[var(--vs-space-2-5)]!">
+          <Skeleton className="h-10! w-full! rounded-[var(--vs-radius-xl)]!" />
+          <Skeleton className="h-10! w-full! rounded-[var(--vs-radius-xl)]!" />
         </div>
       </section>
     );
   }
 
   return (
-    <section className="w-full! min-w-0! rounded-2xl! border! border-gray-200! bg-white! p-4! shadow-sm! transition-all! duration-200! sm:p-5!">
-      <div className="flex! flex-col! gap-2.5!">
+    <section className="w-full! min-w-0! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]! shadow-[var(--vs-shadow-utility-sm)]! transition-all! duration-200! sm:p-[var(--vs-space-5)]!">
+      <div className="flex! flex-col! gap-[var(--vs-space-2-5)]!">
         {/* REVIEW */}
 
         <Button
@@ -75,19 +79,19 @@ const ProductActions = ({
             w-full!
             items-center!
             justify-center!
-            rounded-xl!
+            rounded-[var(--vs-radius-xl)]!
             border!
-            border-gray-200!
-            bg-white!
-            px-4!
-            text-[11px]!
+            border-[color:var(--vs-color-border-default)]!
+            bg-[color:var(--vs-color-surface-card)]!
+            px-[var(--vs-space-4)]!
+            text-[length:var(--vs-font-size-11)]!
             font-semibold!
-            text-gray-600!
+            text-[color:var(--vs-color-neutral-600)]!
             transition-all!
             duration-150!
-            hover:border-gray-300!
-            hover:bg-gray-50!
-            hover:text-gray-900!
+            hover:border-[color:var(--vs-color-border-strong)]!
+            hover:bg-[color:var(--vs-color-surface-subtle)]!
+            hover:text-[color:var(--vs-color-text-primary)]!
             active:scale-[0.99]!
           "
         >

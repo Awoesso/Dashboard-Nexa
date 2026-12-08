@@ -15,29 +15,29 @@ const StoreOverview = ({
   publishedCount,
   onPublish,
 }: StoreOverviewProps) => (
-  <section id="store-section-overview" className="scroll-mt-5 space-y-4">
-    <div className="grid gap-3 sm:grid-cols-3">
+  <section id="store-section-overview" className="scroll-mt-5 space-y-[var(--vs-space-4)]">
+    <div className="grid gap-[var(--vs-space-3)] sm:grid-cols-3">
       <Metric icon={Store} label="Statut" value={store ? (store.status === "active" ? "Activée" : "Désactivée") : "À configurer"} detail={store?.status === "active" ? "La boutique est activée" : "La boutique n’est pas visible en ligne"} />
       <Metric icon={Package} label="Produits" value={String(productCount)} detail={`${publishedCount} publié${publishedCount === 1 ? "" : "s"}`} />
       <Metric icon={Store} label="Adresse de la boutique" value={store?.slug ? store.slug : "À définir"} detail="Adresse utilisée pour personnaliser votre boutique" />
     </div>
 
     {!store && (
-      <div className="rounded-xl! border! border-amber-200! bg-amber-50! px-4 py-3 text-[11px]! leading-5! text-amber-900!" role="status">
+      <div className="rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-palette-amber-200)]! bg-[color:var(--vs-color-palette-amber-50)]! px-[var(--vs-space-4)] py-[var(--vs-space-3)] text-[length:var(--vs-font-size-11)]! leading-5! text-[color:var(--vs-color-palette-amber-900)]!" role="status">
         Aucune boutique n’est encore associée à votre compte. Renseignez son nom et son adresse dans Informations pour la créer.
       </div>
     )}
 
-    <div className="flex flex-col gap-4 rounded-2xl! border! border-gray-200! bg-white! p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5!">
+    <div className="flex flex-col gap-[var(--vs-space-4)] rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)] sm:flex-row sm:items-center sm:justify-between sm:p-[var(--vs-space-5)]!">
       <div>
-        <h2 className="app-section-title text-gray-900!">Votre espace vendeur</h2>
-        <p className="mt-1 max-w-xl text-[11px]! leading-5! text-gray-500!">
+        <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]!">Votre espace vendeur</h2>
+        <p className="mt-[var(--vs-space-1)] max-w-xl text-[length:var(--vs-font-size-11)]! leading-5! text-[color:var(--vs-color-text-secondary)]!">
           Gérez votre vitrine et ses options de présentation dans l’atelier DSK connecté à votre boutique.
         </p>
       </div>
-      <div className="flex shrink-0 flex-wrap gap-2">
+      <div className="flex shrink-0 flex-wrap gap-[var(--vs-space-2)]">
         <CustomizeButton storeSlug={store?.slug} />
-        <button type="button" onClick={onPublish} className="inline-flex h-9 items-center gap-2 rounded-full! bg-blue-600! px-3 text-[11px]! font-semibold! text-white! hover:bg-blue-700!">
+        <button type="button" onClick={onPublish} className="inline-flex h-9 items-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-action-primary-background)]! px-[var(--vs-space-3)] text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-0)]! hover:bg-[color:var(--vs-color-action-primary-background-hover)]!">
           Gérer la publication
         </button>
       </div>
@@ -56,13 +56,13 @@ const Metric = ({
   value: string;
   detail: string;
 }) => (
-  <div className="min-w-0 rounded-2xl! border! border-gray-200! bg-white! p-4">
-    <div className="flex items-center justify-between text-gray-500">
-      <span className="text-[10px]! font-medium!">{label}</span>
+  <div className="min-w-0 rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-4)]">
+    <div className="flex items-center justify-between text-[color:var(--vs-color-text-secondary)]">
+      <span className="text-[length:var(--vs-font-size-10)]! font-medium!">{label}</span>
       <Icon size={15} />
     </div>
-    <p className="mt-3 break-words text-[20px]! font-semibold! tracking-tight! text-gray-900!">{value}</p>
-    <p className="mt-1 text-[10px]! text-gray-500!">{detail}</p>
+    <p className="mt-[var(--vs-space-3)] break-words text-[length:var(--vs-font-size-20)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]!">{value}</p>
+    <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-text-secondary)]!">{detail}</p>
   </div>
 );
 

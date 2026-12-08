@@ -27,14 +27,14 @@ const MarketplaceListSkeleton = () => {
         className="
           hidden!
           items-center!
-          gap-4!
-          px-4!
-          pb-2.5!
-          text-[9px]!
+          gap-[var(--vs-space-4)]!
+          px-[var(--vs-space-4)]!
+          pb-[var(--vs-space-2-5)]!
+          text-[length:var(--vs-font-size-9)]!
           font-semibold!
           uppercase!
           tracking-[0.04em]!
-          text-gray-500!
+          text-[color:var(--vs-color-text-secondary)]!
           sm:flex!
         "
       >
@@ -69,10 +69,10 @@ const MarketplaceListSkeleton = () => {
         className="
           min-w-0!
           overflow-hidden!
-          rounded-2xl!
+          rounded-[var(--vs-radius-2xl)]!
           border!
-          border-gray-200!
-          bg-white!
+          border-[color:var(--vs-color-border-default)]!
+          bg-[color:var(--vs-color-surface-card)]!
         "
       >
         {rows.map((row) => (
@@ -82,7 +82,7 @@ const MarketplaceListSkeleton = () => {
         ))}
       </div>
 
-      <div className="mt-2.5! px-1!">
+      <div className="mt-[var(--vs-space-2-5)]! px-[var(--vs-space-1)]!">
         <div className="skeleton! h-2.5! w-16!" />
       </div>
     </section>
@@ -110,14 +110,14 @@ const MarketplaceList = ({
         className="
           hidden!
           items-center!
-          gap-4!
-          px-4!
-          pb-2.5!
-          text-[9px]!
+          gap-[var(--vs-space-4)]!
+          px-[var(--vs-space-4)]!
+          pb-[var(--vs-space-2-5)]!
+          text-[length:var(--vs-font-size-9)]!
           font-semibold!
           uppercase!
           tracking-[0.04em]!
-          text-gray-500!
+          text-[color:var(--vs-color-text-secondary)]!
           sm:flex!
         "
       >
@@ -153,10 +153,10 @@ const MarketplaceList = ({
           relative!
           min-w-0!
           overflow-visible!
-          rounded-2xl!
+          rounded-[var(--vs-radius-2xl)]!
           border!
-          border-gray-200!
-          bg-white!
+          border-[color:var(--vs-color-border-default)]!
+          bg-[color:var(--vs-color-surface-card)]!
         "
       >
         {products.map((product) => (
@@ -172,8 +172,8 @@ const MarketplaceList = ({
           FOOTER
       ================================================= */}
 
-      <div className="mt-2.5! flex! min-h-4! items-center! justify-between! px-1!">
-        <span className="text-[9px]! font-medium! text-gray-400!">
+      <div className="mt-[var(--vs-space-2-5)]! flex! min-h-4! items-center! justify-between! px-[var(--vs-space-1)]!">
+        <span className="text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
           {products.length}{" "}
           {products.length === 1
             ? "product"

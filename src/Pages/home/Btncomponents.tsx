@@ -9,7 +9,7 @@ const Btncomponents = ({ label, to }: BtncomponentsProps) => {
   return (
     <Link
       to={to}
-      className="public-cta inline-flex h-11 w-fit shrink-0 cursor-pointer items-center justify-center rounded-full bg-black px-5 text-sm whitespace-nowrap text-white"
+      className="public-cta inline-flex h-11 w-fit shrink-0 cursor-pointer items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-palette-black)] px-[var(--vs-space-5)] text-sm whitespace-nowrap text-[color:var(--vs-color-neutral-0)]"
     >
       <span className="relative overflow-hidden">
         <span className="public-cta-label block" aria-hidden="true">
