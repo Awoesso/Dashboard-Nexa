@@ -113,7 +113,7 @@ const OverviewHeader: React.FC = () => (
     </div>
     <div className="min-w-0">
    
-      <p className="mt-0.5 truncate text-[length:var(--vs-font-size-9)] font-semibold text-[color:var(--vs-color-neutral-700)] sm:text-[length:var(--vs-font-size-10)]">
+      <p className="app-section-title mt-0.5 truncate">
         Performances de votre boutique
       </p>
     </div>

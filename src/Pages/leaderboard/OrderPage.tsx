@@ -23,6 +23,7 @@ import {
   type OrderItem,
   type OrderStatus,
 } from "@/services/orders.service";
+import { useStore } from "@/hooks/useStore";
 
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                    */
@@ -188,6 +189,8 @@ const OrderPageSkeleton = () => {
 
 const OrderPage = () => {
   const navigate = useNavigate();
+  const { store, loading: storeLoading } = useStore();
+  const storeId = store?.id ?? null;
   const { storeOrderId } = useParams<{ storeOrderId: string }>();
 
   const [order, setOrder] = useState<Order | null>(null);
@@ -205,6 +208,16 @@ const OrderPage = () => {
   /* ------------------------------------------------------------------------ */
 
   const loadOrder = useCallback(async () => {
+    if (storeLoading) return;
+
+    if (!storeId) {
+      setOrder(null);
+      setItems([]);
+      setError("Commande introuvable.");
+      setLoading(false);
+      return;
+    }
+
     if (!storeOrderId) {
       setError("Commande introuvable.");
       setLoading(false);
@@ -215,7 +228,7 @@ const OrderPage = () => {
       setLoading(true);
       setError(null);
 
-      const orderData = await getOrderByStoreOrderId(storeOrderId);
+      const orderData = await getOrderByStoreOrderId(storeOrderId, storeId);
 
       if (!orderData) {
         setError("Cette commande n'existe pas.");
@@ -226,7 +239,7 @@ const OrderPage = () => {
 
       const itemsData = await getOrderItems(
         orderData.order_id,
-        orderData.store_id
+        storeId
       );
 
       setOrder(orderData);
@@ -242,7 +255,7 @@ const OrderPage = () => {
     } finally {
       setLoading(false);
     }
-  }, [storeOrderId]);
+  }, [storeId, storeLoading, storeOrderId]);
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -271,7 +284,7 @@ const OrderPage = () => {
   /* ------------------------------------------------------------------------ */
 
   const handleOrderStatus = async (status: OrderStatus) => {
-    if (!order || updatingOrder) return;
+    if (!order || !storeId || updatingOrder) return;
 
     try {
       setUpdatingOrder(true);
@@ -279,7 +292,7 @@ const OrderPage = () => {
 
       const updated = await updateOrderStatus({
         storeOrderId: order.store_order_id,
-        storeId: order.store_id,
+        storeId,
         status,
       });
 
@@ -327,11 +340,11 @@ const OrderPage = () => {
               !
             </div>
 
-            <h1 className="mt-[var(--vs-space-4)] text-sm font-semibold text-[color:var(--vs-color-text-primary)]">
+            <h1 className="app-section-title mt-[var(--vs-space-4)]">
               Impossible d'afficher la commande
             </h1>
 
-            <p className="mx-auto mt-[var(--vs-space-2)] max-w-md text-xs leading-5 text-[color:var(--vs-color-text-secondary)]">
+            <p className="app-body-copy mx-auto mt-[var(--vs-space-2)] max-w-md">
               {error ?? "Cette commande est introuvable."}
             </p>
 
@@ -383,7 +396,7 @@ const OrderPage = () => {
 
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-[var(--vs-space-2)]">
-                <h1 className="truncate text-sm font-semibold text-[color:var(--vs-color-text-primary)] sm:text-base">
+                <h1 className="app-page-title truncate">
                   Commande #{order.order_number}
                 </h1>
 
@@ -403,7 +416,7 @@ const OrderPage = () => {
                 </span>
               </div>
 
-              <p className="mt-[var(--vs-space-1)] flex items-center gap-[var(--vs-space-1-5)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)] sm:text-xs">
+              <p className="app-caption mt-[var(--vs-space-1)] flex items-center gap-[var(--vs-space-1-5)]">
                 <Clock3 size={11} />
                 {formatDate(order.created_at)}
               </p>
@@ -449,7 +462,7 @@ const OrderPage = () => {
           {/* Total */}
           <div className="flex min-w-0 flex-col justify-between rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-3-5)] py-[var(--vs-space-3)] shadow-xs sm:px-[var(--vs-space-4)]">
             <div className="flex items-center justify-between gap-[var(--vs-space-2)]">
-              <p className="text-xs font-semibold text-[color:var(--vs-color-neutral-700)]">
+              <p className="app-subsection-title">
                 Total commande
               </p>
 
@@ -470,7 +483,7 @@ const OrderPage = () => {
           {/* Articles */}
           <div className="flex min-w-0 flex-col justify-between rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-3-5)] py-[var(--vs-space-3)] shadow-xs sm:px-[var(--vs-space-4)]">
             <div className="flex items-center justify-between gap-[var(--vs-space-2)]">
-              <p className="text-xs font-semibold text-[color:var(--vs-color-neutral-700)]">
+              <p className="app-subsection-title">
                 Articles
               </p>
 
@@ -493,7 +506,7 @@ const OrderPage = () => {
           {/* Paiement */}
           <div className="flex min-w-0 flex-col justify-between rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-3-5)] py-[var(--vs-space-3)] shadow-xs sm:px-[var(--vs-space-4)]">
             <div className="flex items-center justify-between gap-[var(--vs-space-2)]">
-              <p className="text-xs font-semibold text-[color:var(--vs-color-neutral-700)]">
+              <p className="app-subsection-title">
                 Paiement
               </p>
 
@@ -513,7 +526,7 @@ const OrderPage = () => {
               </span>
             </div>
 
-            <p className="mt-[var(--vs-space-2)] truncate text-sm font-semibold text-[color:var(--vs-color-text-primary)]">
+            <p className="app-body-copy mt-[var(--vs-space-2)] truncate font-semibold!">
               {order.payment_method}
             </p>
           </div>
@@ -533,11 +546,11 @@ const OrderPage = () => {
             <section className="overflow-hidden rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)]">
               <div className="flex items-center justify-between gap-[var(--vs-space-3)] border-b border-[color:var(--vs-color-border-subtle)] px-[var(--vs-space-4)] py-[var(--vs-space-3-5)] sm:px-[var(--vs-space-5)]">
                 <div>
-                  <h2 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
+                  <h2 className="app-section-title">
                     Articles commandés
                   </h2>
 
-                  <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+                  <p className="app-section-description mt-[var(--vs-space-1)]">
                     Détail des produits de cette commande
                   </p>
                 </div>
@@ -555,7 +568,7 @@ const OrderPage = () => {
                     className="mx-auto text-[color:var(--vs-color-neutral-300)]"
                   />
 
-                  <p className="mt-[var(--vs-space-3)] text-xs font-medium text-[color:var(--vs-color-neutral-600)]">
+                  <p className="app-body-copy mt-[var(--vs-space-3)]">
                     Aucun article trouvé
                   </p>
                 </div>
@@ -578,18 +591,18 @@ const OrderPage = () => {
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
+                          <p className="app-body-copy truncate font-semibold!">
                             {item.product_name}
                           </p>
 
                           {item.selected_variant && (
-                            <p className="mt-[var(--vs-space-1)] truncate text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+                            <p className="app-caption mt-[var(--vs-space-1)] truncate">
                               Variante :{" "}
                               {item.selected_variant}
                             </p>
                           )}
 
-                          <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+                          <p className="app-caption mt-[var(--vs-space-1)]">
                             {formatAmount(
                               item.unit_price,
                               order.currency
@@ -603,7 +616,7 @@ const OrderPage = () => {
                             Sous-total
                           </span>
 
-                          <p className="font-mono text-xs font-semibold text-[color:var(--vs-color-text-primary)]">
+                          <p className="app-body-copy font-mono font-semibold!">
                             {formatAmount(
                               subtotal,
                               order.currency
@@ -632,7 +645,7 @@ const OrderPage = () => {
                 </div>
 
                 {itemsTotal !== Number(order.total_amount) && (
-                  <p className="mt-[var(--vs-space-2)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+                  <p className="app-caption mt-[var(--vs-space-2)]">
                     Le total des articles est de{" "}
                     {formatAmount(
                       itemsTotal,
@@ -647,11 +660,11 @@ const OrderPage = () => {
             {/* Notes */}
             {order.notes && (
               <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
-                <h2 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
+                <h2 className="app-section-title">
                   Notes
                 </h2>
 
-                <p className="mt-[var(--vs-space-3)] whitespace-pre-wrap text-xs leading-5 text-[color:var(--vs-color-neutral-600)]">
+                <p className="app-body-copy mt-[var(--vs-space-3)] whitespace-pre-wrap">
                   {order.notes}
                 </p>
               </section>
@@ -670,7 +683,7 @@ const OrderPage = () => {
                   <User size={13} />
                 </div>
 
-                <h2 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
+                <h2 className="app-section-title">
                   Informations client
                 </h2>
               </div>
@@ -683,11 +696,11 @@ const OrderPage = () => {
                   />
 
                   <div className="min-w-0">
-                    <p className="text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+                    <p className="app-caption">
                       Client
                     </p>
 
-                    <p className="mt-[var(--vs-space-1)] truncate text-xs font-medium text-[color:var(--vs-color-text-primary)]">
+                    <p className="app-body-copy mt-[var(--vs-space-1)] truncate font-medium!">
                       {order.customer_name}
                     </p>
                   </div>
@@ -700,11 +713,11 @@ const OrderPage = () => {
                   />
 
                   <div className="min-w-0">
-                    <p className="text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+                    <p className="app-caption">
                       Téléphone
                     </p>
 
-                    <p className="mt-[var(--vs-space-1)] truncate text-xs font-medium text-[color:var(--vs-color-text-primary)]">
+                    <p className="app-body-copy mt-[var(--vs-space-1)] truncate font-medium!">
                       {order.customer_phone}
                     </p>
                   </div>
@@ -717,15 +730,15 @@ const OrderPage = () => {
                   />
 
                   <div className="min-w-0">
-                    <p className="text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+                    <p className="app-caption">
                       Adresse
                     </p>
 
-                    <p className="mt-[var(--vs-space-1)] text-xs font-medium leading-5 text-[color:var(--vs-color-text-primary)]">
+                    <p className="app-body-copy mt-[var(--vs-space-1)] font-medium!">
                       {order.shipping_address}
                     </p>
 
-                    <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+                    <p className="app-caption mt-[var(--vs-space-1)]">
                       {order.city}
                     </p>
                   </div>
@@ -735,11 +748,11 @@ const OrderPage = () => {
 
             {/* Statut commande */}
             <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
-              <h2 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
+              <h2 className="app-section-title">
                 Gestion de la commande
               </h2>
 
-              <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+              <p className="app-section-description mt-[var(--vs-space-1)]">
                 Modifie le statut directement depuis cette page.
               </p>
 
@@ -818,7 +831,7 @@ const OrderPage = () => {
 
             {/* Paiement */}
             <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
-              <h2 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)] sm:text-sm">
+              <h2 className="app-section-title">
                 Paiement
               </h2>
 

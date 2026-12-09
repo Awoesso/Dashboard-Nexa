@@ -22,7 +22,7 @@ const MyStore = () => {
   };
 
   if (storeState.loading) {
-    return <section className="flex min-h-64 items-center justify-center text-[length:var(--vs-font-size-11)]! text-[color:var(--vs-color-text-secondary)]!" role="status">Chargement de votre boutique...</section>;
+    return <section className="app-body-copy flex min-h-64 items-center justify-center" role="status">Chargement de votre boutique...</section>;
   }
 
   return (
@@ -38,7 +38,7 @@ const MyStore = () => {
         />
 
         {storeState.error && (
-          <div className="mt-[var(--vs-space-4)] rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-status-error-border)]! bg-[color:var(--vs-color-status-error-surface)]! px-[var(--vs-space-4)] py-[var(--vs-space-3)] text-[length:var(--vs-font-size-11)]! text-[color:var(--vs-color-status-error-text)]!" role="alert">
+          <div className="app-body-copy mt-[var(--vs-space-4)] rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-status-error-border)]! bg-[color:var(--vs-color-status-error-surface)]! px-[var(--vs-space-4)] py-[var(--vs-space-3)] text-[color:var(--vs-color-status-error-text)]!" role="alert">
             {storeState.error}
           </div>
         )}

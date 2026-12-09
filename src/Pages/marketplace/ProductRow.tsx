@@ -14,6 +14,7 @@ import {
 
 export type MarketplaceProduct = {
   id: string;
+  store_id: string;
   name: string;
   slug: string;
   description?: string | null;
@@ -32,6 +33,7 @@ export type MarketplaceProduct = {
 
 type ProductRowProps = {
   product: MarketplaceProduct;
+  ownStoreId?: string | null;
   onDelete?: (
     product: MarketplaceProduct,
   ) => void;
@@ -100,8 +102,12 @@ const ProductRowSkeleton = () => {
 
 const ProductRow = ({
   product,
+  ownStoreId,
   onDelete,
 }: ProductRowProps) => {
+  const isOwnedProduct = Boolean(
+    ownStoreId && product.store_id === ownStoreId,
+  );
   const [isMenuOpen, setIsMenuOpen] =
     useState(false);
 
@@ -289,17 +295,7 @@ const ProductRow = ({
             className="block! min-w-0!"
           >
             <p
-              className="
-                truncate!
-                text-[length:var(--vs-font-size-11)]!
-                font-semibold!
-                tracking-tight!
-                text-[color:var(--vs-color-neutral-700)]!
-                transition-colors!
-                duration-150!
-                group-hover:text-[color:var(--vs-color-text-primary)]!
-                sm:text-xs!
-              "
+              className="app-subsection-title truncate! transition-colors! duration-150! group-hover:text-[color:var(--vs-color-text-primary)]!"
             >
               {product.name}
             </p>
@@ -314,7 +310,7 @@ const ProductRow = ({
               gap-[var(--vs-space-1-5)]!
             "
           >
-            <span className="truncate! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
+            <span className="app-caption truncate!">
               {product.category ||
                 "Sans catégorie"}
             </span>
@@ -325,7 +321,7 @@ const ProductRow = ({
                   ·
                 </span>
 
-                <span className="hidden! min-w-0! truncate! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]! xl:block!">
+                <span className="app-section-description hidden! min-w-0! truncate! xl:block!">
                   {product.description}
                 </span>
               </>
@@ -343,7 +339,7 @@ const ProductRow = ({
               {formattedPrice}
             </span>
 
-            <span className="shrink-0! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
+            <span className="app-caption shrink-0!">
               {product.currency}
             </span>
           </p>
@@ -437,7 +433,8 @@ const ProductRow = ({
 
           {/* MORE */}
 
-          <button
+          {isOwnedProduct && (
+            <button
             type="button"
             aria-label={`More actions for ${product.name}`}
             aria-expanded={
@@ -477,13 +474,14 @@ const ProductRow = ({
                 strokeWidth={1.8}
               />
             )}
-          </button>
+            </button>
+          )}
 
           {/* =================================================
               DROPDOWN
           ================================================= */}
 
-          {isMenuOpen && (
+          {isMenuOpen && isOwnedProduct && (
             <div
               className="
                 absolute!
@@ -604,7 +602,7 @@ const ProductRow = ({
           <div className="text-right!">
             <p className="truncate! text-xs! font-semibold! tracking-tight! text-[color:var(--vs-color-neutral-700)]!">
               {formattedPrice}{" "}
-              <span className="text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
+              <span className="app-caption font-medium!">
                 {product.currency}
               </span>
             </p>

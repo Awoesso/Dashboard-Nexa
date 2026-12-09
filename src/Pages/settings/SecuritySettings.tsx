@@ -81,7 +81,7 @@ const SecuritySettings = () => {
             </h2>
           </div>
 
-          <p className="mt-[var(--vs-space-1)]! max-w-xl! text-[length:var(--vs-font-size-10)]! leading-5! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+          <p className="app-section-description mt-[var(--vs-space-1)]! max-w-xl!">
             Gérez l’accès à votre compte et la session
             active.
           </p>
@@ -106,11 +106,11 @@ const SecuritySettings = () => {
               </div>
 
               <div className="min-w-0!">
-                <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+                <p className="app-subsection-title">
                   Statut du compte
                 </p>
 
-                <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+                <p className="app-section-description mt-0.5!">
                   Votre compte {APP_NAME} est authentifié
                   et actif.
                 </p>
@@ -139,11 +139,11 @@ const SecuritySettings = () => {
               </div>
 
               <div className="min-w-0!">
-                <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+                <p className="app-subsection-title">
                   Session actuelle
                 </p>
 
-                <p className="mt-0.5! max-w-full! truncate! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+                <p className="app-section-description mt-0.5! max-w-full! truncate!">
                   {session?.user?.email ||
                     "Authenticated user"}
                 </p>
@@ -168,11 +168,11 @@ const SecuritySettings = () => {
               />
 
               <div className="min-w-0!">
-                <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+                <p className="app-subsection-title">
                   Account protection
                 </p>
 
-                <p className="mt-0.5! max-w-2xl! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+                <p className="app-section-description mt-0.5! max-w-2xl!">
                   L’authentification et les sessions actives
                   sont sécurisées par votre fournisseur
                   d’authentification.
@@ -189,11 +189,11 @@ const SecuritySettings = () => {
             <div className="flex! min-w-0! items-center! gap-[var(--vs-space-3)]!">
              
               <div className="min-w-0!">
-                <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+                <p className="app-subsection-title">
                   Déconnexion
                 </p>
 
-                <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+                <p className="app-section-description mt-0.5!">
                   Mettre fin à votre session {APP_NAME} sur cet appareil.
                 </p>
               </div>
@@ -278,14 +278,14 @@ const SecuritySettings = () => {
                 <div className="min-w-0!">
                   <h3
                     id="logout-modal-title"
-                    className="font-heading! text-sm! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]!"
+                    className="app-section-title"
                   >
                     Se déconnecter de {APP_NAME} ?
                   </h3>
 
                   <p
                     id="logout-modal-description"
-                    className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-10)]! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!"
+                    className="app-section-description mt-[var(--vs-space-1)]!"
                   >
                     Voulez-vous vraiment mettre fin à votre
                     session actuelle ?
@@ -333,7 +333,7 @@ const SecuritySettings = () => {
                   className="mt-0.5! shrink-0! text-[color:var(--vs-color-text-muted)]!"
                 />
 
-                <p className="text-[length:var(--vs-font-size-9)]! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+                <p className="app-body-copy">
                   Vous devrez vous reconnecter pour
                   accéder à votre tableau de bord.
                 </p>

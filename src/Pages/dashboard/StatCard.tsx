@@ -41,7 +41,7 @@ const StatCard = ({
 
       <div className="flex min-w-0 items-center justify-between gap-[var(--vs-space-2)]">
 
-        <p className="min-w-0 truncate text-xs! font-semibold text-[color:var(--vs-color-neutral-700)]">
+        <p className="app-subsection-title min-w-0 truncate">
           {title}
         </p>
 

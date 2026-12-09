@@ -42,11 +42,11 @@ const Settings = () => {
   };
 
   return (
-    <div className="min-h-screen! bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-spacing-page-inline)]! py-[var(--vs-spacing-page-block)]! overflow-y-hidden">
+    <div className="min-h-screen! bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-spacing-page-inline)]! py-[var(--vs-spacing-page-block)]!">
       <div className="mx-auto! w-full! max-w-[var(--vs-size-settings-content-max-width)]!">
         <SettingsHeader />
 
-        <div className="mt-[var(--vs-space-5)]! overflow-hidden rounded-[var(--vs-radius-2xl)]! shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <div className="mt-[var(--vs-space-5)]! rounded-[var(--vs-radius-2xl)]! shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <SettingsTabs
             activeTab={activeTab}
             onChange={setActiveTab}

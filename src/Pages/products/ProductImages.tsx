@@ -128,7 +128,7 @@ const ProductImages = ({
               Product images
             </h2>
 
-            <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+            <p className="app-section-description mt-0.5!">
               Ajoutez des images nettes pour mettre votre produit en valeur.
             </p>
           </div>
@@ -192,11 +192,11 @@ const ProductImages = ({
             />
             Choose files
           </Button>
-          <p className="mt-[var(--vs-space-3)]! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-700)]! sm:text-[length:var(--vs-font-size-12)]!">
+          <p className="app-body-copy mt-[var(--vs-space-3)]! font-semibold!">
             Cliquez pour sélectionner des images ou faites-les glisser ici.
           </p>
 
-          <p className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
+          <p className="app-section-description mt-[var(--vs-space-1)]! text-[color:var(--vs-color-text-muted)]!">
             PNG, JPG ou WebP — 3 Mio maximum après compression
           </p>
         </div>
@@ -220,7 +220,7 @@ const ProductImages = ({
       {errors.images && (
         <p
           id="product-images-error"
-          className="mt-[var(--vs-space-2)]! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-danger-600)]!"
+          className="app-body-copy mt-[var(--vs-space-2)]! text-[color:var(--vs-color-danger-600)]!"
         >
           {errors.images}
         </p>
@@ -289,7 +289,7 @@ const ProductImages = ({
                 {image.previewError && (
                   <p
                     role="status"
-                    className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-medium! leading-tight! text-[color:var(--vs-color-danger-600)]!"
+                    className="app-body-copy mt-[var(--vs-space-1)]! leading-tight! text-[color:var(--vs-color-danger-600)]!"
                   >
                     {image.previewError}
                   </p>
@@ -302,7 +302,7 @@ const ProductImages = ({
 
       {/* INFO & ADD MORE */}
       <div className="mt-[var(--vs-space-3)]! flex! flex-wrap! items-center! justify-between! gap-[var(--vs-space-2)]!">
-        <p className="text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
+        <p className="app-section-description text-[color:var(--vs-color-text-muted)]!">
           {images.length >= MAX_PRODUCT_IMAGES
             ? `Limite atteinte : ${MAX_PRODUCT_IMAGES} images maximum par produit.`
             : "La première image sera utilisée comme couverture du produit."}

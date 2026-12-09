@@ -271,11 +271,11 @@ const SignUp = () => {
           {/* ================= HEADER ================= */}
 
           <div className="mb-[var(--vs-space-6)] text-center sm:mb-7">
-            <h1 className="text-[length:var(--vs-font-size-22)]! font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-24)]!">
+            <h1 className="app-page-title">
               Vérifiez votre adresse e-mail
             </h1>
 
-            <p className="mx-auto mt-[var(--vs-space-2)] max-w-85 text-[length:var(--vs-font-size-12)]! leading-5 text-[color:var(--vs-color-text-secondary)] sm:text-[length:var(--vs-font-size-13)]!">
+            <p className="app-page-description mx-auto mt-[var(--vs-space-2)] max-w-85">
               Veuillez saisir le code à 6 chiffres envoyé à votre adresse e-mail.
             </p>
           </div>
@@ -301,19 +301,19 @@ const SignUp = () => {
 
             <div className="mt-[var(--vs-space-5)] text-center">
 
-              <h2 className="text-[length:var(--vs-font-size-15)]! font-semibold text-[color:var(--vs-color-text-primary)]">
+              <h2 className="app-section-title">
                 Confirmez votre adresse
               </h2>
 
-              <p className="mx-auto mt-[var(--vs-space-2)] max-w-82.5 text-[length:var(--vs-font-size-11)]! leading-5 text-[color:var(--vs-color-text-secondary)] sm:text-[length:var(--vs-font-size-12)]!">
+              <p className="app-section-description mx-auto mt-[var(--vs-space-2)] max-w-82.5">
                 Code envoyé à
               </p>
 
-              <p className="mt-[var(--vs-space-1)] break-all text-[length:var(--vs-font-size-11)]! font-semibold text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-12)]!">
+              <p className="app-body-copy mt-[var(--vs-space-1)] break-all font-semibold!">
                 {verificationEmail}
               </p>
 
-              <p className="mx-auto mt-[var(--vs-space-3)] max-w-82.5 text-[length:var(--vs-font-size-10)]! leading-5 text-[color:var(--vs-color-text-muted)] sm:text-[length:var(--vs-font-size-11)]!">
+              <p className="app-body-copy mx-auto mt-[var(--vs-space-3)] max-w-82.5 text-[color:var(--vs-color-text-muted)]!">
                 Veuillez saisir le code reçu pour confirmer votre adresse et accéder à votre compte.
               </p>
 
@@ -362,7 +362,7 @@ const SignUp = () => {
                 className={formCodeControlClassName}
               />
               {otp.length > 0 && otp.length < 6 && (
-                <p className="text-xs text-[color:var(--vs-color-text-secondary)]" role="status">
+                <p className="app-body-copy" role="status">
                   Encore {6 - otp.length} chiffre{6 - otp.length > 1 ? "s" : ""} à saisir.
                 </p>
               )}
@@ -378,7 +378,7 @@ const SignUp = () => {
 
           {/* ================= FOOTER ================= */}
 
-          <p className="mx-auto mt-[var(--vs-space-4)] max-w-90 text-center text-[length:var(--vs-font-size-9)]! leading-4 text-[color:var(--vs-color-text-muted)] sm:mt-[var(--vs-space-5)] sm:text-[length:var(--vs-font-size-10)]!">
+          <p className="app-body-copy mx-auto mt-[var(--vs-space-4)] max-w-90 text-center text-[color:var(--vs-color-text-muted)]! sm:mt-[var(--vs-space-5)]">
             Si vous ne trouvez pas l’e-mail, veuillez également vérifier
             votre dossier de courriers indésirables.
           </p>
@@ -407,11 +407,11 @@ const SignUp = () => {
         {/* ================= HEADER ================= */}
 
         <div className="mb-[var(--vs-space-6)] text-center sm:mb-7">
-          <h1 className="text-[length:var(--vs-font-size-22)]! font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-24)]!">
+          <h1 className="app-page-title">
             Créez votre compte
           </h1>
 
-          <p className="mx-auto mt-[var(--vs-space-2)] max-w-85 text-[length:var(--vs-font-size-12)]! leading-5 text-[color:var(--vs-color-text-secondary)] sm:text-[length:var(--vs-font-size-13)]!">
+          <p className="app-page-description mx-auto mt-[var(--vs-space-2)] max-w-85">
             Créez un compte pour accéder à votre tableau de bord.
           </p>
         </div>
@@ -468,7 +468,7 @@ const SignUp = () => {
                   aria-describedby={fieldErrors.firstName ? "firstName-error" : undefined}
                   className={formControlClassName}
                 />
-                {fieldErrors.firstName && <p id="firstName-error" role="alert" className="mt-[var(--vs-space-1-5)] text-xs font-medium text-[color:var(--vs-color-status-error-text)]">{fieldErrors.firstName}</p>}
+                {fieldErrors.firstName && <p id="firstName-error" role="alert" className="app-body-copy mt-[var(--vs-space-1-5)] font-medium! text-[color:var(--vs-color-status-error-text)]!">{fieldErrors.firstName}</p>}
               </div>
 
               {/* LAST NAME */}
@@ -494,7 +494,7 @@ const SignUp = () => {
                   aria-describedby={fieldErrors.lastName ? "lastName-error" : undefined}
                   className={formControlClassName}
                 />
-                {fieldErrors.lastName && <p id="lastName-error" role="alert" className="mt-[var(--vs-space-1-5)] text-xs font-medium text-[color:var(--vs-color-status-error-text)]">{fieldErrors.lastName}</p>}
+                {fieldErrors.lastName && <p id="lastName-error" role="alert" className="app-body-copy mt-[var(--vs-space-1-5)] font-medium! text-[color:var(--vs-color-status-error-text)]!">{fieldErrors.lastName}</p>}
               </div>
 
             </div>
@@ -522,7 +522,7 @@ const SignUp = () => {
                 aria-describedby={fieldErrors.email ? "signup-email-error" : undefined}
                 className={formControlClassName}
               />
-              {fieldErrors.email && <p id="signup-email-error" role="alert" className="mt-[var(--vs-space-1-5)] text-xs font-medium text-[color:var(--vs-color-status-error-text)]">{fieldErrors.email}</p>}
+              {fieldErrors.email && <p id="signup-email-error" role="alert" className="app-body-copy mt-[var(--vs-space-1-5)] font-medium! text-[color:var(--vs-color-status-error-text)]!">{fieldErrors.email}</p>}
             </div>
 
             {/* ================= PASSWORD ================= */}
@@ -584,10 +584,10 @@ const SignUp = () => {
 
               </div>
 
-              <p id="password-policy" className="mt-[var(--vs-space-1-5)] text-[length:var(--vs-font-size-10)]! leading-4 text-[color:var(--vs-color-text-secondary)] sm:text-[length:var(--vs-font-size-11)]!">
+              <p id="password-policy" className="app-section-description mt-[var(--vs-space-1-5)]">
                 8 caractères minimum, avec une majuscule et un chiffre.
               </p>
-              {fieldErrors.password && <p id="signup-password-error" role="alert" className="mt-[var(--vs-space-1-5)] text-xs font-medium text-[color:var(--vs-color-status-error-text)]">{fieldErrors.password}</p>}
+              {fieldErrors.password && <p id="signup-password-error" role="alert" className="app-body-copy mt-[var(--vs-space-1-5)] font-medium! text-[color:var(--vs-color-status-error-text)]!">{fieldErrors.password}</p>}
             </div>
 
             {/* ================= CONFIRM PASSWORD ================= */}
@@ -669,7 +669,7 @@ const SignUp = () => {
 
           {/* ================= SIGN IN ================= */}
 
-          <p className="text-center text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-text-secondary)] sm:text-[length:var(--vs-font-size-11)]!">
+          <p className="app-body-copy text-center">
             Vous avez déjà un compte ?{" "}
 
             <Link
@@ -684,7 +684,7 @@ const SignUp = () => {
 
         {/* ================= FOOTER ================= */}
 
-        <p className="mx-auto mt-[var(--vs-space-4)] max-w-90 text-center text-[length:var(--vs-font-size-9)]! leading-4 text-[color:var(--vs-color-text-muted)] sm:mt-[var(--vs-space-5)] sm:text-[length:var(--vs-font-size-10)]!">
+        <p className="app-body-copy mx-auto mt-[var(--vs-space-4)] max-w-90 text-center text-[color:var(--vs-color-text-muted)]! sm:mt-[var(--vs-space-5)]">
           En créant un compte, vous acceptez nos conditions
           d'utilisation et notre politique de confidentialité.
         </p>

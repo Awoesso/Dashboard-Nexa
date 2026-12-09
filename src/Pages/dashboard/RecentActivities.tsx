@@ -224,11 +224,11 @@ const RecentActivities = ({
 
                 <div className="min-w-0 flex-1">
 
-                  <p className="truncate !text-[length:var(--vs-font-size-12)] font-medium text-[color:var(--vs-color-neutral-800)]">
+                  <p className="app-body-copy truncate font-medium!">
                     {activity.title}
                   </p>
 
-                  <p className="truncate !text-[0.675rem] font-normal text-[color:var(--vs-color-text-muted)]">
+                  <p className="app-section-description truncate text-[color:var(--vs-color-text-muted)]!">
                     {activity.description}
                   </p>
 

@@ -135,7 +135,7 @@ const LeaderboardOrders: React.FC<LeaderboardOrdersProps> = ({
       <div className="border-b border-[color:var(--vs-color-border-subtle)] p-[var(--vs-space-3)] sm:p-[var(--vs-space-4)]">
         <div className="flex flex-col gap-[var(--vs-space-3)] sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <p className="mt-[var(--vs-space-1)] text-xs font-semibold text-[color:var(--vs-color-neutral-700)]!">
+            <p className="app-page-description mt-[var(--vs-space-1)]">
               Consultez et gérez les commandes de votre boutique.
             </p>
           </div>
@@ -272,10 +272,10 @@ const LeaderboardOrders: React.FC<LeaderboardOrdersProps> = ({
             <div className="flex h-10 w-10 items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-palette-rose-50)]">
               <AlertCircle size={18} className="text-[color:var(--vs-color-palette-rose-500)]" />
             </div>
-            <p className="mt-[var(--vs-space-3)] text-sm font-semibold text-[color:var(--vs-color-text-primary)]">
+            <p className="app-subsection-title mt-[var(--vs-space-3)]">
               Erreur de chargement
             </p>
-            <p className="mt-[var(--vs-space-1)] max-w-sm text-xs text-[color:var(--vs-color-text-secondary)]">{error}</p>
+            <p className="app-body-copy mt-[var(--vs-space-1)] max-w-sm">{error}</p>
           </div>
         ) : filteredOrders.length === 0 ? (
           <div className="flex min-h-55 flex-col items-center justify-center px-[var(--vs-space-4)] text-center">
@@ -283,11 +283,11 @@ const LeaderboardOrders: React.FC<LeaderboardOrdersProps> = ({
               <Package size={18} className="text-[color:var(--vs-color-text-muted)]" />
             </div>
 
-            <p className="mt-[var(--vs-space-3)] text-sm font-semibold text-[color:var(--vs-color-text-primary)]">
+            <p className="app-subsection-title mt-[var(--vs-space-3)]">
               Aucune commande
             </p>
 
-            <p className="mt-[var(--vs-space-1)] max-w-sm text-xs text-[color:var(--vs-color-text-secondary)]">
+            <p className="app-body-copy mt-[var(--vs-space-1)] max-w-sm">
               {search
                 ? "Aucune commande ne correspond à votre recherche."
                 : "Les nouvelles commandes apparaîtront ici."}
@@ -359,32 +359,32 @@ const LeaderboardOrders: React.FC<LeaderboardOrdersProps> = ({
                         </span>
                       </div>
 
-                      <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)] md:text-xs">
+                      <p className="app-caption mt-[var(--vs-space-1)]">
                         {formatDate(order.created_at)}
                       </p>
                     </div>
 
                     {/* Customer */}
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-medium text-[color:var(--vs-color-text-primary)]">
+                      <p className="app-body-copy truncate font-medium!">
                         {order.customer_name}
                       </p>
 
-                      <p className="mt-[var(--vs-space-1)] truncate text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+                      <p className="app-caption mt-[var(--vs-space-1)] truncate">
                         {order.customer_phone} · {order.city}
                       </p>
                     </div>
 
                     {/* Amount */}
                     <div>
-                      <p className="text-xs font-semibold text-[color:var(--vs-color-text-primary)]">
+                      <p className="app-body-copy font-semibold!">
                         {formatAmount(
                           order.total_amount,
                           order.currency
                         )}
                       </p>
 
-                      <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-muted)]">
+                      <p className="app-caption mt-[var(--vs-space-1)]">
                         Paiement :{" "}
                         {order.payment_status === "paid"
                           ? "Payé"

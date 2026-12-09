@@ -69,7 +69,7 @@ const ProductHeader = ({
               <h1
             className="app-page-title text-[color:var(--vs-color-text-primary)]!"
               >
-                {isEditing ? "Modifier le produit" : "Nouveau produit"}
+                {isEditing ? "Modifier le produit" : ""}
               </h1>
 
             
@@ -78,7 +78,7 @@ const ProductHeader = ({
             <p className="app-page-description mt-[var(--vs-space-1)]! text-[color:var(--vs-color-text-secondary)]!">
               {isEditing
                 ? "Modifiez les informations, le stock et les images du produit."
-                : "Créez et configurez votre produit."}
+                : ""}
             </p>
           </div>
         </div>

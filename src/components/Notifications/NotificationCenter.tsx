@@ -88,15 +88,15 @@ const NotificationItem = ({
         className="min-w-0 flex-1 text-left outline-none"
       >
         <div className="flex items-baseline justify-between gap-[var(--vs-space-2)]">
-          <p className="truncate text-xs font-semibold text-[color:var(--vs-color-text-primary)]!">
+          <p className="app-subsection-title truncate">
             {notification.title}
           </p>
-          <span className="shrink-0 text-[length:var(--vs-font-size-10)]! font-normal text-[color:var(--vs-color-text-muted)]!">
+          <span className="app-caption shrink-0 font-normal! text-[color:var(--vs-color-text-muted)]!">
             {formatNotificationDate(notification.created_at)}
           </span>
         </div>
 
-        <p className="mt-0.5 line-clamp-2 text-[length:var(--vs-font-size-11)]! leading-relaxed text-[color:var(--vs-color-text-secondary)]">
+        <p className="app-body-copy mt-0.5 line-clamp-2">
           {notification.message}
         </p>
       </button>
@@ -215,7 +215,7 @@ const NotificationCenter = () => {
         >
           {/* TOP HEADER */}
           <div className="flex items-center justify-between px-[var(--vs-space-5)] pt-[var(--vs-space-4)] pb-[var(--vs-space-2)]">
-            <h3 className="text-base font-semibold text-[color:var(--vs-color-text-primary)]">
+            <h3 className="app-section-title">
               Notifications
             </h3>
 
@@ -223,7 +223,7 @@ const NotificationCenter = () => {
               <button
                 type="button"
                 onClick={() => void markAllAsRead()}
-                className="text-xs font-medium text-[color:var(--vs-color-action-link-text)] transition hover:text-[color:var(--vs-color-action-link-text-hover)]"
+                className="app-button-text text-[color:var(--vs-color-action-link-text)]! transition hover:text-[color:var(--vs-color-action-link-text-hover)]!"
               >
                 Tout marquer comme lu
               </button>
@@ -237,7 +237,7 @@ const NotificationCenter = () => {
                 type="button"
                 onClick={() => setActiveTab("all")}
                 className={`
-                  relative pb-[var(--vs-space-2-5)] text-xs! font-semibold transition-colors
+                  app-button-text relative pb-[var(--vs-space-2-5)] transition-colors
                   ${
                     activeTab === "all"
                       ? "text-[color:var(--vs-color-neutral-800)]"
@@ -255,7 +255,7 @@ const NotificationCenter = () => {
                 type="button"
                 onClick={() => setActiveTab("unread")}
                 className={`
-                  relative pb-[var(--vs-space-2-5)] text-xs! font-semibold transition-colors
+                  app-button-text relative pb-[var(--vs-space-2-5)] transition-colors
                   ${
                     activeTab === "unread"
                       ? "text-[color:var(--vs-color-neutral-800)]"
@@ -282,7 +282,7 @@ const NotificationCenter = () => {
           {/* ERROR ALERT */}
           {error && (
             <div className="bg-[color:var(--vs-color-status-error-surface)] px-[var(--vs-space-5)] py-[var(--vs-space-2-5)]">
-              <p className="text-[length:var(--vs-font-size-10)]! font-medium text-[color:var(--vs-color-danger-600)]">{error}</p>
+              <p className="app-body-copy text-[color:var(--vs-color-danger-600)]!">{error}</p>
             </div>
           )}
 
@@ -306,10 +306,10 @@ const NotificationCenter = () => {
                   <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-neutral-100)] text-[color:var(--vs-color-text-muted)]">
                     <Bell size={18} />
                   </div>
-                  <p className="mt-[var(--vs-space-2-5)] text-xs! font-semibold text-[color:var(--vs-color-neutral-700)]!">
+                  <p className="app-subsection-title mt-[var(--vs-space-2-5)]">
                     Aucune notification
                   </p>
-                  <p className="mt-0.5 text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-text-muted)]!">
+                  <p className="app-caption mt-0.5 text-[color:var(--vs-color-text-muted)]!">
                     Vous êtes à jour !
                   </p>
                 </div>
@@ -337,7 +337,7 @@ const NotificationCenter = () => {
                 }}
                 className="
                   flex w-full items-center justify-center gap-[var(--vs-space-1-5)] rounded-[var(--vs-radius-lg)] py-[var(--vs-space-2)]
-                  text-xs! font-semibold text-[color:var(--vs-color-neutral-600)] transition hover:bg-[color:var(--vs-color-surface-subtle)] hover:text-[color:var(--vs-color-text-primary)]
+                  app-button-text text-[color:var(--vs-color-neutral-600)]! transition hover:bg-[color:var(--vs-color-surface-subtle)] hover:text-[color:var(--vs-color-text-primary)]!
                 "
               >
                 Voir toutes les notifications

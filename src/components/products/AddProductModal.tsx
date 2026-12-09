@@ -169,7 +169,7 @@ const AddProductModal = ({
               <header className="flex! shrink-0! items-center! justify-between! gap-[var(--vs-space-3)]! border-b! border-[color:var(--vs-color-border-default)]! px-[var(--vs-space-4)]! py-[var(--vs-space-3)]! sm:px-[var(--vs-space-5)]!">
                 <h2
                   id="add-product-modal-title"
-                  className="text-[length:var(--vs-font-size-14)]! font-semibold! text-[color:var(--vs-color-text-primary)]!"
+                  className="app-section-title"
                 >
                   Ajouter un produit
                 </h2>
@@ -190,7 +190,7 @@ const AddProductModal = ({
                   fallback={
                     <p
                       role="status"
-                      className="p-[var(--vs-space-5)]! text-sm! text-[color:var(--vs-color-text-secondary)]!"
+                      className="app-body-copy p-[var(--vs-space-5)]! text-[color:var(--vs-color-text-secondary)]!"
                     >
                       Chargement du formulaire…
                     </p>

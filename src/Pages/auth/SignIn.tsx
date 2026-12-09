@@ -153,11 +153,11 @@ const SignIn = () => {
 
         <div className="mb-[var(--vs-space-6)] text-center sm:mb-7">
 
-          <h1 className="text-2xl! font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-4xl! whitespace-nowrap">
+          <h1 className="app-page-title whitespace-nowrap">
           Heureux de vous retrouver
           </h1>
 
-          <p className="mx-auto mt-[var(--vs-space-2)] max-w-85 text-[length:var(--vs-font-size-12)]! leading-5 text-[color:var(--vs-color-text-secondary)] sm:text-[length:var(--vs-font-size-13)]!">
+          <p className="app-page-description mx-auto mt-[var(--vs-space-2)] max-w-85">
             Connectez-vous pour accéder à votre espace et retrouver votre activité.
           </p>
 
@@ -207,7 +207,7 @@ const SignIn = () => {
                 className={formControlClassName}
               />
               {fieldErrors.email && (
-                <p id="email-error" className="mt-[var(--vs-space-1-5)] text-xs font-medium text-[color:var(--vs-color-status-error-text)]" role="alert">
+                <p id="email-error" className="app-body-copy mt-[var(--vs-space-1-5)] font-medium! text-[color:var(--vs-color-status-error-text)]!" role="alert">
                   {fieldErrors.email}
                 </p>
               )}
@@ -303,7 +303,7 @@ const SignIn = () => {
 
               </div>
               {fieldErrors.password && (
-                <p id="password-error" className="mt-[var(--vs-space-1-5)] text-xs font-medium text-[color:var(--vs-color-status-error-text)]" role="alert">
+                <p id="password-error" className="app-body-copy mt-[var(--vs-space-1-5)] font-medium! text-[color:var(--vs-color-status-error-text)]!" role="alert">
                   {fieldErrors.password}
                 </p>
               )}
@@ -356,7 +356,7 @@ const SignIn = () => {
 
             <div className="h-px flex-1 bg-[color:var(--vs-color-neutral-100)]" />
 
-            <span className="text-[length:var(--vs-font-size-9)]! text-[color:var(--vs-color-text-muted)] sm:text-[length:var(--vs-font-size-10)]!">
+            <span className="app-caption text-center">
               OU
             </span>
 
@@ -372,7 +372,7 @@ const SignIn = () => {
 
           {/* ================= SIGN UP ================= */}
 
-          <p className="text-center text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-text-secondary)] sm:text-[length:var(--vs-font-size-11)]!">
+          <p className="app-body-copy text-center">
 
             Vous n'avez pas encore de compte ?{" "}
 
@@ -389,7 +389,7 @@ const SignIn = () => {
 
         {/* ================= FOOTER ================= */}
 
-        <p className="mx-auto mt-[var(--vs-space-4)] max-w-90 text-center text-[length:var(--vs-font-size-9)]! leading-4 text-[color:var(--vs-color-text-muted)] sm:mt-[var(--vs-space-5)] sm:text-[length:var(--vs-font-size-10)]!">
+        <p className="app-body-copy mx-auto mt-[var(--vs-space-4)] max-w-90 text-center text-[color:var(--vs-color-text-muted)]! sm:mt-[var(--vs-space-5)]">
           En vous connectant, vous acceptez nos conditions
           d'utilisation et notre politique de confidentialité.
         </p>

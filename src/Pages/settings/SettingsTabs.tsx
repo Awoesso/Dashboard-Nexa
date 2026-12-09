@@ -56,11 +56,9 @@ const SettingsTabs = ({
                 items-center!
                 gap-[var(--vs-space-1-5)]!
                 border-b-2!
-                text-[length:var(--vs-font-size-11)]!
-                font-semibold!
+                app-button-text
                 transition-colors!
                 duration-150!
-                sm:text-xs!
                 ${
                   active
                     ? "border-[color:var(--vs-color-primary-600)]! text-[color:var(--vs-color-action-link-text)]!"

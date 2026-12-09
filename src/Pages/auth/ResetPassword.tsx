@@ -43,9 +43,9 @@ const ResetPassword = () => {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-4)] py-[var(--vs-space-8)]">
       <section className="w-full max-w-md">
-        <h1 className="text-2xl font-semibold text-[color:var(--vs-color-text-primary)]">Créer un nouveau mot de passe</h1>
-        <p className="mt-[var(--vs-space-2)] text-sm text-[color:var(--vs-color-neutral-600)]">{passwordPolicyMessage}</p>
-        {error && <p role="alert" className="mt-[var(--vs-space-4)] rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-3)] text-sm text-[color:var(--vs-color-status-error-text)]">{error}</p>}
+        <h1 className="app-page-title">Créer un nouveau mot de passe</h1>
+        <p className="app-page-description mt-[var(--vs-space-2)]">{passwordPolicyMessage}</p>
+        {error && <p role="alert" className="app-body-copy mt-[var(--vs-space-4)] rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-3)] text-[color:var(--vs-color-status-error-text)]!">{error}</p>}
         <form onSubmit={handleSubmit} className="mt-[var(--vs-space-6)] space-y-[var(--vs-space-4)]">
           <div>
             <label htmlFor="new-password" className="mb-[var(--vs-space-1-5)] block text-sm font-medium text-[color:var(--vs-color-neutral-800)]">Nouveau mot de passe</label>

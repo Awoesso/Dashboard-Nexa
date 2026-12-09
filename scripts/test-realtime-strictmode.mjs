@@ -27,6 +27,9 @@ const pageMocks = {
     if (id.endsWith("use-profile")) {
       return `export const useProfile = () => ({ isLoading: true });`;
     }
+    if (id.endsWith("use-store")) {
+      return `export const useStore = () => ({ store: null, loading: true, error: null });`;
+    }
     if (id.endsWith("use-notifications")) {
       return `export const useNotifications = () => ({
         notifications: [], unreadCount: 0, loading: true, error: null,
@@ -62,6 +65,7 @@ const pageServer = await createServer({
       "@/hooks/useOrders": "virtual:realtime-page-use-orders",
       "@/hooks/useDashboard": "virtual:realtime-page-use-dashboard",
       "@/Context/useProfile": "virtual:realtime-page-use-profile",
+      "@/hooks/useStore": "virtual:realtime-page-use-store",
       "@/hooks/useNotifications": "virtual:realtime-page-use-notifications",
       "@/services/orders.service": "virtual:realtime-page-order-service",
       "@/services/notifications.service": "virtual:realtime-page-notification-service",
@@ -144,10 +148,12 @@ const client = {
     let subscribed = false;
     const channel = {
       topic,
+      listeners: [],
       on() {
         if (subscribed) {
           throw new Error(`cannot add postgres_changes callbacks for realtime:${topic} after subscribe()`);
         }
+        this.listeners.push(arguments[1]);
         return this;
       },
       subscribe() {
@@ -232,10 +238,10 @@ test("orders, Marketplace, Dashboard and Notifications render inside StrictMode"
 test("StrictMode setup-cleanup-setup uses a fresh channel for every subscription", async () => {
   resetFakeRealtimeClient();
   const subscriptions = [
-    () => ordersService.subscribeToOrders(() => {}),
+    () => ordersService.subscribeToOrders("store-A", () => {}),
     () => notificationsService.subscribeToNotifications({}),
-    () => dashboardService.subscribeToDashboard(() => {}),
-    () => marketplaceService.subscribeToMarketplaceSales(() => {}),
+    () => dashboardService.subscribeToDashboard("store-A", () => {}),
+    () => marketplaceService.subscribeToMarketplaceSales("store-A", () => {}),
   ];
 
   for (const subscribe of subscriptions) {
@@ -250,4 +256,18 @@ test("StrictMode setup-cleanup-setup uses a fresh channel for every subscription
   assert.equal(removals.length, subscriptions.length * 2);
   assert.equal(new Set(channels.map((channel) => channel.topic)).size, channels.length);
   assert.equal(activeTopics.size, 0);
+
+  const scopedListeners = channels.flatMap((channel) => channel.listeners)
+    .filter((listener) => ["products", "order_items", "store_orders"].includes(listener?.table));
+  assert.ok(scopedListeners.length > 0);
+  assert.ok(scopedListeners.every((listener) => listener.filter === "store_id=eq.store-A"));
+});
+
+test("store-scoped realtime subscriptions wait for a store id", () => {
+  resetFakeRealtimeClient();
+  ordersService.subscribeToOrders(null, () => {});
+  dashboardService.subscribeToDashboard(null, () => {});
+  marketplaceService.subscribeToMarketplaceSales(null, () => {});
+
+  assert.equal(channels.length, 0);
 });

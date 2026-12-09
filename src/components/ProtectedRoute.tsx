@@ -112,9 +112,9 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-4)]">
         <section className="w-full max-w-sm rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-5)]">
-          <h1 className="text-lg font-semibold text-[color:var(--vs-color-text-primary)]">Vérification de sécurité requise</h1>
-          <p role="alert" className="mt-[var(--vs-space-2)] text-sm text-[color:var(--vs-color-status-error-text)]">{access.message}</p>
-          <button type="button" onClick={() => void supabase.auth.signOut()} className="mt-[var(--vs-space-4)] text-sm font-medium text-[color:var(--vs-color-action-link-text-hover)] underline">Se déconnecter</button>
+          <h1 className="app-page-title">Vérification de sécurité requise</h1>
+          <p role="alert" className="app-body-copy mt-[var(--vs-space-2)] text-[color:var(--vs-color-status-error-text)]!">{access.message}</p>
+          <button type="button" onClick={() => void supabase.auth.signOut()} className="app-button-text mt-[var(--vs-space-4)] text-[color:var(--vs-color-action-link-text-hover)]! underline">Se déconnecter</button>
         </section>
       </main>
     );
@@ -123,9 +123,9 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-4)]">
       <section className="w-full max-w-sm rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-5)]">
-        <h1 className="text-lg font-semibold text-[color:var(--vs-color-text-primary)]">Vérification en deux étapes</h1>
-        <p className="mt-[var(--vs-space-2)] text-sm text-[color:var(--vs-color-neutral-600)]">Veuillez saisir le code affiché par votre application d’authentification.</p>
-        {error && <p role="alert" className="mt-[var(--vs-space-3)] text-sm text-[color:var(--vs-color-status-error-text)]">{error}</p>}
+        <h1 className="app-page-title">Vérification en deux étapes</h1>
+        <p className="app-page-description mt-[var(--vs-space-2)]">Veuillez saisir le code affiché par votre application d’authentification.</p>
+        {error && <p role="alert" className="app-body-copy mt-[var(--vs-space-3)] text-[color:var(--vs-color-status-error-text)]!">{error}</p>}
         <form onSubmit={verifyCode} className="mt-[var(--vs-space-4)] space-y-[var(--vs-space-3)]">
           <label htmlFor="protected-mfa-code" className="sr-only">Code TOTP</label>
           <input
@@ -139,7 +139,7 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
             onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
             className="h-11 w-full rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-border-default)] px-[var(--vs-space-3)] text-center text-lg tracking-[0.3em] outline-none focus:border-[color:var(--vs-color-primary-600)]"
           />
-          <button type="submit" disabled={isVerifying || code.length !== 6} className="h-10 w-full rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-palette-blue-900)] px-[var(--vs-space-4)] text-sm font-semibold text-[color:var(--vs-color-neutral-0)] disabled:opacity-60">
+          <button type="submit" disabled={isVerifying || code.length !== 6} className="app-button-text h-10 w-full rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-palette-blue-900)] px-[var(--vs-space-4)] text-[color:var(--vs-color-neutral-0)]! disabled:opacity-60">
             {isVerifying ? "Vérification..." : "Vérifier"}
           </button>
         </form>

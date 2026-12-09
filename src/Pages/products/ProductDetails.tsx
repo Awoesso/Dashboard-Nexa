@@ -490,7 +490,7 @@ const ErrorText = ({
   children: React.ReactNode;
 }) => {
   return (
-    <p id={id} className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-danger-500)]!">
+    <p id={id} className="app-body-copy mt-[var(--vs-space-1-5)]! text-[color:var(--vs-color-danger-500)]!">
       {children}
     </p>
   );

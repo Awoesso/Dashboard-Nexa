@@ -31,8 +31,8 @@ const AuthFeedback = ({
         className="auth-feedback__icon mt-0.5 shrink-0"
       />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold">{title}</p>
-        <p className="mt-0.5 text-xs leading-5 opacity-90">{message}</p>
+        <p className="app-subsection-title text-[color:inherit]!">{title}</p>
+        <p className="app-body-copy mt-0.5 text-[color:inherit]! opacity-90">{message}</p>
       </div>
       {onDismiss && (
         <button

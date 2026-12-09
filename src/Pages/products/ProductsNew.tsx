@@ -737,8 +737,8 @@ const ProductsNew = ({
   if (loadError) {
     return (
       <section className="mx-auto max-w-xl p-[var(--vs-space-6)]" role="alert">
-        <h1 className="text-sm font-semibold text-[color:var(--vs-color-text-primary)]">Produit indisponible</h1>
-        <p className="mt-[var(--vs-space-2)] text-xs text-[color:var(--vs-color-neutral-600)]">{loadError}</p>
+        <h1 className="app-section-title">Produit indisponible</h1>
+        <p className="app-body-copy mt-[var(--vs-space-2)]">{loadError}</p>
         <Button
           variant="secondary"
           onClick={() => navigate("/dashboard/marketplace")}

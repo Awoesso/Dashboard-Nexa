@@ -56,14 +56,14 @@ export const StoreEditorPage = ({ slug }: StoreEditorPageProps) => {
           <div className="flex min-w-0 items-center gap-[var(--vs-space-3)]">
             <Link
               to="/dashboard/store"
-              className="inline-flex h-9 items-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] px-[var(--vs-space-3)] text-xs font-semibold text-[color:var(--vs-color-neutral-800)] hover:bg-[color:var(--vs-color-surface-subtle)]"
+              className="app-button-text inline-flex h-9 items-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] px-[var(--vs-space-3)] text-[color:var(--vs-color-neutral-800)]! hover:bg-[color:var(--vs-color-surface-subtle)]"
             >
               <ArrowLeft size={14} />
               VendorShell
             </Link>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[color:var(--vs-color-text-primary)]">{store.name}</p>
-              <p className="truncate text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-text-secondary)]">/editeur/{slug}</p>
+              <p className="app-subsection-title truncate">{store.name}</p>
+              <p className="app-caption truncate">/editeur/{slug}</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-[var(--vs-space-2)]">
@@ -71,7 +71,7 @@ export const StoreEditorPage = ({ slug }: StoreEditorPageProps) => {
               type="button"
               disabled={saving}
               onClick={() => void save()}
-              className="inline-flex h-9 items-center rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-3)] text-xs font-semibold text-[color:var(--vs-color-text-primary)] hover:bg-[color:var(--vs-color-surface-subtle)] disabled:opacity-50"
+              className="app-button-text inline-flex h-9 items-center rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] px-[var(--vs-space-3)] text-[color:var(--vs-color-text-primary)]! hover:bg-[color:var(--vs-color-surface-subtle)] disabled:opacity-50"
             >
               {saving ? "Enregistrement..." : "Enregistrer"}
             </button>
@@ -79,7 +79,7 @@ export const StoreEditorPage = ({ slug }: StoreEditorPageProps) => {
               type="button"
               disabled={saving}
               onClick={() => void publish(store.status !== "active")}
-              className="inline-flex h-9 items-center rounded-[var(--vs-radius-xl)] bg-[color:var(--vs-color-neutral-900)] px-[var(--vs-space-3)] text-xs font-semibold text-[color:var(--vs-color-neutral-0)] hover:bg-[color:var(--vs-color-neutral-800)] disabled:opacity-50"
+              className="app-button-text inline-flex h-9 items-center rounded-[var(--vs-radius-xl)] bg-[color:var(--vs-color-neutral-900)] px-[var(--vs-space-3)] text-[color:var(--vs-color-neutral-0)]! hover:bg-[color:var(--vs-color-neutral-800)] disabled:opacity-50"
             >
               {store.status === "active" ? "Dépublier" : "Publier la boutique"}
             </button>
@@ -99,7 +99,7 @@ export const StoreEditorPage = ({ slug }: StoreEditorPageProps) => {
           {tab === "modeles" ? (
             <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)]">
               <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]">Modèles</h2>
-              <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-text-secondary)]">Choisissez un modèle et visualisez immédiatement le résultat.</p>
+              <p className="app-section-description mt-[var(--vs-space-1)]">Choisissez un modèle et visualisez immédiatement le résultat.</p>
               <div className="mt-[var(--vs-space-4)] space-y-[var(--vs-space-3)]">
                 {TEMPLATES.map((template) => {
                   const selected = settings.template === template.id;
@@ -114,8 +114,8 @@ export const StoreEditorPage = ({ slug }: StoreEditorPageProps) => {
                       <div className={`h-16 ${template.frame}`} />
                       <div className="flex items-center justify-between gap-[var(--vs-space-2)] p-[var(--vs-space-3)]">
                         <span>
-                          <span className="block text-xs font-semibold text-[color:var(--vs-color-text-primary)]">{template.name}</span>
-                          <span className="mt-0.5 block text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-text-secondary)]">{template.description}</span>
+                          <span className="app-subsection-title block">{template.name}</span>
+                          <span className="app-section-description mt-0.5 block">{template.description}</span>
                         </span>
                         {selected && <Check size={16} className="shrink-0 text-[color:var(--vs-color-text-primary)]" />}
                       </div>
@@ -128,14 +128,14 @@ export const StoreEditorPage = ({ slug }: StoreEditorPageProps) => {
             <section className="space-y-[var(--vs-space-4)] rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)]">
               <div>
                 <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]">Identité</h2>
-                <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-text-secondary)]">Pays, indicatif et couleurs de la vitrine.</p>
+                <p className="app-section-description mt-[var(--vs-space-1)]">Pays, indicatif et couleurs de la vitrine.</p>
               </div>
               <label className="block text-[length:var(--vs-font-size-11)] font-medium text-[color:var(--vs-color-neutral-700)]">
                 Pays et indicatif
                 <select
                   value={settings.countryCode}
                   onChange={(event) => setCountryCode(event.target.value)}
-                  className="mt-[var(--vs-space-1-5)] h-10 w-full rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-strong)] px-[var(--vs-space-3)] text-xs text-[color:var(--vs-color-text-primary)] outline-none focus:border-[color:var(--vs-color-neutral-900)]"
+                  className="app-body-copy mt-[var(--vs-space-1-5)] h-10 w-full rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-strong)] px-[var(--vs-space-3)] outline-none focus:border-[color:var(--vs-color-neutral-900)]"
                 >
                   {STORE_COUNTRIES.map((option) => (
                     <option key={option.code} value={option.code}>
@@ -144,7 +144,7 @@ export const StoreEditorPage = ({ slug }: StoreEditorPageProps) => {
                   ))}
                 </select>
               </label>
-              <p className="rounded-[var(--vs-radius-xl)] bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-3)] py-[var(--vs-space-2)] text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-neutral-600)]">
+              <p className="app-body-copy rounded-[var(--vs-radius-xl)] bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-3)] py-[var(--vs-space-2)]">
                 Indicatif {country.dialCode} · {country.currency} · {country.timezone}
               </p>
               <div className="flex flex-wrap gap-[var(--vs-space-3)]">
@@ -163,12 +163,12 @@ export const StoreEditorPage = ({ slug }: StoreEditorPageProps) => {
           )}
 
           {(error || message) && (
-            <p role={error ? "alert" : "status"} className={`text-[length:var(--vs-font-size-11)] ${error ? "text-[color:var(--vs-color-status-error-text)]" : "text-[color:var(--vs-color-palette-emerald-700)]"}`}>
+            <p role={error ? "alert" : "status"} className={`app-body-copy ${error ? "text-[color:var(--vs-color-status-error-text)]!" : "text-[color:var(--vs-color-palette-emerald-700)]!"}`}>
               {error || message}
             </p>
           )}
           {!settingsPersisted && (
-            <p className="text-[length:var(--vs-font-size-11)] leading-5 text-[color:var(--vs-color-palette-amber-800)]">
+            <p className="app-body-copy text-[color:var(--vs-color-palette-amber-800)]!">
               Le thème est prévisualisé. Appliquez la migration `store_settings` pour le sauvegarder.
             </p>
           )}
@@ -206,7 +206,7 @@ const TabButton = ({
   <button
     type="button"
     onClick={onClick}
-    className={`inline-flex h-9 items-center justify-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-xl)] text-xs font-semibold ${active ? "bg-[color:var(--vs-color-neutral-900)] text-[color:var(--vs-color-neutral-0)]" : "text-[color:var(--vs-color-neutral-600)] hover:bg-[color:var(--vs-color-surface-subtle)]"}`}
+    className={`app-button-text inline-flex h-9 items-center justify-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-xl)] ${active ? "bg-[color:var(--vs-color-neutral-900)] text-[color:var(--vs-color-neutral-0)]!" : "text-[color:var(--vs-color-neutral-600)]! hover:bg-[color:var(--vs-color-surface-subtle)]"}`}
   >
     <Icon size={14} />
     {label}

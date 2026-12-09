@@ -341,7 +341,7 @@ const GeneralSettings = () => {
             className="mt-0.5! shrink-0!"
           />
 
-          <p className="text-[length:var(--vs-font-size-10)]! font-semibold! leading-relaxed! sm:text-[length:var(--vs-font-size-11)]!">
+          <p className="app-body-copy font-semibold! leading-relaxed!">
             {error}
           </p>
         </div>
@@ -364,7 +364,7 @@ const GeneralSettings = () => {
           Informations personnelles
         </h2>
 
-        <p className="mt-[var(--vs-space-1)]! max-w-xl! text-[length:var(--vs-font-size-10)]! leading-5! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+        <p className="app-section-description mt-[var(--vs-space-1)]! max-w-xl!">
           Mettez à jour les informations associées à votre compte.
         </p>
       </div>
@@ -380,11 +380,11 @@ const GeneralSettings = () => {
 
         <div className="grid! grid-cols-1! gap-[var(--vs-space-4)]! py-[var(--vs-space-5)]! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-[var(--vs-space-6)]!">
           <div className="min-w-0!">
-            <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+            <p className="app-subsection-title">
               Photo de profil
             </p>
 
-            <p className="mt-[var(--vs-space-1)]! max-w-[220px]! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+            <p className="app-section-description mt-[var(--vs-space-1)]! max-w-[220px]!">
               Ajoutez une image à votre profil ou à votre boutique.
             </p>
           </div>
@@ -418,7 +418,7 @@ const GeneralSettings = () => {
               </div>
 
               <div className="min-w-0!">
-                <p className="text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-neutral-700)]!">
+                <p className="app-section-description">
                   JPEG, PNG ou WebP · 2 Mo maximum après compression
                 </p>
 
@@ -458,7 +458,7 @@ const GeneralSettings = () => {
               }
             />
 
-            <p className="mt-[var(--vs-space-2)]! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]!">
+            <p className="app-section-description mt-[var(--vs-space-2)]!">
               La photo est enregistrée immédiatement.
             </p>
           </div>
@@ -572,7 +572,7 @@ const GeneralSettings = () => {
             strokeWidth={2.2}
           />
 
-          <p className="text-[length:var(--vs-font-size-10)]! font-semibold! sm:text-[length:var(--vs-font-size-11)]!">
+          <p className="app-body-copy font-semibold! text-[color:var(--vs-color-status-success-text)]!">
             Modifications enregistrées.
           </p>
         </div>
@@ -586,7 +586,7 @@ const GeneralSettings = () => {
             className="mt-0.5! shrink-0!"
           />
 
-          <p className="text-[length:var(--vs-font-size-10)]! font-semibold! leading-relaxed! sm:text-[length:var(--vs-font-size-11)]!">
+          <p className="app-body-copy font-semibold! leading-relaxed! text-[color:var(--vs-color-status-error-text)]!">
             {saveError}
           </p>
         </div>
@@ -659,11 +659,11 @@ const SettingsRow = ({
   return (
     <div className="grid! grid-cols-1! gap-[var(--vs-space-3)]! py-[var(--vs-space-5)]! sm:grid-cols-[180px_minmax(0,1fr)]! sm:gap-[var(--vs-space-6)]!">
       <div className="min-w-0!">
-        <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+        <p className="app-subsection-title">
           {title}
         </p>
 
-        <p className="mt-[var(--vs-space-1)]! max-w-[220px]! text-[length:var(--vs-font-size-9)]! leading-4! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+        <p className="app-section-description mt-[var(--vs-space-1)]! max-w-[220px]!">
           {description}
         </p>
       </div>
@@ -694,7 +694,7 @@ const Field = ({
     <div className="min-w-0!">
       <label
         htmlFor={htmlFor}
-        className="mb-[var(--vs-space-1-5)]! block! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-neutral-700)]!"
+        className="mb-[var(--vs-space-1-5)]! block!"
       >
         {label}
       </label>

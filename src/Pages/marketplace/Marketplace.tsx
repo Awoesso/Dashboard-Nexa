@@ -12,6 +12,7 @@ import MarketplaceList from "./MarketplaceList";
 import MarketplaceEmptyState from "./MarketplaceEmptyState";
 import MarketplaceErrorState from "./MarketplaceErrorState";
 import ProductDeleteModal from "./ProductDeleteModal";
+import { useStore } from "@/hooks/useStore";
 
 import type {
   MarketplaceProduct,
@@ -29,6 +30,8 @@ import { PRODUCT_CREATED_EVENT } from "@/lib/productEvents";
 ========================================================= */
 
 const Marketplace = () => {
+  const { store, loading: storeLoading, error: storeError } = useStore();
+  const storeId = store?.id ?? null;
   const [products, setProducts] = useState<
     MarketplaceProduct[]
   >([]);
@@ -68,6 +71,13 @@ const Marketplace = () => {
 
   const loadProducts = useCallback(
     async (showLoading = true) => {
+      if (!storeId) {
+        setProducts([]);
+        setError(storeError);
+        if (showLoading) setIsLoading(false);
+        return;
+      }
+
       try {
         if (showLoading) {
           setIsLoading(true);
@@ -75,7 +85,7 @@ const Marketplace = () => {
         setError(null);
 
         const data =
-          await getMarketplaceProducts();
+          await getMarketplaceProducts(storeId);
 
         imageUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
         imageUrlsRef.current = data.flatMap((product) =>
@@ -101,14 +111,15 @@ const Marketplace = () => {
         }
       }
     },
-    [],
+    [storeError, storeId],
   );
 
   useEffect(() => {
+    if (storeLoading) return;
     queueMicrotask(() => {
       void loadProducts();
     });
-  }, [loadProducts]);
+  }, [loadProducts, storeLoading]);
 
   useEffect(
     () => () => {
@@ -118,6 +129,7 @@ const Marketplace = () => {
   );
 
   useEffect(() => {
+    if (storeLoading || !storeId) return;
     let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 
     const scheduleRefresh = () => {
@@ -130,7 +142,7 @@ const Marketplace = () => {
       }, 250);
     };
 
-    const unsubscribe = subscribeToMarketplaceSales(scheduleRefresh);
+    const unsubscribe = subscribeToMarketplaceSales(storeId, scheduleRefresh);
     window.addEventListener(PRODUCT_CREATED_EVENT, scheduleRefresh);
 
     return () => {
@@ -141,7 +153,7 @@ const Marketplace = () => {
       unsubscribe();
       window.removeEventListener(PRODUCT_CREATED_EVENT, scheduleRefresh);
     };
-  }, [loadProducts]);
+  }, [loadProducts, storeId, storeLoading]);
 
   /* =======================================================
      DELETE REQUEST
@@ -171,6 +183,7 @@ const Marketplace = () => {
 
         await deleteMarketplaceProduct(
           productToDelete.id,
+          storeId,
         );
 
         setProducts(
@@ -311,10 +324,10 @@ const Marketplace = () => {
 
           {/* ERROR */}
 
-          {error && (
+          {(error || (storeError && !storeLoading)) && (
             <div className="mt-[var(--vs-space-4)]!">
               <MarketplaceErrorState
-                message={error}
+                message={error ?? storeError ?? "Impossible de charger votre boutique."}
                 onRetry={
                   loadProducts
                 }
@@ -326,7 +339,7 @@ const Marketplace = () => {
 
           {!error && (
             <div className="mt-[var(--vs-space-5)]!">
-              {!isLoading &&
+              {!isLoading && !storeLoading &&
               products.length ===
                 0 ? (
                 <MarketplaceEmptyState />
@@ -335,11 +348,14 @@ const Marketplace = () => {
                   products={
                     filteredProducts
                   }
+                  ownStoreId={storeId}
                   isLoading={
-                    isLoading
+                    isLoading || storeLoading
                   }
                   onDelete={
-                    handleDeleteRequest
+                    storeId
+                      ? handleDeleteRequest
+                      : undefined
                   }
                 />
               )}

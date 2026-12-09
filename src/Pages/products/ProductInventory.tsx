@@ -92,10 +92,7 @@ const ProductInventory = ({
 
           <h2
             className="
-              text-[length:var(--vs-font-size-14)]!
-              font-semibold!
-              tracking-tight!
-              text-[color:var(--vs-color-text-primary)]!
+              app-section-title
             "
           >
             Stock et références
@@ -105,10 +102,7 @@ const ProductInventory = ({
         <p
           className="
             mt-0.5!
-            text-[length:var(--vs-font-size-10)]!
-            font-medium!
-            text-[color:var(--vs-color-text-secondary)]!
-            sm:text-[length:var(--vs-font-size-11)]!
+            app-section-description
           "
         >
           Suivez les quantités disponibles et les références de vos produits.
@@ -147,9 +141,7 @@ const ProductInventory = ({
               <p
                 className="
                   truncate!
-                  text-[length:var(--vs-font-size-11)]!
-                  font-semibold!
-                  text-[color:var(--vs-color-text-primary)]!
+                  app-subsection-title
                 "
               >
                 Suivre le stock
@@ -159,9 +151,7 @@ const ProductInventory = ({
                 className="
                   mt-0.5!
                   truncate!
-                  text-[length:var(--vs-font-size-9)]!
-                  font-medium!
-                  text-[color:var(--vs-color-text-secondary)]!
+                  app-section-description
                 "
               >
                 Suivez le nombre d’unités disponibles.
@@ -365,7 +355,7 @@ const Field = ({
       </div>
 
       {error && (
-        <p id={`${id}-error`} className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-danger-500)]!">
+        <p id={`${id}-error`} className="app-body-copy mt-[var(--vs-space-1-5)]! text-[color:var(--vs-color-danger-500)]!">
           {error}
         </p>
       )}

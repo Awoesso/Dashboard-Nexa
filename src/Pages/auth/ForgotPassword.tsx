@@ -32,11 +32,11 @@ const ForgotPassword = () => {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-4)] py-[var(--vs-space-8)]">
       <section className="w-full max-w-md">
-        <h1 className="text-2xl font-semibold text-[color:var(--vs-color-text-primary)]">Mot de passe oublié</h1>
-        <p className="mt-[var(--vs-space-2)] text-sm text-[color:var(--vs-color-neutral-600)]">Veuillez saisir votre adresse e-mail pour recevoir les instructions de réinitialisation.</p>
-        {error && <p role="alert" className="mt-[var(--vs-space-4)] rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-3)] text-sm text-[color:var(--vs-color-status-error-text)]">{error}</p>}
+        <h1 className="app-page-title">Mot de passe oublié</h1>
+        <p className="app-page-description mt-[var(--vs-space-2)]">Veuillez saisir votre adresse e-mail pour recevoir les instructions de réinitialisation.</p>
+        {error && <p role="alert" className="app-body-copy mt-[var(--vs-space-4)] rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-3)] text-[color:var(--vs-color-status-error-text)]!">{error}</p>}
         {submitted ? (
-          <p role="status" className="mt-[var(--vs-space-6)] rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-success-border)] bg-[color:var(--vs-color-status-success-surface)] p-[var(--vs-space-4)] text-sm text-[color:var(--vs-color-palette-green-800)]">
+          <p role="status" className="app-body-copy mt-[var(--vs-space-6)] rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-success-border)] bg-[color:var(--vs-color-status-success-surface)] p-[var(--vs-space-4)] text-[color:var(--vs-color-palette-green-800)]!">
             Si cette adresse e-mail est associée à un compte, un lien de réinitialisation a été envoyé.
           </p>
         ) : (

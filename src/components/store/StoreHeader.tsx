@@ -36,10 +36,10 @@ const StoreHeader = ({
     </div>
     <div className="flex flex-wrap items-center gap-[var(--vs-space-2)]">
       <CustomizeButton storeSlug={slug} />
-      <button type="button" onClick={onPublish} disabled={saving} className="inline-flex h-9 items-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-action-primary-background)]! px-[var(--vs-space-3)] text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-neutral-0)]! hover:bg-[color:var(--vs-color-action-primary-background-hover)]! disabled:opacity-50!">
+      <button type="button" onClick={onPublish} disabled={saving} className="app-button-text inline-flex h-9 items-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-full)]! bg-[color:var(--vs-color-action-primary-background)]! px-[var(--vs-space-3)] text-[color:var(--vs-color-neutral-0)]! hover:bg-[color:var(--vs-color-action-primary-background-hover)]! disabled:opacity-50!">
         <ExternalLink size={14} /> {status === "active" ? "Gérer la publication" : "Publier la boutique"}
       </button>
-      <button type="button" onClick={onSave} disabled={saving} className="inline-flex h-9 items-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-full)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! px-[var(--vs-space-3)] text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! hover:bg-[color:var(--vs-color-surface-subtle)]! disabled:opacity-50!">
+      <button type="button" onClick={onSave} disabled={saving} className="app-button-text inline-flex h-9 items-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-full)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! px-[var(--vs-space-3)] text-[color:var(--vs-color-text-primary)]! hover:bg-[color:var(--vs-color-surface-subtle)]! disabled:opacity-50!">
         <Save size={14} /> {saving ? "Enregistrement..." : "Enregistrer"}
       </button>
     </div>

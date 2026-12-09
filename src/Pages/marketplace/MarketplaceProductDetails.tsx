@@ -10,6 +10,7 @@ import {
   getMarketplaceProductById,
   type MarketplaceProduct,
 } from "./marketplace.service";
+import { useStore } from "@/hooks/useStore";
 
 const ProductDetailsSkeleton = () => {
   return (
@@ -80,7 +81,54 @@ const formatDate = (date?: string) => {
   }).format(new Date(date));
 };
 
+export const MarketplaceProductNotFound = ({
+  message,
+}: {
+  message: string;
+}) => (
+  <div className="flex! min-h-[420px]! items-center! justify-center!">
+    <div className="w-full! max-w-md! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-6)]! text-center!">
+      <div className="mx-auto! flex! h-10! w-10! items-center! justify-center! rounded-[var(--vs-radius-xl)]! bg-[color:var(--vs-color-surface-subtle)]!">
+        <Tag className="h-4! w-4! text-[color:var(--vs-color-text-secondary)]!" />
+      </div>
+      <h2 className="app-section-title mt-[var(--vs-space-4)]!">
+        Produit introuvable
+      </h2>
+      <p className="app-body-copy mt-[var(--vs-space-2)]!">
+        {message}
+      </p>
+      <Link
+        to="/dashboard/marketplace"
+        className="
+          mt-[var(--vs-space-5)]!
+          inline-flex!
+          items-center!
+          gap-[var(--vs-space-2)]!
+          rounded-[var(--vs-radius-lg)]!
+          border!
+          border-[color:var(--vs-color-border-default)]!
+          bg-[color:var(--vs-color-surface-card)]!
+          px-[var(--vs-space-3)]!
+          py-[var(--vs-space-2)]!
+          text-xs!
+          font-medium!
+          text-[color:var(--vs-color-neutral-700)]!
+          transition!
+          duration-150!
+          hover:border-[color:var(--vs-color-border-strong)]!
+          hover:bg-[color:var(--vs-color-surface-subtle)]!
+        "
+      >
+        <ArrowLeft className="h-3.5! w-3.5!" />
+        Retour au catalogue
+      </Link>
+    </div>
+  </div>
+);
+
 const MarketplaceProductDetails = () => {
+  const { store, loading: storeLoading } = useStore();
+  const storeId = store?.id ?? null;
   const { productId } = useParams<{
     productId: string;
   }>();
@@ -95,7 +143,17 @@ const MarketplaceProductDetails = () => {
     let isMounted = true;
 
     const loadProduct = async () => {
+      if (storeLoading) return;
+
+      if (!storeId) {
+        setProduct(null);
+        setError("Produit introuvable.");
+        setIsLoading(false);
+        return;
+      }
+
       if (!productId) {
+        setProduct(null);
         setError("Produit introuvable.");
         setIsLoading(false);
         return;
@@ -105,7 +163,7 @@ const MarketplaceProductDetails = () => {
         setIsLoading(true);
         setError(null);
 
-        const data = await getMarketplaceProductById(productId);
+        const data = await getMarketplaceProductById(productId, storeId);
 
         if (isMounted) {
           setProduct(data);
@@ -128,7 +186,7 @@ const MarketplaceProductDetails = () => {
     return () => {
       isMounted = false;
     };
-  }, [productId]);
+  }, [productId, storeId, storeLoading]);
 
   useEffect(
     () => () => {
@@ -145,47 +203,9 @@ const MarketplaceProductDetails = () => {
 
   if (error || !product) {
     return (
-      <div className="flex! min-h-[420px]! items-center! justify-center!">
-        <div className="w-full! max-w-md! rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-6)]! text-center!">
-          <div className="mx-auto! flex! h-10! w-10! items-center! justify-center! rounded-[var(--vs-radius-xl)]! bg-[color:var(--vs-color-surface-subtle)]!">
-            <Tag className="h-4! w-4! text-[color:var(--vs-color-text-secondary)]!" />
-          </div>
-
-          <h2 className="mt-[var(--vs-space-4)]! text-sm! font-semibold! text-[color:var(--vs-color-text-primary)]!">
-            Produit indisponible
-          </h2>
-
-          <p className="mt-[var(--vs-space-2)]! text-xs! leading-5! text-[color:var(--vs-color-text-secondary)]!">
-            {error || "Ce produit est introuvable."}
-          </p>
-
-          <Link
-            to="/dashboard/marketplace"
-            className="
-              mt-[var(--vs-space-5)]!
-              inline-flex!
-              items-center!
-              gap-[var(--vs-space-2)]!
-              rounded-[var(--vs-radius-lg)]!
-              border!
-              border-[color:var(--vs-color-border-default)]!
-              bg-[color:var(--vs-color-surface-card)]!
-              px-[var(--vs-space-3)]!
-              py-[var(--vs-space-2)]!
-              text-xs!
-              font-medium!
-              text-[color:var(--vs-color-neutral-700)]!
-              transition!
-              duration-150!
-              hover:border-[color:var(--vs-color-border-strong)]!
-              hover:bg-[color:var(--vs-color-surface-subtle)]!
-            "
-          >
-            <ArrowLeft className="h-3.5! w-3.5!" />
-            Retour au catalogue
-          </Link>
-        </div>
-      </div>
+      <MarketplaceProductNotFound
+        message={error || "Ce produit est introuvable."}
+      />
     );
   }
 
@@ -295,16 +315,16 @@ const MarketplaceProductDetails = () => {
           {/* DESCRIPTION */}
 
           <section className="mt-[var(--vs-space-4)]! border-t! border-[color:var(--vs-color-border-subtle)]! pt-[var(--vs-space-6)]!">
-            <h2 className="text-sm! font-semibold! text-[color:var(--vs-color-text-primary)]!">
+            <h2 className="app-section-title">
               Description
             </h2>
 
             {product.description ? (
-              <p className="mt-[var(--vs-space-3)]! max-w-3xl! whitespace-pre-line! text-[length:var(--vs-font-size-13)]! leading-6! text-[color:var(--vs-color-neutral-600)]!">
+              <p className="app-body-copy mt-[var(--vs-space-3)]! max-w-3xl! whitespace-pre-line!">
                 {product.description}
               </p>
             ) : (
-              <p className="mt-[var(--vs-space-3)]! text-xs! text-[color:var(--vs-color-text-muted)]!">
+              <p className="app-section-description mt-[var(--vs-space-3)]! text-[color:var(--vs-color-text-muted)]!">
                 No description has been added.
               </p>
             )}
@@ -323,11 +343,11 @@ const MarketplaceProductDetails = () => {
           <section className="rounded-[var(--vs-radius-2xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! p-[var(--vs-space-5)]!">
             <div className="flex! items-center! gap-[var(--vs-space-2)]!">
               <div>
-                <h2 className="text-sm! font-semibold! text-[color:var(--vs-color-text-primary)]!">
+                <h2 className="app-section-title">
                   Informations sur le produit
                 </h2>
 
-                <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-text-muted)]!">
+                <p className="app-section-description mt-0.5! text-[color:var(--vs-color-text-muted)]!">
                   Informations générales
                 </p>
               </div>

@@ -45,11 +45,11 @@ const MarketplaceFilters = ({
 
       <div className="flex! items-center! justify-between!">
         <div>
-          <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]!">
+          <p className="app-subsection-title">
             Filtres
           </p>
 
-          <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! text-[color:var(--vs-color-text-secondary)]!">
+          <p className="app-section-description mt-0.5!">
             Affinez la liste de vos produits.
           </p>
         </div>
@@ -160,7 +160,7 @@ const MarketplaceFilters = ({
           "
         >
           <div className="mb-[var(--vs-space-4)]! flex! items-center! justify-between!">
-            <p className="font-heading! text-sm! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]!">
+            <p className="app-section-title">
               Filters
             </p>
 
@@ -215,7 +215,7 @@ const FilterGroup = ({
 }: FilterGroupProps) => {
   return (
     <div>
-      <p className="mb-[var(--vs-space-2)]! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-neutral-700)]!">
+      <p className="app-section-description mb-[var(--vs-space-2)]! font-semibold!">
         {label}
       </p>
 

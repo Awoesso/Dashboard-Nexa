@@ -28,20 +28,20 @@ const StorePublishPanel = ({ store, name, slug, publishedCount, saving, error, m
       </div>
       <ul className="mt-[var(--vs-space-4)] space-y-[var(--vs-space-2)] border-y! border-[color:var(--vs-color-border-subtle)]! py-[var(--vs-space-4)]">
         {checks.map(({ label, complete }) => (
-          <li key={label} className="flex items-center gap-[var(--vs-space-2)] text-[length:var(--vs-font-size-11)]! text-[color:var(--vs-color-neutral-700)]!">
+          <li key={label} className="app-body-copy flex items-center gap-[var(--vs-space-2)] text-[color:var(--vs-color-neutral-700)]!">
             {complete ? <Check size={14} className="text-[color:var(--vs-color-palette-emerald-600)]" /> : <Circle size={14} className="text-[color:var(--vs-color-neutral-300)]" />}
             {label}
           </li>
         ))}
       </ul>
-      {(error || message) && <p role={error ? "alert" : "status"} className={`mt-[var(--vs-space-3)] text-[length:var(--vs-font-size-11)]! ${error ? "text-[color:var(--vs-color-status-error-text)]!" : "text-[color:var(--vs-color-palette-emerald-700)]!"}`}>{error || message}</p>}
+      {(error || message) && <p role={error ? "alert" : "status"} className={`app-body-copy mt-[var(--vs-space-3)] ${error ? "text-[color:var(--vs-color-status-error-text)]!" : "text-[color:var(--vs-color-palette-emerald-700)]!"}`}>{error || message}</p>}
       <div className="mt-[var(--vs-space-4)] flex flex-wrap items-center justify-between gap-[var(--vs-space-3)]">
-        <span className="text-[length:var(--vs-font-size-11)]! text-[color:var(--vs-color-text-secondary)]!">Statut : {active ? "Activée" : "Désactivée"}</span>
+        <span className="app-caption text-[color:var(--vs-color-text-secondary)]!">Statut : {active ? "Activée" : "Désactivée"}</span>
         <button
           type="button"
           disabled={saving || (!active && (!store || checks.some((check) => !check.complete)))}
           onClick={() => onToggle(!active)}
-          className={`h-9 rounded-[var(--vs-radius-full)]! border! px-[var(--vs-space-3)] text-[length:var(--vs-font-size-11)]! font-semibold! disabled:cursor-not-allowed! disabled:opacity-50! ${active ? "border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! text-[color:var(--vs-color-text-primary)]! hover:bg-[color:var(--vs-color-surface-subtle)]!" : "border-[color:var(--vs-color-primary-600)]! bg-[color:var(--vs-color-action-primary-background)]! text-[color:var(--vs-color-neutral-0)]! hover:bg-[color:var(--vs-color-action-primary-background-hover)]!"}`}
+          className={`app-button-text h-9 rounded-[var(--vs-radius-full)]! border! px-[var(--vs-space-3)] disabled:cursor-not-allowed! disabled:opacity-50! ${active ? "border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-card)]! text-[color:var(--vs-color-text-primary)]! hover:bg-[color:var(--vs-color-surface-subtle)]!" : "border-[color:var(--vs-color-primary-600)]! bg-[color:var(--vs-color-action-primary-background)]! text-[color:var(--vs-color-neutral-0)]! hover:bg-[color:var(--vs-color-action-primary-background-hover)]!"}`}
         >
           {saving ? "Mise à jour..." : active ? "Désactiver la boutique" : "Activer la boutique"}
         </button>

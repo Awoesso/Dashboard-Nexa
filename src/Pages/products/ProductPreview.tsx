@@ -190,12 +190,12 @@ const ProductPreview = ({
           />
 
           <div className="min-w-0! flex-1!">
-            <h3 className="truncate! text-[length:var(--vs-font-size-12)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]! sm:text-[length:var(--vs-font-size-13)]!">
+            <h3 className="app-subsection-title truncate!">
               {form.productName.trim() ||
                 "Produit sans titre"}
             </h3>
 
-            <p className="mt-0.5! truncate! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+            <p className="app-caption mt-0.5! truncate! font-medium!">
               {form.category ||
                 "Sans catégorie"}
             </p>
@@ -414,7 +414,7 @@ const ProductPreview = ({
               Complétion
             </p>
 
-            <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
+            <p className="app-body-copy mt-0.5! text-[color:var(--vs-color-text-secondary)]!">
               Progression de la configuration du produit.
             </p>
           </div>
@@ -515,7 +515,7 @@ const CompletionCheck = ({
         />
       </div>
 
-      <span className="truncate! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
+      <span className="app-body-copy truncate! text-[color:var(--vs-color-text-secondary)]!">
         {label}
       </span>
     </div>

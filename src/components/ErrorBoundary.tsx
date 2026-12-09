@@ -35,15 +35,15 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-4)]">
           <div className="w-full max-w-md rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-6)] shadow-[var(--vs-shadow-utility-sm)]">
-            <h1 className="text-lg font-semibold text-[color:var(--vs-color-palette-red-900)]">
+            <h1 className="app-page-title text-[color:var(--vs-color-palette-red-900)]!">
               Une erreur est survenue
             </h1>
-            <p className="mt-[var(--vs-space-2)] text-sm text-[color:var(--vs-color-status-error-text)]">
+            <p className="app-body-copy mt-[var(--vs-space-2)] text-[color:var(--vs-color-status-error-text)]!">
               Veuillez actualiser la page. Si le problème persiste, contactez notre équipe d’assistance.
             </p>
             {import.meta.env.DEV && this.state.error && (
               <details className="mt-[var(--vs-space-4)]">
-                <summary className="cursor-pointer text-xs font-medium text-[color:var(--vs-color-danger-600)]">
+                <summary className="app-caption cursor-pointer text-[color:var(--vs-color-danger-600)]!">
                   Détails de l’erreur
                 </summary>
                 <pre className="mt-[var(--vs-space-2)] overflow-auto rounded-[var(--vs-radius-sm)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-2)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-palette-red-800)]">
@@ -53,7 +53,7 @@ export class ErrorBoundary extends Component<Props, State> {
             )}
             <button
               onClick={() => window.location.reload()}
-              className="mt-[var(--vs-space-4)] w-full rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-danger-600)] py-[var(--vs-space-2)] text-sm font-medium text-[color:var(--vs-color-neutral-0)] hover:bg-[color:var(--vs-color-action-danger-background)] transition"
+              className="app-button-text mt-[var(--vs-space-4)] w-full rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-danger-600)] py-[var(--vs-space-2)] text-[color:var(--vs-color-neutral-0)]! hover:bg-[color:var(--vs-color-action-danger-background)] transition"
             >
               Actualiser la page
             </button>

@@ -51,7 +51,7 @@ const ProductPublication = ({
           Publication
         </h2>
 
-        <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+        <p className="app-section-description mt-0.5!">
           Choisissez la manière dont ce produit apparaîtra dans votre boutique.
         </p>
       </div>
@@ -175,7 +175,7 @@ const PublicationOption = ({
             {title}
           </span>
 
-          <span className="mt-0.5! block! truncate! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+          <span className="app-section-description mt-0.5! block! truncate!">
             {description}
           </span>
         </span>

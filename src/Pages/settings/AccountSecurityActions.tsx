@@ -156,8 +156,8 @@ const AccountSecurityActions = () => {
     <div className="space-y-[var(--vs-space-6)] border-y border-[color:var(--vs-color-border-default)] py-[var(--vs-space-5)]">
       <section className="grid gap-[var(--vs-space-4)] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
-          <h3 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)]">Changer l’adresse e-mail</h3>
-          <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] leading-4 text-[color:var(--vs-color-text-secondary)]">Adresse actuelle : {session?.user.email ?? "indisponible"}</p>
+          <h3 className="app-subsection-title">Changer l’adresse e-mail</h3>
+          <p className="app-section-description mt-[var(--vs-space-1)]">Adresse actuelle : {session?.user.email ?? "indisponible"}</p>
           <form onSubmit={changeEmail}>
             <label htmlFor="account-new-email" className="mt-[var(--vs-space-3)] block text-[length:var(--vs-font-size-10)] font-medium text-[color:var(--vs-color-neutral-700)]">Nouvelle adresse</label>
             <input id="account-new-email" type="email" autoComplete="email" required value={newEmail} onChange={(event) => setNewEmail(event.target.value)} className={inputClass} />
@@ -165,8 +165,8 @@ const AccountSecurityActions = () => {
           </form>
         </div>
         <div>
-          <h3 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)]">Authentification à deux facteurs</h3>
-          <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] leading-4 text-[color:var(--vs-color-text-secondary)]">Protégez votre compte à l’aide d’une application compatible avec le protocole TOTP.</p>
+          <h3 className="app-subsection-title">Authentification à deux facteurs</h3>
+          <p className="app-body-copy mt-[var(--vs-space-1)]">Protégez votre compte à l’aide d’une application compatible avec le protocole TOTP.</p>
           {factors.length ? (
             factors.map((factor) => <div key={factor.id} className="mt-[var(--vs-space-2)] flex items-center justify-between gap-[var(--vs-space-2)] text-xs"><span>{factor.friendly_name || "Application TOTP"}</span><Button variant="danger" type="button" disabled={busy} onClick={() => void removeTotp(factor.id)}>Désactiver</Button></div>)
           ) : (
@@ -175,8 +175,8 @@ const AccountSecurityActions = () => {
           {qrCode && (
             <form onSubmit={verifyTotp} className="mt-[var(--vs-space-3)] space-y-[var(--vs-space-2)]">
               <img src={qrCode} alt="QR code de configuration TOTP" className="h-40 w-40 border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-2)]" />
-              <p className="break-all text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-neutral-600)]">Clé manuelle : {secret}</p>
-              <label htmlFor="totp-code" className="block text-[length:var(--vs-font-size-10)] font-medium">Code de l’application</label>
+              <p className="app-body-copy break-all">Clé manuelle : {secret}</p>
+              <label htmlFor="totp-code" className="block">Code de l’application</label>
               <input id="totp-code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))} className={inputClass} />
               <Button variant="primary" type="submit" disabled={busy || otp.length !== 6} className="mt-[var(--vs-space-3)]!">Vérifier et activer</Button>
             </form>
@@ -185,18 +185,18 @@ const AccountSecurityActions = () => {
       </section>
 
       <section>
-        <h3 className="text-xs font-semibold text-[color:var(--vs-color-text-primary)]">Sessions actives</h3>
-        <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] leading-4 text-[color:var(--vs-color-text-secondary)]">La liste détaillée des appareils n’est pas disponible ici. Vous pouvez toutefois révoquer toutes les autres sessions.</p>
+        <h3 className="app-subsection-title">Sessions actives</h3>
+        <p className="app-body-copy mt-[var(--vs-space-1)]">La liste détaillée des appareils n’est pas disponible ici. Vous pouvez toutefois révoquer toutes les autres sessions.</p>
         <Button variant="secondary" type="button" disabled={busy} onClick={() => void revokeOtherSessions()} className="mt-[var(--vs-space-3)]!">Déconnecter les autres appareils</Button>
       </section>
 
-      {(error || message) && <p role={error ? "alert" : "status"} className={`text-xs ${error ? "text-[color:var(--vs-color-status-error-text)]" : "text-[color:var(--vs-color-status-success-text)]"}`}>{error || message}</p>}
+      {(error || message) && <p role={error ? "alert" : "status"} className={`app-body-copy ${error ? "text-[color:var(--vs-color-status-error-text)]!" : "text-[color:var(--vs-color-status-success-text)]!"}`}>{error || message}</p>}
 
       <section className="border-t border-[color:var(--vs-color-status-error-border)] pt-[var(--vs-space-5)]">
-        <h3 className="text-xs font-semibold text-[color:var(--vs-color-palette-red-800)]">Zone dangereuse</h3>
-        <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] leading-4 text-[color:var(--vs-color-neutral-600)]">La suppression de votre compte est irréversible. Les boutiques contenant des commandes seront archivées afin de préserver les données de commande.</p>
+        <h3 className="app-subsection-title text-[color:var(--vs-color-palette-red-800)]!">Zone dangereuse</h3>
+        <p className="app-body-copy mt-[var(--vs-space-1)]">La suppression de votre compte est irréversible. Les boutiques contenant des commandes seront archivées afin de préserver les données de commande.</p>
         <form onSubmit={deleteAccount} className="mt-[var(--vs-space-3)] max-w-md">
-          <label htmlFor="delete-confirmation" className="block text-[length:var(--vs-font-size-10)] font-medium text-[color:var(--vs-color-neutral-700)]">Pour confirmer, veuillez saisir SUPPRIMER MON COMPTE</label>
+          <label htmlFor="delete-confirmation" className="block">Pour confirmer, veuillez saisir SUPPRIMER MON COMPTE</label>
           <input id="delete-confirmation" required value={confirmation} onChange={(event) => setConfirmation(event.target.value)} className={inputClass} />
           <Button variant="danger" type="submit" disabled={busy || confirmation !== "SUPPRIMER MON COMPTE"} className="mt-[var(--vs-space-3)]!">Supprimer mon compte</Button>
         </form>

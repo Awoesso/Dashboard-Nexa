@@ -156,10 +156,13 @@ const mapVendorOrder = (row: VendorOrderRow): Order => ({
 /* Récupérer toutes les commandes                         A                    */
 /* -------------------------------------------------------------------------- */
 
-export async function getOrders(): Promise<Order[]> {
+export async function getOrders(storeId: string | null): Promise<Order[]> {
+  if (!storeId) return [];
+
   const { data, error } = await supabase
     .from("vendor_orders")
     .select(ORDER_COLUMNS)
+    .eq("store_id", storeId)
     .order("store_order_created_at", { ascending: false });
 
   if (error) {
@@ -177,16 +180,18 @@ export async function getOrders(): Promise<Order[]> {
 /* -------------------------------------------------------------------------- */
 
 export async function getOrderByStoreOrderId(
-  storeOrderId: string
+  storeOrderId: string,
+  storeId: string | null,
 ): Promise<Order | null> {
-  if (!storeOrderId) {
-    throw new Error("L'identifiant de la sous-commande est requis.");
+  if (!storeOrderId || !storeId) {
+    return null;
   }
 
   const { data, error } = await supabase
     .from("vendor_orders")
     .select(ORDER_COLUMNS)
     .eq("store_order_id", storeOrderId)
+    .eq("store_id", storeId)
     .maybeSingle();
 
   if (error) {
@@ -233,7 +238,7 @@ export async function updateOrderStatus({
     throw new Error("Sous-commande introuvable ou non accessible pour cette boutique.");
   }
 
-  const order = await getOrderByStoreOrderId(storeOrderId);
+  const order = await getOrderByStoreOrderId(storeOrderId, storeId);
 
   if (!order) {
     throw new Error("Commande introuvable.");
@@ -257,10 +262,13 @@ export async function updatePaymentStatus({
 /* -------------------------------------------------------------------------- */
 
 export function subscribeToOrders(
+  storeId: string | null,
   onInsert: (order: Order) => void,
   onUpdate?: (order: Order) => void,
   onDelete?: (storeOrderId: string) => void
 ) {
+  if (!storeId) return () => {};
+
   const channel = supabase
     .channel(`VendorShell-orders-${crypto.randomUUID()}`)
     .on(
@@ -269,11 +277,12 @@ export function subscribeToOrders(
         event: "INSERT",
         schema: "public",
         table: "store_orders",
+        filter: `store_id=eq.${storeId}`,
       },
       (payload) => {
         const storeOrderId = payload.new.id;
         if (typeof storeOrderId === "string") {
-          void getOrderByStoreOrderId(storeOrderId).then((order) => {
+          void getOrderByStoreOrderId(storeOrderId, storeId).then((order) => {
             if (order) onInsert(order);
           });
         }
@@ -285,11 +294,12 @@ export function subscribeToOrders(
         event: "UPDATE",
         schema: "public",
         table: "store_orders",
+        filter: `store_id=eq.${storeId}`,
       },
       (payload) => {
         const storeOrderId = payload.new.id;
         if (typeof storeOrderId === "string") {
-          void getOrderByStoreOrderId(storeOrderId).then((order) => {
+          void getOrderByStoreOrderId(storeOrderId, storeId).then((order) => {
             if (order) onUpdate?.(order);
           });
         }
@@ -301,6 +311,7 @@ export function subscribeToOrders(
         event: "DELETE",
         schema: "public",
         table: "store_orders",
+        filter: `store_id=eq.${storeId}`,
       },
       (payload) => {
         const storeOrderId = payload.old.id;
@@ -328,7 +339,13 @@ export interface WalletSummary {
   lastActivity: string | null;
 }
 
-export async function getWalletSummary(): Promise<WalletSummary> {
+export async function getWalletSummary(
+  storeId: string | null,
+): Promise<WalletSummary> {
+  if (!storeId) {
+    return { balances: [], lastActivity: null };
+  }
+
   const { data, error } = await supabase
     .from("vendor_orders")
     .select(`
@@ -338,6 +355,7 @@ export async function getWalletSummary(): Promise<WalletSummary> {
       order_status,
       store_order_created_at
     `)
+    .eq("store_id", storeId)
     .order("store_order_created_at", { ascending: false });
 
   if (error) {

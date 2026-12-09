@@ -5,6 +5,7 @@ import ProductRow, {
 
 type MarketplaceListProps = {
   products: MarketplaceProduct[];
+  ownStoreId?: string | null;
   isLoading?: boolean;
   onDelete?: (
     product: MarketplaceProduct,
@@ -91,6 +92,7 @@ const MarketplaceListSkeleton = () => {
 
 const MarketplaceList = ({
   products,
+  ownStoreId,
   isLoading = false,
   onDelete,
 }: MarketplaceListProps) => {
@@ -163,6 +165,7 @@ const MarketplaceList = ({
           <ProductRow
             key={product.id}
             product={product}
+            ownStoreId={ownStoreId}
             onDelete={onDelete}
           />
         ))}

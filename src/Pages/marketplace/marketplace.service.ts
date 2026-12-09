@@ -12,6 +12,7 @@ export type MarketplaceProductStatus =
 
 export interface MarketplaceProduct {
   id: string;
+  store_id: string;
   name: string;
   slug: string;
   description: string | null;
@@ -34,6 +35,7 @@ interface MarketplaceProductImageRecord {
 
 interface MarketplaceProductRecord {
   id: string;
+  store_id: string;
   name: string;
   slug: string | null;
   description: string | null;
@@ -93,6 +95,7 @@ const mapProduct = async (
 
   return {
     id: product.id,
+    store_id: product.store_id,
 
     name: product.name,
 
@@ -137,12 +140,17 @@ const mapProduct = async (
    GET DELIVERED SALES BY PRODUCT
 ========================================================= */
 
-export async function getDeliveredSalesByProduct(): Promise<
+export async function getDeliveredSalesByProduct(
+  productIds: string[],
+): Promise<
   Record<string, number>
 > {
+  if (!productIds.length) return {};
+
   const { data, error } = await supabase
     .from("public_product_sales")
-    .select("product_id, quantity");
+    .select("product_id, quantity")
+    .in("product_id", productIds);
 
   if (error) {
     console.warn(
@@ -173,9 +181,11 @@ export async function getDeliveredSalesByProduct(): Promise<
 ========================================================= */
 
 export const getMarketplaceProducts =
-  async (): Promise<
+  async (storeId: string | null): Promise<
     MarketplaceProduct[]
   > => {
+    if (!storeId) return [];
+
     const {
       data,
       error,
@@ -184,6 +194,7 @@ export const getMarketplaceProducts =
       .select(
         `
           id,
+          store_id,
           name,
           slug,
           description,
@@ -202,6 +213,7 @@ export const getMarketplaceProducts =
           )
         `,
       )
+      .eq("store_id", storeId)
       .order(
         "created_at",
         {
@@ -222,7 +234,9 @@ export const getMarketplaceProducts =
     }
 
     const deliveredSalesByProduct =
-      await getDeliveredSalesByProduct();
+      await getDeliveredSalesByProduct(
+        (data ?? []).map((product) => product.id),
+      );
 
     return Promise.all((data ?? []).map((product) =>
       mapProduct(
@@ -233,8 +247,11 @@ export const getMarketplaceProducts =
   };
 
 export const subscribeToMarketplaceSales = (
+  storeId: string,
   onChange: () => void,
 ): (() => void) => {
+  if (!storeId) return () => {};
+
   const channel = supabase
     .channel(`marketplace-delivered-sales-${crypto.randomUUID()}`)
     .on(
@@ -242,7 +259,8 @@ export const subscribeToMarketplaceSales = (
       {
         event: "*",
         schema: "public",
-        table: "orders",
+        table: "order_items",
+        filter: `store_id=eq.${storeId}`,
       },
       onChange,
     )
@@ -251,7 +269,8 @@ export const subscribeToMarketplaceSales = (
       {
         event: "*",
         schema: "public",
-        table: "order_items",
+        table: "store_orders",
+        filter: `store_id=eq.${storeId}`,
       },
       onChange,
     )
@@ -269,10 +288,11 @@ export const subscribeToMarketplaceSales = (
 export const getMarketplaceProductById =
   async (
     productId: string,
+    storeId: string | null,
   ): Promise<MarketplaceProduct> => {
-    if (!productId) {
+    if (!productId || !storeId) {
       throw new Error(
-        "Product ID is required.",
+        "Produit introuvable.",
       );
     }
 
@@ -284,6 +304,7 @@ export const getMarketplaceProductById =
       .select(
         `
           id,
+          store_id,
           name,
           slug,
           description,
@@ -306,6 +327,7 @@ export const getMarketplaceProductById =
         "id",
         productId,
       )
+      .eq("store_id", storeId)
       .maybeSingle();
 
     if (error) {
@@ -322,12 +344,12 @@ export const getMarketplaceProductById =
 
     if (!data) {
       throw new Error(
-        "Product not found.",
+        "Produit introuvable.",
       );
     }
 
     const deliveredSalesByProduct =
-      await getDeliveredSalesByProduct();
+      await getDeliveredSalesByProduct([data.id]);
 
     return mapProduct(
       data,
@@ -342,14 +364,16 @@ export const getMarketplaceProductById =
 export const deleteMarketplaceProduct =
   async (
     productId: string,
+    storeId: string | null,
   ): Promise<void> => {
-    if (!productId) {
+    if (!productId || !storeId) {
       throw new Error(
-        "Product ID is required.",
+        "Produit introuvable.",
       );
     }
 
     const {
+      data,
       error,
     } = await supabase
       .from("products")
@@ -357,7 +381,10 @@ export const deleteMarketplaceProduct =
       .eq(
         "id",
         productId,
-      );
+      )
+      .eq("store_id", storeId)
+      .select("id")
+      .maybeSingle();
 
     if (error) {
       console.error(
@@ -369,5 +396,9 @@ export const deleteMarketplaceProduct =
         error.message ||
           "Unable to delete the product.",
       );
+    }
+
+    if (!data) {
+      throw new Error("Produit introuvable.");
     }
   };

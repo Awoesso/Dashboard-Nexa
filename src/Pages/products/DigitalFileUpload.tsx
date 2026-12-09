@@ -88,7 +88,7 @@ const DigitalFileUpload = ({
             Fichier numérique
           </h2>
 
-          <p className="mt-0.5! truncate! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+          <p className="app-section-description mt-0.5! truncate!">
             Fichier associé au produit numérique.
           </p>
         </div>
@@ -124,10 +124,10 @@ const DigitalFileUpload = ({
               <FileText size={16} aria-hidden="true" />
             </div>
             <div className="min-w-0! flex-1!">
-              <p className="truncate! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]!">
+              <p className="app-body-copy truncate! font-semibold!">
                 {existingFile.file_name}
               </p>
-              <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]! sm:text-[length:var(--vs-font-size-10)]!">
+              <p className="app-caption mt-0.5!">
                 {formatFileSize(existingFile.file_size)}
               </p>
             </div>
@@ -238,11 +238,11 @@ const DigitalFileUpload = ({
             </div>
 
             <div className="min-w-0! flex-1!">
-              <p className="truncate! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+              <p className="app-body-copy truncate! font-semibold!">
                 {file.name}
               </p>
 
-              <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]! sm:text-[length:var(--vs-font-size-10)]!">
+              <p className="app-caption mt-0.5!">
                 {formatFileSize(file.size)}
               </p>
             </div>
@@ -285,7 +285,7 @@ const DigitalFileUpload = ({
       {error && (
         <p
           id="digital-file-error"
-          className="mt-[var(--vs-space-2)]! text-[length:var(--vs-font-size-10)]! font-semibold! leading-relaxed! text-[color:var(--vs-color-danger-500)]!"
+          className="app-body-copy mt-[var(--vs-space-2)]! font-semibold! leading-relaxed! text-[color:var(--vs-color-danger-500)]!"
         >
           {error}
         </p>

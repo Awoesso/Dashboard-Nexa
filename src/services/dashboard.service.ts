@@ -151,10 +151,6 @@ interface DashboardNotificationRow {
   created_at: string;
 }
 
-interface DashboardProfileRow {
-  created_at: string | null;
-}
-
 interface DashboardSnapshot {
   orders: Order[];
   orderItems: OrderItem[];
@@ -564,67 +560,31 @@ const calculatePeriodStats = (
    SNAPSHOT SUPABASE
 ============================================================================ */
 
-const getStoreCreatedAt = async (): Promise<string | null> => {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return null;
-  }
-
+const getDashboardProducts = async (
+  storeId: string,
+): Promise<DashboardProductRow[]> => {
   const { data, error } = await supabase
-    .from("profiles")
-    .select("created_at")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    console.warn(
-      "Impossible de récupérer la date de création du profil :",
-      error
-    );
-
-    return null;
-  }
-
-  return (data as DashboardProfileRow | null)?.created_at ?? null;
-};
-
-interface DashboardStoreProductsRow {
-  products: DashboardProductRow[] | null;
-}
-
-const getDashboardProducts = async (): Promise<DashboardProductRow[]> => {
-  const { data: { user } } = await supabase.auth.getUser();
-
-  if (!user) return [];
-
-  const { data, error } = await supabase
-    .from("stores")
+    .from("products")
     .select(`
-      products (
+      id,
+      name,
+      price,
+      currency,
+      status,
+      created_at,
+      product_images (
         id,
-        name,
-        price,
-        currency,
-        status,
-        created_at,
-        product_images (
-          id,
-          sort_order
-        )
+        sort_order
       )
     `)
-    .eq("owner_id", user.id)
-    .maybeSingle();
+    .eq("store_id", storeId)
+    .order("created_at", { ascending: false });
 
   if (error) {
     throw new Error(`Impossible de charger les produits : ${error.message}`);
   }
 
-  return ((data as DashboardStoreProductsRow | null)?.products ?? [])
-    .sort((left, right) => right.created_at.localeCompare(left.created_at));
+  return (data ?? []) as DashboardProductRow[];
 };
 
 const getDashboardProductImageId = (
@@ -636,15 +596,27 @@ const getDashboardProductImageId = (
   return firstImage?.id ?? null;
 };
 
-const getDashboardSnapshot = async (): Promise<DashboardSnapshot> => {
+const getDashboardSnapshot = async (
+  storeId: string | null,
+  storeCreatedAt: string | null,
+): Promise<DashboardSnapshot> => {
+  if (!storeId) {
+    return {
+      orders: [],
+      orderItems: [],
+      products: [],
+      notifications: [],
+      storeCreatedAt: null,
+    };
+  }
+
   const [
     orders,
     orderItemsResult,
     products,
     notificationsResult,
-    storeCreatedAt,
   ] = await Promise.all([
-    getOrders(),
+    getOrders(storeId),
 
     supabase
       .from("order_items")
@@ -659,11 +631,12 @@ const getDashboardSnapshot = async (): Promise<DashboardSnapshot> => {
         selected_variant,
         created_at
       `)
+      .eq("store_id", storeId)
       .order("created_at", {
         ascending: false,
       }),
 
-    getDashboardProducts(),
+    getDashboardProducts(storeId),
 
     supabase
       .from("notifications")
@@ -681,7 +654,6 @@ const getDashboardSnapshot = async (): Promise<DashboardSnapshot> => {
       })
       .limit(30),
 
-    getStoreCreatedAt(),
   ]);
 
   if (orderItemsResult.error) {
@@ -717,9 +689,11 @@ const getDashboardSnapshot = async (): Promise<DashboardSnapshot> => {
 ============================================================================ */
 
 export const getDashboardStats = async (
-  period: DashboardPeriod = "30d"
+  period: DashboardPeriod = "30d",
+  storeId: string | null = null,
+  storeCreatedAt: string | null = null,
 ): Promise<DashboardStats> => {
-  const snapshot = await getDashboardSnapshot();
+  const snapshot = await getDashboardSnapshot(storeId, storeCreatedAt);
 
   const window = getPeriodWindow(
     period,
@@ -1034,9 +1008,11 @@ const createChartBuckets = (
 };
 
 export const getDashboardAnalytics = async (
-  period: DashboardPeriod = "1y"
+  period: DashboardPeriod = "1y",
+  storeId: string | null = null,
+  storeCreatedAt: string | null = null,
 ): Promise<DashboardAnalytics> => {
-  const snapshot = await getDashboardSnapshot();
+  const snapshot = await getDashboardSnapshot(storeId, storeCreatedAt);
 
   const now = new Date();
 
@@ -1094,9 +1070,11 @@ export const getDashboardAnalytics = async (
 ============================================================================ */
 
 export const getTopSellingProducts = async (
-  limit: number = 5
+  limit: number = 5,
+  storeId: string | null = null,
+  storeCreatedAt: string | null = null,
 ): Promise<DashboardTopProduct[]> => {
-  const snapshot = await getDashboardSnapshot();
+  const snapshot = await getDashboardSnapshot(storeId, storeCreatedAt);
 
   const safeLimit = Math.max(
     1,
@@ -1227,9 +1205,11 @@ const buildNotificationActivity = (
 };
 
 export const getRecentActivities = async (
-  limit: number = 8
+  limit: number = 8,
+  storeId: string | null = null,
+  storeCreatedAt: string | null = null,
 ): Promise<DashboardActivity[]> => {
-  const snapshot = await getDashboardSnapshot();
+  const snapshot = await getDashboardSnapshot(storeId, storeCreatedAt);
 
   const safeLimit = Math.max(
     1,
@@ -1267,9 +1247,11 @@ export const getRecentActivities = async (
 ============================================================================ */
 
 export const getDashboardData = async (
-  period: DashboardPeriod = "30d"
+  period: DashboardPeriod = "30d",
+  storeId: string | null = null,
+  storeCreatedAt: string | null = null,
 ): Promise<DashboardData> => {
-  const snapshot = await getDashboardSnapshot();
+  const snapshot = await getDashboardSnapshot(storeId, storeCreatedAt);
 
   const now = new Date();
 
@@ -1540,8 +1522,11 @@ export const getDashboardData = async (
 ============================================================================ */
 
 export const subscribeToDashboard = (
-  onChange: () => void
+  storeId: string | null,
+  onChange: () => void,
 ): (() => void) => {
+  if (!storeId) return () => {};
+
   const channelTopic =
     `VendorShell-dashboard-${crypto.randomUUID()}`;
 
@@ -1552,7 +1537,8 @@ export const subscribeToDashboard = (
       {
         event: "*",
         schema: "public",
-        table: "orders",
+        table: "store_orders",
+        filter: `store_id=eq.${storeId}`,
       },
       () => {
         onChange();
@@ -1564,6 +1550,7 @@ export const subscribeToDashboard = (
         event: "*",
         schema: "public",
         table: "order_items",
+        filter: `store_id=eq.${storeId}`,
       },
       () => {
         onChange();
@@ -1575,6 +1562,7 @@ export const subscribeToDashboard = (
         event: "*",
         schema: "public",
         table: "products",
+        filter: `store_id=eq.${storeId}`,
       },
       () => {
         onChange();

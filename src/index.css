@@ -1,4 +1,9 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
 
 /* =========================================================
    DESIGN TOKENS
@@ -59,12 +64,12 @@
   --app-orange-900: #7c2d12;
 
   /* BACKGROUND / TEXT */
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --border: #e2e8f0;
-  --muted: #64748b;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --border: oklch(0.922 0 0);
+  --muted: oklch(0.97 0 0);
 
   /* SEMANTIC COLORS */
   --app-color-success: var(--app-green-700);
@@ -136,6 +141,32 @@
   --app-transition-slow: 300ms;
   --app-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --app-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
 /* =========================================================
@@ -378,7 +409,7 @@
   --vs-color-overlay-backdrop: rgb(15 23 42 / 45%);
 
   /* Surface and text semantic tokens - light */
-  --vs-color-surface-sidebar: #e9eff7;
+  --vs-color-surface-sidebar: var(--vs-color-neutral-0);
   --vs-color-surface-canvas: #f8fafc;
   --vs-color-surface-card: var(--vs-color-neutral-0);
   --vs-color-surface-subtle: var(--vs-color-neutral-50);
@@ -547,11 +578,6 @@
   --vs-typography-subsection-title-size: var(--vs-font-size-12);
   --vs-typography-subsection-title-weight: var(--vs-font-weight-semibold);
   --vs-typography-subsection-title-line-height: var(--vs-line-height-normal);
-  --vs-typography-card-title-family: var(--vs-typography-section-title-family);
-  --vs-typography-card-title-size: var(--vs-typography-section-title-size);
-  --vs-typography-card-title-weight: var(--vs-typography-section-title-weight);
-  --vs-typography-card-title-line-height: var(--vs-typography-section-title-line-height);
-  --vs-typography-card-title-letter-spacing: var(--vs-typography-section-title-letter-spacing);
   --vs-typography-body-family: var(--vs-font-family-sans);
   --vs-typography-body-size: var(--vs-font-size-11);
   --vs-typography-body-weight: var(--vs-font-weight-normal);
@@ -567,8 +593,13 @@
   --vs-typography-page-description-weight: var(--vs-typography-body-secondary-weight);
   --vs-typography-page-description-line-height: var(--vs-typography-body-secondary-line-height);
   --vs-typography-page-description-letter-spacing: var(--vs-typography-body-secondary-letter-spacing);
+  --vs-typography-section-description-family: var(--vs-typography-body-secondary-family);
+  --vs-typography-section-description-size: var(--vs-font-size-10);
+  --vs-typography-section-description-weight: var(--vs-typography-body-secondary-weight);
+  --vs-typography-section-description-line-height: var(--vs-typography-body-secondary-line-height);
+  --vs-typography-section-description-letter-spacing: var(--vs-typography-body-secondary-letter-spacing);
   --vs-typography-label-family: var(--vs-font-family-sans);
-  --vs-typography-label-size: var(--vs-font-size-11);
+  --vs-typography-label-size: var(--vs-font-size-13);
   --vs-typography-label-weight: var(--vs-font-weight-medium);
   --vs-typography-label-line-height: var(--vs-line-height-normal);
   --vs-typography-label-letter-spacing: var(--vs-letter-spacing-normal);
@@ -632,7 +663,9 @@
   --vs-size-settings-content-max-width: 1200px;
   --vs-size-content-max-width: 1400px;
   --vs-size-search-max-width: 520px;
-  --vs-size-sidebar-header-height: 64px;
+  --vs-size-sidebar-header-height: 56px;
+  --vs-size-sidebar-width: 256px;
+  --vs-size-sidebar-collapsed-width: 64px;
   --vs-size-empty-state-min-height: 320px;
   --vs-size-empty-state-min-height-responsive: 380px;
   --vs-blur-subtle: 2px;
@@ -672,10 +705,10 @@
     --vs-typography-page-title-size: var(--vs-font-size-20);
     --vs-typography-section-title-size: var(--vs-font-size-15);
     --vs-typography-subsection-title-size: var(--vs-font-size-14);
-    --vs-typography-card-title-size: var(--vs-font-size-15);
     --vs-typography-body-size: var(--vs-font-size-14);
     --vs-typography-body-secondary-size: var(--vs-font-size-14);
     --vs-typography-page-description-size: var(--vs-font-size-14);
+    --vs-typography-section-description-size: var(--vs-font-size-11);
     --vs-typography-caption-size: var(--vs-font-size-11);
     --vs-typography-metric-size: var(--vs-font-size-20);
     --vs-typography-metric-prominent-size: var(--vs-font-size-22);
@@ -1091,6 +1124,7 @@ body {
   font-weight: var(--vs-typography-page-title-weight);
   line-height: var(--vs-typography-page-title-line-height);
   letter-spacing: var(--vs-typography-page-title-letter-spacing);
+  color: var(--vs-color-text-primary);
 }
 
 .app-page-description {
@@ -1099,6 +1133,7 @@ body {
   font-weight: var(--vs-typography-page-description-weight);
   line-height: var(--vs-typography-page-description-line-height);
   letter-spacing: var(--vs-typography-page-description-letter-spacing);
+  color: var(--vs-color-text-secondary);
 }
 
 .app-section-title {
@@ -1107,6 +1142,7 @@ body {
   font-weight: var(--vs-typography-section-title-weight);
   line-height: var(--vs-typography-section-title-line-height);
   letter-spacing: var(--vs-typography-section-title-letter-spacing);
+  color: var(--vs-color-text-primary);
 }
 
 .app-subsection-title {
@@ -1114,14 +1150,16 @@ body {
   font-size: var(--vs-typography-subsection-title-size);
   font-weight: var(--vs-typography-subsection-title-weight);
   line-height: var(--vs-typography-subsection-title-line-height);
+  color: var(--vs-color-text-primary);
 }
 
 .app-section-description {
-  font-family: var(--vs-typography-body-family);
-  font-size: var(--vs-typography-body-secondary-size);
-  font-weight: var(--vs-typography-body-secondary-weight);
-  line-height: var(--vs-typography-body-secondary-line-height);
-  letter-spacing: var(--vs-typography-body-secondary-letter-spacing);
+  font-family: var(--vs-typography-section-description-family);
+  font-size: var(--vs-typography-section-description-size);
+  font-weight: var(--vs-typography-section-description-weight);
+  line-height: var(--vs-typography-section-description-line-height);
+  letter-spacing: var(--vs-typography-section-description-letter-spacing);
+  color: var(--vs-color-text-secondary);
 }
 
 .app-body-copy {
@@ -1130,6 +1168,7 @@ body {
   font-weight: var(--vs-typography-body-weight);
   line-height: var(--vs-typography-body-line-height);
   letter-spacing: var(--vs-typography-body-letter-spacing);
+  color: var(--vs-color-text-primary);
 }
 
 .app-caption {
@@ -1138,6 +1177,7 @@ body {
   font-weight: var(--vs-typography-caption-weight);
   line-height: var(--vs-typography-caption-line-height);
   letter-spacing: var(--vs-typography-caption-letter-spacing);
+  color: var(--vs-color-text-muted);
 }
 
 .app-button-text {
@@ -1155,25 +1195,25 @@ body {
   outline: none !important;
 }
 
-
 /* Small / secondary text */
 
 small {
-  font-family: var(--font-platform);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  font-weight: 400;
-  color: var(--app-gray-500);
+  font-family: var(--vs-typography-caption-family);
+  font-size: var(--vs-typography-caption-size);
+  line-height: var(--vs-typography-caption-line-height);
+  font-weight: var(--vs-typography-caption-weight);
+  color: var(--vs-color-text-muted);
 }
 
 /* Labels */
 
 label {
-  font-family: var(--font-platform);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  font-weight: 500;
-  color: var(--app-gray-700);
+  font-family: var(--vs-typography-label-family);
+  font-size: var(--vs-typography-label-size);
+  line-height: var(--vs-typography-label-line-height);
+  font-weight: var(--vs-typography-label-weight);
+  letter-spacing: var(--vs-typography-label-letter-spacing);
+  color: var(--vs-color-text-primary);
 }
 
 /* Buttons */
@@ -1306,4 +1346,93 @@ b {
 .input-settings:disabled {
   cursor: not-allowed;
   background: var(--vs-color-control-disabled-surface);
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }

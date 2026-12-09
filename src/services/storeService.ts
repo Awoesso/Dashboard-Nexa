@@ -26,11 +26,12 @@ export interface StoreDashboardData {
 export const loadStoreDashboard = async (storeSlug?: string): Promise<StoreDashboardData> => {
   const user = await requireUser();
   
-  let query = supabase.from("stores").select(STORE_COLUMNS);
+  let query = supabase
+    .from("stores")
+    .select(STORE_COLUMNS)
+    .eq("owner_id", user.id);
   if (storeSlug) {
     query = query.eq("slug", storeSlug);
-  } else {
-    query = query.eq("owner_id", user.id);
   }
 
   const { data, error } = await query.maybeSingle();

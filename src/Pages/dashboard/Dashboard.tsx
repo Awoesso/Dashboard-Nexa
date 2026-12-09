@@ -53,12 +53,14 @@ const Dashboard = () => {
     refreshProfile,
   } = useProfile();
   const {
+    data: dashboardData,
     analytics,
     stats,
     topProducts,
     activities,
     refreshKey,
     periodOptions,
+    storeId,
     loading: dashboardLoading,
     error: dashboardError,
     refresh: refreshDashboard,
@@ -222,12 +224,12 @@ const Dashboard = () => {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-space-4)]">
         <div className="rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-5)] text-center">
-          <p className="text-sm font-medium text-[color:var(--vs-color-danger-600)]">
+          <p className="app-body-copy font-medium! text-[color:var(--vs-color-danger-600)]!">
             {profileError
               ? "Impossible de charger votre profil."
               : "Impossible de charger le dashboard."}
           </p>
-          <p className="mt-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-text-secondary)]">
+          <p className="app-body-copy mt-[var(--vs-space-1)]">
             {profileError ?? dashboardError}
           </p>
           <Button
@@ -298,6 +300,8 @@ const Dashboard = () => {
                 analytics={analytics}
                 periodOptions={periodOptions}
                 refreshKey={refreshKey}
+                storeId={storeId}
+                storeCreatedAt={dashboardData?.storeCreatedAt ?? null}
               />
             </Suspense>
           </div>

@@ -10,6 +10,7 @@ import {
   subscribeToDashboard,
   type DashboardData,
 } from "@/services/dashboard.service";
+import { useStore } from "@/hooks/useStore";
 
 /* ============================================================================
    TYPES
@@ -17,6 +18,7 @@ import {
 
 interface UseDashboardReturn {
   data: DashboardData | null;
+  storeId: string | null;
 
   loading: boolean;
   error: string | null;
@@ -39,11 +41,30 @@ interface UseDashboardReturn {
 
 export const useDashboard =
   (): UseDashboardReturn => {
-    const [data, setData] =
-      useState<DashboardData | null>(null);
-
-    const [error, setError] =
-      useState<string | null>(null);
+    const {
+      store,
+      loading: storeLoading,
+      error: storeError,
+    } = useStore();
+    const storeId = store?.id ?? null;
+    const [dataState, setDataState] = useState<{
+      storeId: string;
+      data: DashboardData;
+    } | null>(null);
+    const [errorState, setErrorState] = useState<{
+      storeId: string;
+      error: string;
+    } | null>(null);
+    const data =
+      storeId && dataState?.storeId === storeId
+        ? dataState.data
+        : null;
+    const error =
+      storeId
+        ? errorState?.storeId === storeId
+          ? errorState.error
+          : null
+        : storeError;
 
     const [refreshVersion, setRefreshVersion] = useState(0);
 
@@ -61,7 +82,7 @@ export const useDashboard =
 
     const refresh = useCallback((): Promise<void> => {
       requestIdRef.current += 1;
-      setError(null);
+      setErrorState(null);
       setRefreshVersion((version) => version + 1);
       return Promise.resolve();
     }, []);
@@ -92,9 +113,9 @@ export const useDashboard =
       };
 
       const unsubscribe =
-        subscribeToDashboard(
-          scheduleRefresh
-        );
+        storeLoading || !storeId
+          ? () => {}
+          : subscribeToDashboard(storeId, scheduleRefresh);
 
       return () => {
         unsubscribe();
@@ -107,20 +128,23 @@ export const useDashboard =
           refreshTimerRef.current = null;
         }
       };
-    }, [refresh]);
+    }, [refresh, storeId, storeLoading]);
 
     /* ------------------------------------------------------------------------
        Initialisation et actualisation des cartes
     ------------------------------------------------------------------------ */
 
     useEffect(() => {
+      if (storeLoading || !storeId) return;
+
       mountedRef.current = true;
       const requestId = ++requestIdRef.current;
 
-      void getDashboardData("30d")
+      void getDashboardData("30d", storeId, store?.created_at ?? null)
         .then((nextData) => {
           if (mountedRef.current && requestId === requestIdRef.current) {
-            setData(nextData);
+            setDataState({ storeId, data: nextData });
+            setErrorState(null);
           }
         })
         .catch((loadError: unknown) => {
@@ -128,18 +152,19 @@ export const useDashboard =
             return;
           }
           console.error("Erreur chargement dashboard :", loadError);
-          setError(
-            loadError instanceof Error
+          setErrorState({
+            storeId,
+            error: loadError instanceof Error
               ? loadError.message
               : "Impossible de charger le dashboard.",
-          );
+          });
         });
 
       return () => {
         mountedRef.current = false;
         requestIdRef.current += 1;
       };
-    }, [refreshVersion]);
+    }, [refreshVersion, store, storeId, storeLoading]);
 
     /* ------------------------------------------------------------------------
        Données exposées
@@ -147,8 +172,11 @@ export const useDashboard =
 
     return {
       data,
+      storeId,
 
-      loading: data === null && error === null,
+      loading:
+        storeLoading ||
+        (Boolean(storeId) && data === null && error === null),
       error,
       refreshKey: refreshVersion,
 

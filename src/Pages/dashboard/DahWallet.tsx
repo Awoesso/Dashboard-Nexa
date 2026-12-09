@@ -11,6 +11,7 @@ import {
   type WalletSummary,
 } from "@/services/orders.service";
 import Button from "@/components/ui/Button";
+import { useStore } from "@/hooks/useStore";
 
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                    */
@@ -83,6 +84,8 @@ const formatRelativeTime = (
 /* -------------------------------------------------------------------------- */
 
 const DahWallet = () => {
+  const { store, loading: storeLoading, error: storeError } = useStore();
+  const storeId = store?.id ?? null;
   const [wallet, setWallet] =
     useState<WalletSummary | null>(null);
 
@@ -94,8 +97,11 @@ const DahWallet = () => {
   const mountedRef = useRef(false);
 
   const loadWallet = useCallback(async () => {
+    if (storeLoading || !storeId) return;
+
     try {
-      const data = await getWalletSummary();
+      setLoading(true);
+      const data = await getWalletSummary(storeId);
       if (mountedRef.current) {
         setWallet(data);
         setError(null);
@@ -112,7 +118,7 @@ const DahWallet = () => {
     } finally {
       if (mountedRef.current) setLoading(false);
     }
-  }, []);
+  }, [storeId, storeLoading]);
 
   /* ------------------------------------------------------------------------ */
   /* Chargement                                                               */
@@ -120,31 +126,16 @@ const DahWallet = () => {
 
   useEffect(() => {
     mountedRef.current = true;
-    void getWalletSummary()
-      .then((data) => {
-        if (mountedRef.current) {
-          setWallet(data);
-          setError(null);
-        }
-      })
-      .catch((loadError: unknown) => {
-        console.error("Erreur chargement wallet :", loadError);
-        if (mountedRef.current) {
-          setError(
-            loadError instanceof Error
-              ? loadError.message
-              : "Impossible de charger les revenus encaissés.",
-          );
-        }
-      })
-      .finally(() => {
-        if (mountedRef.current) setLoading(false);
-      });
+    if (storeLoading || !storeId) return () => {
+      mountedRef.current = false;
+    };
+
+    queueMicrotask(() => void loadWallet());
 
     return () => {
       mountedRef.current = false;
     };
-  }, [loadWallet]);
+  }, [loadWallet, storeId, storeLoading]);
 
   const retryWallet = () => {
     setLoading(true);
@@ -159,6 +150,11 @@ const DahWallet = () => {
   const lastActivity = wallet
     ? formatRelativeTime(wallet.lastActivity)
     : "—";
+  const walletLoading = storeLoading || Boolean(storeId && loading);
+  const walletError = storeId ? error : storeError;
+  const walletData = storeId
+    ? wallet
+    : { balances: [], lastActivity: null };
 
   return (
     <section className="rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-5)]">
@@ -199,21 +195,21 @@ const DahWallet = () => {
 
         <div className="text-center">
 
-          <p className="text-[length:var(--vs-font-size-10)]! font-medium text-[color:var(--vs-color-text-secondary)]">
+          <p className="app-section-description">
             Total des paiements reçus
           </p>
 
-          {loading ? (
+          {walletLoading ? (
             <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-20)]! font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-22)]!">
               —
             </p>
-          ) : error ? (
-            <p className="mt-[var(--vs-space-1)] text-xs font-medium text-[color:var(--vs-color-danger-600)]">
+          ) : walletError ? (
+            <p className="app-body-copy mt-[var(--vs-space-1)] font-medium! text-[color:var(--vs-color-danger-600)]!">
               Revenus indisponibles
             </p>
-          ) : wallet?.balances.length ? (
+          ) : walletData?.balances.length ? (
             <ul className="mt-[var(--vs-space-2)] space-y-[var(--vs-space-1)]">
-              {wallet.balances.map(({ currency, amount }) => (
+              {walletData.balances.map(({ currency, amount }) => (
                 <li
                   key={currency}
                   className="text-[length:var(--vs-font-size-20)] font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-22)]"
@@ -264,7 +260,7 @@ const DahWallet = () => {
           Consulter les commandes
           <ChevronRight size={16} />
         </Link>
-        {error && (
+        {error && storeId && (
           <Button
             variant="secondary"
             type="button"

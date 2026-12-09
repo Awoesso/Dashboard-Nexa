@@ -5,6 +5,7 @@ import {
   subscribeToOrders,
   type Order,
 } from "@/services/orders.service";
+import { useStore } from "@/hooks/useStore";
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
@@ -269,9 +270,23 @@ const calculatePercentageChange = (
 /* -------------------------------------------------------------------------- */
 
 export const useOrders = (): UseOrdersReturn => {
-  const [orders, setOrders] = useState<Order[]>([]);
+  const { store, loading: storeLoading, error: storeError } = useStore();
+  const storeId = store?.id ?? null;
+  const [ordersState, setOrdersState] = useState<Order[]>([]);
+  const [loadedStoreId, setLoadedStoreId] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [errorStoreId, setErrorStoreId] = useState<string | null>(null);
+  const orders = useMemo(
+    () => (storeId && loadedStoreId === storeId ? ordersState : []),
+    [loadedStoreId, ordersState, storeId],
+  );
+  const currentError =
+    storeId
+      ? errorStoreId === storeId
+        ? error
+        : null
+      : storeError;
 
   const [selectedPeriod, setSelectedPeriod] =
     useState<OrderPeriod>("30d");
@@ -281,44 +296,54 @@ export const useOrders = (): UseOrdersReturn => {
   /* ------------------------------------------------------------------------ */
 
   const refresh = useCallback(async (): Promise<void> => {
+    if (storeLoading || !storeId) return;
+
     try {
       setError(null);
+      setErrorStoreId(storeId);
       setLoading(true);
 
-      const data = await getOrders();
+      const data = await getOrders(storeId);
 
-      setOrders(sortOrders(data));
+      setOrdersState(sortOrders(data));
+      setLoadedStoreId(storeId);
     } catch (error: unknown) {
       console.error("Erreur récupération commandes :", error);
 
       setError(getErrorMessage(error));
+      setErrorStoreId(storeId);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [storeId, storeLoading]);
 
   /* ------------------------------------------------------------------------ */
   /* Initialisation + Realtime                                                 */
   /* ------------------------------------------------------------------------ */
 
   useEffect(() => {
+    if (storeLoading || !storeId) return;
+
     let mounted = true;
 
     const loadOrders = async (): Promise<void> => {
       try {
         setLoading(true);
         setError(null);
+        setErrorStoreId(storeId);
 
-        const data = await getOrders();
+        const data = await getOrders(storeId);
 
         if (mounted) {
-          setOrders(sortOrders(data));
+          setOrdersState(sortOrders(data));
+          setLoadedStoreId(storeId);
         }
       } catch (error: unknown) {
         console.error("Erreur chargement commandes :", error);
 
         if (mounted) {
           setError(getErrorMessage(error));
+          setErrorStoreId(storeId);
         }
       } finally {
         if (mounted) {
@@ -327,14 +352,15 @@ export const useOrders = (): UseOrdersReturn => {
       }
     };
 
-    void loadOrders();
+    queueMicrotask(() => void loadOrders());
 
     const unsubscribe = subscribeToOrders(
+      storeId,
       /* INSERT */
       (newOrder) => {
         if (!mounted) return;
 
-        setOrders((currentOrders) => {
+        setOrdersState((currentOrders) => {
           const exists = currentOrders.some(
             (order) => order.store_order_id === newOrder.store_order_id
           );
@@ -348,13 +374,14 @@ export const useOrders = (): UseOrdersReturn => {
             ...currentOrders,
           ]);
         });
+        setLoadedStoreId(storeId);
       },
 
       /* UPDATE */
       (updatedOrder) => {
         if (!mounted) return;
 
-        setOrders((currentOrders) =>
+        setOrdersState((currentOrders) =>
           sortOrders(
             currentOrders.map((order) =>
               order.store_order_id === updatedOrder.store_order_id
@@ -363,17 +390,19 @@ export const useOrders = (): UseOrdersReturn => {
             )
           )
         );
+        setLoadedStoreId(storeId);
       },
 
       /* DELETE */
       (deletedOrderId) => {
         if (!mounted) return;
 
-        setOrders((currentOrders) =>
+        setOrdersState((currentOrders) =>
           currentOrders.filter(
             (order) => order.store_order_id !== deletedOrderId
           )
         );
+        setLoadedStoreId(storeId);
       }
     );
 
@@ -381,7 +410,7 @@ export const useOrders = (): UseOrdersReturn => {
       mounted = false;
       unsubscribe();
     };
-  }, []);
+  }, [storeId, storeLoading]);
 
   /* ------------------------------------------------------------------------ */
   /* Options de période disponibles                                           */
@@ -503,8 +532,14 @@ export const useOrders = (): UseOrdersReturn => {
 
   return {
     orders,
-    loading,
-    error,
+    loading:
+      storeLoading ||
+      Boolean(
+        storeId &&
+          (loading ||
+            (loadedStoreId !== storeId && errorStoreId !== storeId)),
+      ),
+    error: currentError,
 
     selectedPeriod,
     setSelectedPeriod,

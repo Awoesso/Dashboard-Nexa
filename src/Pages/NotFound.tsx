@@ -19,11 +19,11 @@ const NotFound = () => {
         {/* Content */}{" "}
         <div className="space-y-[var(--vs-space-3)]">
           {" "}
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[color:var(--vs-color-text-primary)]">
+          <h1 className="app-page-title">
             {" "}
             Page introuvable{" "}
           </h1>{" "}
-          <p className="mx-auto max-w-sm text-sm sm:text-base leading-6 text-[color:var(--vs-color-text-secondary)]">
+          <p className="app-body-copy mx-auto max-w-sm">
             {" "}
             Désolé, la page que vous recherchez n’existe pas ou n’est plus
             disponible.{" "}
@@ -41,7 +41,7 @@ const NotFound = () => {
           </Button>{" "}
           <Link
             to="/dashboard"
-            className=" inline-flex items-center justify-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-neutral-900)] px-[var(--vs-space-5)] py-[var(--vs-space-2-5)] text-sm  text-[color:var(--vs-color-neutral-0)]! transition hover:bg-[color:var(--vs-color-neutral-800)] active:scale-[0.98] "
+            className="app-button-text inline-flex items-center justify-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-lg)] bg-[color:var(--vs-color-neutral-900)] px-[var(--vs-space-5)] py-[var(--vs-space-2-5)] text-[color:var(--vs-color-neutral-0)]! transition hover:bg-[color:var(--vs-color-neutral-800)] active:scale-[0.98]"
           >
             {" "}
             <Home size={16} strokeWidth={2} /> Accueil{" "}
@@ -50,7 +50,7 @@ const NotFound = () => {
         {/* Footer */}{" "}
         <div className="mt-[var(--vs-space-12)]">
           {" "}
-          <p className="text-xs text-[color:var(--vs-color-text-secondary)]">
+          <p className="app-caption">
             {" "}
             VendorShell Digital Asset Platform{" "}
           </p>{" "}

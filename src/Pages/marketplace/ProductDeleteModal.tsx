@@ -113,14 +113,14 @@ const ProductDeleteModal = ({
             <div className="min-w-0!">
               <h2
                 id="delete-product-title"
-                className="text-[length:var(--vs-font-size-14)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]! sm:text-[length:var(--vs-font-size-15)]!"
+                className="app-section-title"
               >
                 Supprimer le produit
               </h2>
 
               <p
                 id="delete-product-description"
-                className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!"
+                className="app-section-description mt-[var(--vs-space-1)]!"
               >
                 Cette action est irréversible.
               </p>
@@ -175,11 +175,11 @@ const ProductDeleteModal = ({
             
 
               <div className="min-w-0!">
-                <p className="truncate! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]!">
+                <p className="app-subsection-title truncate!">
                   {productName}
                 </p>
 
-                <p className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-11)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]!">
+                <p className="app-body-copy mt-[var(--vs-space-1)]!">
                   Ce produit sera retiré de votre catalogue.
                 </p>
               </div>

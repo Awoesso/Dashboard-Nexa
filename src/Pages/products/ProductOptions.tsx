@@ -80,7 +80,7 @@ const ProductOptions = ({
               Déclinaisons
             </h2>
 
-            <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+            <p className="app-section-description mt-0.5!">
               Ajoutez des variantes, comme la couleur, la taille ou le format.
             </p>
           </div>
@@ -143,7 +143,7 @@ const ProductOptions = ({
               className="text-[color:var(--vs-color-text-muted)]!"
             />
 
-            <p className="text-[length:var(--vs-font-size-11)]! font-medium! text-[color:var(--vs-color-text-secondary)]!">
+            <p className="app-body-copy">
               No product options enabled.
             </p>
           </div>
@@ -176,7 +176,7 @@ const ProductOptions = ({
             />
 
             {errors.optionName && (
-              <p id="product-option-name-error" className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-danger-600)]!">
+              <p id="product-option-name-error" className="app-body-copy mt-[var(--vs-space-1-5)]! text-[color:var(--vs-color-danger-600)]!">
                 {errors.optionName}
               </p>
             )}
@@ -264,7 +264,7 @@ const ProductOptions = ({
             </div>
 
             {errors.optionValues && (
-              <p id="product-option-values-error" className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-danger-600)]!">
+              <p id="product-option-values-error" className="app-body-copy mt-[var(--vs-space-1-5)]! text-[color:var(--vs-color-danger-600)]!">
                 {errors.optionValues}
               </p>
             )}

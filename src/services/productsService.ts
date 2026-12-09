@@ -473,6 +473,19 @@ export const getProductForEdit = async (
     throw new Error("You must be signed in to edit a product.");
   }
 
+  const { data: store, error: storeError } = await supabase
+    .from("stores")
+    .select("id")
+    .eq("owner_id", user.id)
+    .maybeSingle();
+
+  if (storeError) {
+    throw new Error(`Unable to verify product ownership: ${storeError.message}`);
+  }
+  if (!store) {
+    throw new Error("Produit introuvable ou vous n’avez pas l’autorisation de le modifier.");
+  }
+
   const { data, error } = await supabase
     .from("products")
     .select(`
@@ -499,27 +512,14 @@ export const getProductForEdit = async (
       product_images (id, storage_path, storage_bucket, sort_order)
     `)
     .eq("id", productId)
+    .eq("store_id", store.id)
     .maybeSingle();
 
   if (error) {
     throw new Error(`Unable to load the product: ${error.message}`);
   }
-  if (!data?.store_id) {
-    throw new Error("Product not found or you do not have permission to edit it.");
-  }
-
-  const { data: store, error: storeError } = await supabase
-    .from("stores")
-    .select("id")
-    .eq("id", data.store_id)
-    .eq("owner_id", user.id)
-    .maybeSingle();
-
-  if (storeError) {
-    throw new Error(`Unable to verify product ownership: ${storeError.message}`);
-  }
-  if (!store) {
-    throw new Error("Product not found or you do not have permission to edit it.");
+  if (!data) {
+    throw new Error("Produit introuvable ou vous n’avez pas l’autorisation de le modifier.");
   }
 
   const images = await Promise.all([...(data.product_images ?? [])]
@@ -691,23 +691,9 @@ export const updateProductWithAssets = async (
     throw new Error("You must be signed in to edit a product.");
   }
 
-  const { data: existingProduct, error: productError } = await supabase
-    .from("products")
-    .select("id, store_id, name, slug, status")
-    .eq("id", productId)
-    .maybeSingle();
-
-  if (productError) {
-    throw new Error(`Unable to verify product ownership: ${productError.message}`);
-  }
-  if (!existingProduct?.store_id) {
-    throw new Error("Product not found or you do not have permission to edit it.");
-  }
-
   const { data: store, error: storeError } = await supabase
     .from("stores")
     .select("id")
-    .eq("id", existingProduct.store_id)
     .eq("owner_id", user.id)
     .maybeSingle();
 
@@ -715,6 +701,20 @@ export const updateProductWithAssets = async (
     throw new Error(`Unable to verify product ownership: ${storeError.message}`);
   }
   if (!store) {
+    throw new Error("Product not found or you do not have permission to edit it.");
+  }
+
+  const { data: existingProduct, error: productError } = await supabase
+    .from("products")
+    .select("id, store_id, name, slug, status")
+    .eq("id", productId)
+    .eq("store_id", store.id)
+    .maybeSingle();
+
+  if (productError) {
+    throw new Error(`Unable to verify product ownership: ${productError.message}`);
+  }
+  if (!existingProduct?.store_id) {
     throw new Error("Product not found or you do not have permission to edit it.");
   }
 
@@ -1076,6 +1076,7 @@ export const updateProductWithAssets = async (
     .from("products")
     .select()
     .eq("id", productId)
+    .eq("store_id", store.id)
     .single();
 
   if (updatedProductError) {

@@ -40,8 +40,8 @@ const NotificationsPage = () => {
     <main className="mx-auto w-full max-w-5xl space-y-[var(--vs-space-5)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
       <header className="flex flex-wrap items-start justify-between gap-[var(--vs-space-4)]">
         <div>
-          <h1 className="text-xl font-semibold text-[color:var(--vs-color-text-primary)]">Notifications</h1>
-          <p className="mt-[var(--vs-space-1)] text-sm text-[color:var(--vs-color-neutral-600)]">
+          <h1 className="app-page-title">Notifications</h1>
+          <p className="app-page-description mt-[var(--vs-space-1)]">
             {unreadCount} notification{unreadCount === 1 ? "" : "s"} non lue{unreadCount === 1 ? "" : "s"}
           </p>
         </div>
@@ -77,19 +77,19 @@ const NotificationsPage = () => {
       </header>
 
       {error && (
-        <p className="rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-3)] text-sm text-[color:var(--vs-color-status-error-text)]" role="alert">
+        <p className="app-body-copy rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-status-error-border)] bg-[color:var(--vs-color-status-error-surface)] p-[var(--vs-space-3)] text-[color:var(--vs-color-status-error-text)]!" role="alert">
           {error}
         </p>
       )}
 
       <section className="overflow-hidden rounded-[var(--vs-radius-2xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)]" aria-label="Liste des notifications">
         {loading && notifications.length === 0 ? (
-          <p className="p-[var(--vs-space-6)] text-sm text-[color:var(--vs-color-text-secondary)]">Chargement des notifications…</p>
+          <p className="app-body-copy p-[var(--vs-space-6)]">Chargement des notifications…</p>
         ) : notifications.length === 0 ? (
           <div className="flex flex-col items-center gap-[var(--vs-space-2)] p-[var(--vs-space-10)] text-center">
             <Bell size={24} className="text-[color:var(--vs-color-text-muted)]" aria-hidden="true" />
-            <p className="font-medium text-[color:var(--vs-color-neutral-800)]">Aucune notification</p>
-            <p className="text-sm text-[color:var(--vs-color-text-secondary)]">Vos nouvelles notifications apparaîtront ici.</p>
+            <p className="app-subsection-title">Aucune notification</p>
+            <p className="app-section-description">Vos nouvelles notifications apparaîtront ici.</p>
           </div>
         ) : (
           <ul className="divide-y divide-[color:var(--vs-color-border-subtle)]">
@@ -102,10 +102,10 @@ const NotificationsPage = () => {
                 >
                   <span className="flex items-center gap-[var(--vs-space-2)]">
                     {!notification.is_read && <span className="h-2 w-2 rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-status-info-icon)]" aria-label="Non lue" />}
-                    <span className="truncate text-sm font-semibold text-[color:var(--vs-color-text-primary)]">{notification.title}</span>
+                    <span className="app-subsection-title truncate">{notification.title}</span>
                   </span>
-                  <span className="mt-[var(--vs-space-1)] block text-sm leading-5 text-[color:var(--vs-color-neutral-600)]">{notification.message}</span>
-                  <span className="mt-[var(--vs-space-2)] inline-flex items-center gap-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-text-secondary)]">
+                  <span className="app-body-copy mt-[var(--vs-space-1)] block">{notification.message}</span>
+                  <span className="app-caption mt-[var(--vs-space-2)] inline-flex items-center gap-[var(--vs-space-1)]">
                     <Clock3 size={12} aria-hidden="true" />
                     {formatDate(notification.created_at)}
                   </span>

@@ -91,10 +91,7 @@ const ProductPricing = ({
         
           <h2
             className="
-              text-[length:var(--vs-font-size-14)]!
-              font-semibold!
-              tracking-tight!
-              text-[color:var(--vs-color-text-primary)]!
+              app-section-title
             "
           >
             Pricing
@@ -104,10 +101,7 @@ const ProductPricing = ({
         <p
           className="
             mt-0.5!
-            text-[length:var(--vs-font-size-10)]!
-            font-medium!
-            text-[color:var(--vs-color-text-secondary)]!
-            sm:text-[length:var(--vs-font-size-11)]!
+            app-section-description
           "
         >
           Définissez le prix de vente de votre produit.
@@ -258,7 +252,7 @@ const PriceField = ({
       </div>
 
       {error && (
-        <p id={`${id}-error`} className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-danger-500)]!">
+        <p id={`${id}-error`} className="app-body-copy mt-[var(--vs-space-1-5)]! text-[color:var(--vs-color-danger-500)]!">
           {error}
         </p>
       )}

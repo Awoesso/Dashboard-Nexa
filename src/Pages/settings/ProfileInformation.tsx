@@ -504,7 +504,7 @@ const ProfileStoreSettings = () => {
               className="mt-0.5! shrink-0!"
             />
 
-            <p className="text-[length:var(--vs-font-size-10)]! font-semibold! leading-relaxed! sm:text-[length:var(--vs-font-size-11)]!">
+            <p className="app-body-copy font-semibold! leading-relaxed! text-[color:var(--vs-color-status-error-text)]!">
               {error}
             </p>
           </div>
@@ -532,7 +532,7 @@ const ProfileStoreSettings = () => {
                   Settings
                 </h1>
 
-                <p className="app-page-description! mt-[var(--vs-space-1)]! max-w-xl! text-[color:var(--vs-color-text-secondary)]!">
+                <p className="app-page-description mt-[var(--vs-space-1)]! max-w-xl! text-[color:var(--vs-color-text-secondary)]!">
                   Manage your account, store, notifications and
                   security preferences.
                 </p>
@@ -733,7 +733,7 @@ const ProfileStoreSettings = () => {
                       strokeWidth={2.2}
                     />
 
-                    <p className="text-[length:var(--vs-font-size-10)]! font-semibold! sm:text-[length:var(--vs-font-size-11)]!">
+                    <p className="app-body-copy font-semibold! text-[color:var(--vs-color-status-success-text)]!">
                       Paramètres enregistrés.
                     </p>
                   </div>
@@ -746,7 +746,7 @@ const ProfileStoreSettings = () => {
                       className="mt-0.5! shrink-0!"
                     />
 
-                    <p className="text-[length:var(--vs-font-size-10)]! font-semibold! leading-relaxed! sm:text-[length:var(--vs-font-size-11)]!">
+                    <p className="app-body-copy font-semibold! leading-relaxed! text-[color:var(--vs-color-status-error-text)]!">
                       {saveError}
                     </p>
                   </div>
@@ -992,11 +992,11 @@ const GeneralSection = ({
       {/* Header */}
 
       <div className="p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
-        <h2 className="font-heading! text-[length:var(--vs-font-size-14)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]! sm:text-[length:var(--vs-font-size-15)]!">
+        <h2 className="app-section-title">
           Informations personnelles
         </h2>
 
-        <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+        <p className="app-section-description mt-0.5!">
           Gérez les informations associées à votre compte.
         </p>
       </div>
@@ -1087,10 +1087,10 @@ const GeneralSection = ({
                 Modifier la photo
               </button>
 
-              <p className="mt-[var(--vs-space-1-5)]! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
+              <p className="app-section-description mt-[var(--vs-space-1-5)]! text-[color:var(--vs-color-text-muted)]!">
                 JPEG, PNG ou WebP · 2 Mo maximum après compression
               </p>
-              <p className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
+              <p className="app-section-description mt-[var(--vs-space-1)]! text-[color:var(--vs-color-text-muted)]!">
                 La photo est enregistrée immédiatement.
               </p>
             </div>
@@ -1271,11 +1271,11 @@ const StoreSection = ({
   return (
     <div className="divide-y! divide-gray-200!">
       <div className="p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
-        <h2 className="font-heading! text-[length:var(--vs-font-size-14)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]! sm:text-[length:var(--vs-font-size-15)]!">
+        <h2 className="app-section-title">
           Informations de la boutique
         </h2>
 
-        <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+        <p className="app-section-description mt-0.5!">
           Configurez les informations associées à votre boutique.
         </p>
       </div>
@@ -1379,11 +1379,11 @@ const NotificationsSection = ({
   return (
     <div className="divide-y! divide-gray-200!">
       <div className="p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
-        <h2 className="font-heading! text-[length:var(--vs-font-size-14)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]! sm:text-[length:var(--vs-font-size-15)]!">
+        <h2 className="app-section-title">
           Notifications
         </h2>
 
-        <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+        <p className="app-section-description mt-0.5!">
           Choose which activities should generate notifications.
         </p>
       </div>
@@ -1401,11 +1401,11 @@ const NotificationsSection = ({
           />
 
           <div className="min-w-0!">
-            <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+            <p className="app-subsection-title">
               Nouvelles commandes
             </p>
 
-            <p className="mt-0.5! max-w-xl! text-[length:var(--vs-font-size-9)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+            <p className="app-section-description mt-0.5! max-w-xl!">
               Recevez une notification à chaque nouvelle commande.
             </p>
           </div>
@@ -1475,11 +1475,11 @@ const SecuritySection = ({
   return (
     <div className="divide-y! divide-gray-200!">
       <div className="p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
-        <h2 className="font-heading! text-[length:var(--vs-font-size-14)]! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]! sm:text-[length:var(--vs-font-size-15)]!">
+        <h2 className="app-section-title">
           Security
         </h2>
 
-        <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+        <p className="app-section-description mt-0.5!">
           Manage account access and your current session.
         </p>
       </div>
@@ -1495,11 +1495,11 @@ const SecuritySection = ({
           />
 
           <div className="min-w-0!">
-            <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+            <p className="app-subsection-title">
               Account status
             </p>
 
-            <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+            <p className="app-section-description mt-0.5!">
               Your account is authenticated and active.
             </p>
           </div>
@@ -1521,11 +1521,11 @@ const SecuritySection = ({
           />
 
           <div className="min-w-0!">
-            <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+            <p className="app-subsection-title">
               Session actuelle
             </p>
 
-            <p className="mt-0.5! max-w-lg! break-all! text-[length:var(--vs-font-size-9)]! font-medium! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+            <p className="app-section-description mt-0.5! max-w-lg! break-all!">
               {email ||               "Utilisateur authentifié"}
             </p>
           </div>
@@ -1547,11 +1547,11 @@ const SecuritySection = ({
           />
 
           <div className="min-w-0!">
-            <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+            <p className="app-subsection-title">
               Account protection
             </p>
 
-            <p className="mt-0.5! max-w-xl! text-[length:var(--vs-font-size-9)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+            <p className="app-section-description mt-0.5! max-w-xl!">
               Authentication and sessions are securely managed
               by your authentication provider.
             </p>
@@ -1570,11 +1570,11 @@ const SecuritySection = ({
           />
 
           <div className="min-w-0!">
-            <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+            <p className="app-subsection-title">
               Sign out
             </p>
 
-            <p className="mt-0.5! text-[length:var(--vs-font-size-9)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+            <p className="app-section-description mt-0.5!">
               End the               Session actuelle on this device.
             </p>
           </div>
@@ -1618,11 +1618,11 @@ const SecuritySection = ({
 
       <div className="p-[var(--vs-space-4)]! sm:p-[var(--vs-space-5)]!">
         <div className="border-l-2! border-[color:var(--vs-color-status-error-border)]! pl-[var(--vs-space-3)]!">
-          <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-status-error-text)]! sm:text-xs!">
+          <p className="app-subsection-title text-[color:var(--vs-color-status-error-text)]!">
             Danger zone
           </p>
 
-          <p className="mt-0.5! max-w-xl! text-[length:var(--vs-font-size-9)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+          <p className="app-section-description mt-0.5! max-w-xl!">
             Permanent account deletion can be added later with
             server-side protection and a dedicated confirmation flow.
           </p>
@@ -1647,11 +1647,11 @@ const SettingLabel = ({
 }: SettingLabelProps) => {
   return (
     <div className="min-w-0!">
-      <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+      <p className="app-subsection-title">
         {title}
       </p>
 
-      <p className="mt-0.5! max-w-xs! text-[length:var(--vs-font-size-9)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+      <p className="app-section-description mt-0.5! max-w-xs!">
         {description}
       </p>
     </div>
@@ -1685,7 +1685,7 @@ const Field = ({
     <div className="min-w-0!">
       <label
         htmlFor={id}
-        className="mb-[var(--vs-space-1-5)]! block! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-neutral-700)]!"
+        className="mb-[var(--vs-space-1-5)]! block!"
       >
         {label}
       </label>
@@ -1780,14 +1780,14 @@ const LogoutModal = ({
             <div className="min-w-0!">
               <h3
                 id="logout-title"
-                className="font-heading! text-sm! font-semibold! tracking-tight! text-[color:var(--vs-color-text-primary)]!"
+                className="app-section-title"
               >
                 Se déconnecter de {APP_NAME} ?
               </h3>
 
               <p
                 id="logout-description"
-                className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!"
+                className="app-section-description mt-[var(--vs-space-1)]!"
               >
                 Are you sure you want to end your current session?
               </p>
@@ -1824,7 +1824,7 @@ const LogoutModal = ({
         </div>
 
         <div className="border-y! border-[color:var(--vs-color-border-subtle)]! px-[var(--vs-space-4)]! py-[var(--vs-space-3)]! sm:px-[var(--vs-space-5)]!">
-          <p className="text-[length:var(--vs-font-size-9)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+          <p className="app-body-copy">
             You will need to sign in again to access your dashboard.
           </p>
         </div>

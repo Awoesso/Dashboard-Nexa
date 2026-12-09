@@ -3,9 +3,7 @@ import {
   FileText,
   X,
   Box,
-  Tag,
   Package,
-  Layers3,
 } from "lucide-react";
 import {
   useEffect,
@@ -121,14 +119,14 @@ const ProductReviewModal = ({
 
             <h2
               id="product-review-title"
-              className="mt-0.5! text-base! font-bold! tracking-tight! text-[color:var(--vs-color-text-primary)]! sm:text-lg!"
+              className="app-section-title mt-0.5! font-bold!"
             >
               Vérifier le produit
             </h2>
 
             <p
               id="product-review-description"
-              className="mt-[var(--vs-space-1)]! text-[length:var(--vs-font-size-11)]! font-medium! text-[color:var(--vs-color-text-secondary)]!"
+              className="app-section-description mt-[var(--vs-space-1)]!"
             >
               {isEditing
                 ? "Vérifiez les changements avant de les enregistrer."
@@ -203,12 +201,12 @@ const ProductReviewModal = ({
                 </span>
               </div>
 
-              <h3 className="mt-[var(--vs-space-3)]! line-clamp-2! text-lg! font-bold! tracking-tight! text-[color:var(--vs-color-text-primary)]!">
+              <h3 className="app-page-title mt-[var(--vs-space-3)]! line-clamp-2!">
                 {form.productName || "Nom du produit"}
               </h3>
 
               {form.brand && (
-                <p className="mt-[var(--vs-space-1)]! text-xs! font-medium! text-[color:var(--vs-color-text-secondary)]!">
+                <p className="app-body-copy mt-[var(--vs-space-1)]! font-medium!">
                   {form.brand}
                 </p>
               )}
@@ -257,16 +255,13 @@ const ProductReviewModal = ({
 
           <div className="mt-[var(--vs-space-5)]!">
             <div className="mb-[var(--vs-space-2-5)]! flex! items-center! gap-[var(--vs-space-2)]!">
-              <div className="flex! h-6! w-6! items-center! justify-center! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-neutral-900)]! text-[color:var(--vs-color-neutral-0)]!">
-                <Layers3 size={12} />
-              </div>
 
-              <h3 className="text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
+              <h3 className="app-subsection-title">
                 Product details
               </h3>
             </div>
 
-            <div className="grid! grid-cols-1! gap-[var(--vs-space-2)]! sm:grid-cols-2!">
+            <div className="grid! grid-cols-1!  rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-subtle)]/60! gap-[var(--vs-space-2)]! sm:grid-cols-4!">
               <ReviewItem
                 label="Référence"
                 value={form.sku || "Non renseignée"}
@@ -296,17 +291,14 @@ const ProductReviewModal = ({
           {form.description && (
             <div className="mt-[var(--vs-space-5)]!">
               <div className="mb-[var(--vs-space-2-5)]! flex! items-center! gap-[var(--vs-space-2)]!">
-                <div className="flex! h-6! w-6! items-center! justify-center! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-neutral-900)]! text-[color:var(--vs-color-neutral-0)]!">
-                  <Tag size={12} />
-                </div>
 
-                <h3 className="text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
+                <h3 className="app-subsection-title">
                   Description
                 </h3>
               </div>
 
               <div className="rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-subtle)]/60! p-[var(--vs-space-3)]!">
-                <p className="whitespace-pre-wrap! text-xs! leading-relaxed! text-[color:var(--vs-color-neutral-600)]!">
+                <p className="app-body-copy whitespace-pre-wrap! leading-relaxed! text-[color:var(--vs-color-text-secondary)]!">
                   {form.description}
                 </p>
               </div>
@@ -323,11 +315,8 @@ const ProductReviewModal = ({
             ) && (
               <div className="mt-[var(--vs-space-5)]!">
                 <div className="mb-[var(--vs-space-2-5)]! flex! items-center! gap-[var(--vs-space-2)]!">
-                  <div className="flex! h-6! w-6! items-center! justify-center! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-neutral-900)]! text-[color:var(--vs-color-neutral-0)]!">
-                    <Tag size={12} />
-                  </div>
 
-                  <h3 className="text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
+                  <h3 className="app-subsection-title">
                     {form.optionName}
                   </h3>
                 </div>
@@ -356,11 +345,8 @@ const ProductReviewModal = ({
           {isPhysical && (
             <div className="mt-[var(--vs-space-5)]!">
               <div className="mb-[var(--vs-space-2-5)]! flex! items-center! gap-[var(--vs-space-2)]!">
-                <div className="flex! h-6! w-6! items-center! justify-center! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-neutral-900)]! text-[color:var(--vs-color-neutral-0)]!">
-                  <Package size={12} />
-                </div>
 
-                <h3 className="text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
+                <h3 className="app-subsection-title">
                   Inventory & shipping
                 </h3>
               </div>
@@ -416,7 +402,7 @@ const ProductReviewModal = ({
                   <FileText size={12} />
                 </div>
 
-                <h3 className="text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
+                <h3 className="app-subsection-title">
                   Fichier numérique
                 </h3>
               </div>
@@ -427,11 +413,11 @@ const ProductReviewModal = ({
                 </div>
 
                 <div className="min-w-0!">
-                  <p className="truncate! text-xs! font-bold! text-[color:var(--vs-color-text-primary)]!">
+                  <p className="app-body-copy truncate! font-bold!">
                     {digitalFile.name}
                   </p>
 
-                  <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! text-[color:var(--vs-color-text-muted)]!">
+                  <p className="app-caption mt-0.5! font-medium!">
                     {(
                       digitalFile.size /
                       1024 /
@@ -494,12 +480,12 @@ const ReviewItem = ({
   value,
 }: ReviewItemProps) => {
   return (
-    <div className="min-w-0! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-subtle)]/60! p-[var(--vs-space-3)]!">
-      <p className="text-[length:var(--vs-font-size-9)]! font-bold! uppercase! tracking-[0.1em]! text-[color:var(--vs-color-text-muted)]!">
+    <div className="min-w-0! p-[var(--vs-space-3)]!">
+      <p className="app-caption font-bold! uppercase! tracking-[0.1em]!">
         {label}
       </p>
 
-      <p className="mt-[var(--vs-space-1)]! truncate! text-xs! font-bold! capitalize! text-[color:var(--vs-color-text-primary)]!">
+      <p className="app-body-copy mt-[var(--vs-space-1)]! truncate! font-bold! capitalize!">
         {value}
       </p>
     </div>

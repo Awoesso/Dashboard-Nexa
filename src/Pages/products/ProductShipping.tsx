@@ -32,7 +32,7 @@ const ProductShipping = ({
             Livraison
           </h2>
 
-          <p className="mt-0.5! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+          <p className="app-section-description mt-0.5!">
             Add the physical dimensions and weight of the product.
           </p>
         </div>
@@ -75,7 +75,7 @@ const ProductShipping = ({
             kg
           </span>
         </div>
-        {errors.weight && <p id="product-weight-error" className="mt-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-danger-600)]">{errors.weight}</p>}
+        {errors.weight && <p id="product-weight-error" className="app-body-copy mt-[var(--vs-space-1)] text-[color:var(--vs-color-danger-600)]!">{errors.weight}</p>}
       </div>
 
       {/* DIMENSIONS */}
@@ -120,7 +120,7 @@ const ProductShipping = ({
               placeholder="0"
               className={formControlClassName}
             />
-            {errors.length && <p id="product-length-error" className="mt-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-danger-600)]">{errors.length}</p>}
+            {errors.length && <p id="product-length-error" className="app-body-copy mt-[var(--vs-space-1)] text-[color:var(--vs-color-danger-600)]!">{errors.length}</p>}
           </div>
 
           {/* WIDTH */}
@@ -146,7 +146,7 @@ const ProductShipping = ({
               placeholder="0"
               className={formControlClassName}
             />
-            {errors.width && <p id="product-width-error" className="mt-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-danger-600)]">{errors.width}</p>}
+            {errors.width && <p id="product-width-error" className="app-body-copy mt-[var(--vs-space-1)] text-[color:var(--vs-color-danger-600)]!">{errors.width}</p>}
           </div>
 
           {/* HEIGHT */}
@@ -172,14 +172,14 @@ const ProductShipping = ({
               placeholder="0"
               className={formControlClassName}
             />
-            {errors.height && <p id="product-height-error" className="mt-[var(--vs-space-1)] text-xs text-[color:var(--vs-color-danger-600)]">{errors.height}</p>}
+            {errors.height && <p id="product-height-error" className="app-body-copy mt-[var(--vs-space-1)] text-[color:var(--vs-color-danger-600)]!">{errors.height}</p>}
           </div>
         </div>
       </div>
 
       {/* NOTE */}
       <div className="mt-[var(--vs-space-4)]! rounded-[var(--vs-radius-xl)]! border! border-[color:var(--vs-color-border-default)]! bg-[color:var(--vs-color-surface-canvas)]! px-[var(--vs-space-3)]! py-[var(--vs-space-2-5)]!">
-        <p className="text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]!">
+        <p className="app-section-description">
           Les informations de livraison sont facultatives et peuvent être renseignées ultérieurement.
         </p>
       </div>

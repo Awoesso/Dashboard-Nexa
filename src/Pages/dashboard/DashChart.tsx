@@ -22,6 +22,8 @@ interface DashChartProps {
   analytics: DashboardAnalytics | null;
   periodOptions: DashboardPeriodOption[];
   refreshKey: number;
+  storeId: string | null;
+  storeCreatedAt: string | null;
 }
 
 type TooltipProps = {
@@ -60,7 +62,7 @@ const CustomTooltip = ({
     >
       {/* Label */}
 
-      <p className="mb-[var(--vs-space-2)] font-heading text-[length:var(--vs-font-size-10)]! font-semibold text-[color:var(--vs-color-text-primary)]">
+      <p className="app-caption mb-[var(--vs-space-2)] font-semibold! text-[color:var(--vs-color-text-primary)]!">
         {data.label}
       </p>
 
@@ -101,6 +103,8 @@ const DashChart = ({
   analytics,
   periodOptions,
   refreshKey,
+  storeId,
+  storeCreatedAt,
 }: DashChartProps) => {
   const initialPeriod = analytics?.period ?? "30d";
   const [selectedPeriod, setSelectedPeriod] =
@@ -115,6 +119,7 @@ const DashChart = ({
   const lastLoadedRef = useRef({
     period: analytics?.period ?? null,
     refreshKey: 0,
+    storeId,
   });
 
   const period = useMemo(() => {
@@ -127,22 +132,31 @@ const DashChart = ({
       "all"
     );
   }, [periodOptions, selectedPeriod]);
-  const chartLoading = chartState.period !== period && chartState.error === null;
-  const chartData = chartState.data?.points ?? [];
+  const chartLoading =
+    Boolean(storeId) &&
+    chartState.period !== period &&
+    chartState.error === null;
+  const chartData = storeId ? chartState.data?.points ?? [] : [];
 
   useEffect(() => {
+    if (!storeId) {
+      lastLoadedRef.current = { period, refreshKey, storeId: null };
+      return;
+    }
+
     if (
       lastLoadedRef.current.period === period &&
-      lastLoadedRef.current.refreshKey === refreshKey
+      lastLoadedRef.current.refreshKey === refreshKey &&
+      lastLoadedRef.current.storeId === storeId
     ) {
       return;
     }
 
     const requestId = ++requestIdRef.current;
-    void getDashboardAnalytics(period)
+    void getDashboardAnalytics(period, storeId, storeCreatedAt)
       .then((result) => {
         if (requestId !== requestIdRef.current) return;
-        lastLoadedRef.current = { period, refreshKey };
+        lastLoadedRef.current = { period, refreshKey, storeId };
         setChartState({ period, data: result, error: null });
       })
       .catch((loadError: unknown) => {
@@ -159,9 +173,11 @@ const DashChart = ({
     return () => {
       requestIdRef.current += 1;
     };
-  }, [period, refreshKey, retryVersion]);
+  }, [period, refreshKey, retryVersion, storeCreatedAt, storeId]);
 
-  const chartCurrency = chartState.data?.currency ?? analytics?.currency ?? "XOF";
+  const chartCurrency = storeId
+    ? chartState.data?.currency ?? analytics?.currency ?? "XOF"
+    : "XOF";
 
   return (
     <section
@@ -263,7 +279,7 @@ const DashChart = ({
 
         {chartState.error ? (
           <div className="flex h-full flex-col items-center justify-center gap-[var(--vs-space-2)]">
-            <p role="alert" className="text-center text-[length:var(--vs-font-size-11)]! font-medium text-[color:var(--vs-color-danger-600)]">
+            <p role="alert" className="app-body-copy text-center font-medium! text-[color:var(--vs-color-danger-600)]!">
               {chartState.error}
             </p>
             <Button
@@ -276,7 +292,7 @@ const DashChart = ({
           </div>
         ) : chartData.length === 0 && !chartLoading ? (
           <div className="flex h-full items-center justify-center">
-            <p className="text-[length:var(--vs-font-size-11)]! font-medium text-[color:var(--vs-color-text-muted)]">
+            <p className="app-section-description">
               Aucune donnée disponible
             </p>
           </div>
@@ -393,7 +409,7 @@ const DashChart = ({
           </ResponsiveContainer>
         )}
         {chartLoading && (
-          <p role="status" className="mt-[var(--vs-space-1)] text-center text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-secondary)]">
+          <p role="status" className="app-caption mt-[var(--vs-space-1)] text-center">
             Mise à jour du graphique…
           </p>
         )}

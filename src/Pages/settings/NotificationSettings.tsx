@@ -100,7 +100,7 @@ const NotificationSettings = () => {
           </h2>
         </div>
 
-        <p className="mt-[var(--vs-space-1)]! max-w-xl! text-[length:var(--vs-font-size-10)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-11)]!">
+        <p className="app-section-description mt-[var(--vs-space-1)]! max-w-xl!">
           Choisissez les activités pour lesquelles vous souhaitez recevoir des notifications.
         </p>
       </div>
@@ -177,10 +177,10 @@ const NotificationSettings = () => {
             <Bell size={15} strokeWidth={1.8} />
           </div>
           <div className="min-w-0!">
-            <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+            <p className="app-subsection-title">
               Notifications push du navigateur
             </p>
-            <p className="mt-0.5! max-w-xl! text-[length:var(--vs-font-size-9)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+            <p className="app-section-description mt-0.5! max-w-xl!">
               {permission === "denied"
                 ? "Les notifications sont bloquées dans les paramètres de votre navigateur."
                 : enabled
@@ -214,7 +214,7 @@ const NotificationSettings = () => {
       </div>
 
       {pushError && (
-        <p role="alert" className="mt-[var(--vs-space-2)]! text-[length:var(--vs-font-size-10)]! text-[color:var(--vs-color-danger-600)]!">
+        <p role="alert" className="app-body-copy mt-[var(--vs-space-2)]! text-[color:var(--vs-color-danger-600)]!">
           {pushError}
         </p>
       )}
@@ -230,7 +230,7 @@ const NotificationSettings = () => {
             strokeWidth={2.2}
           />
 
-          <p className="text-[length:var(--vs-font-size-10)]! font-semibold! sm:text-[length:var(--vs-font-size-11)]!">
+          <p className="app-body-copy font-semibold! text-[color:var(--vs-color-status-success-text)]!">
             Notification preferences saved.
           </p>
         </div>
@@ -301,11 +301,11 @@ const NotificationItem = ({
         {/* TEXT */}
 
         <div className="min-w-0!">
-          <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]! sm:text-xs!">
+          <p className="app-subsection-title">
             {title}
           </p>
 
-          <p className="mt-0.5! max-w-xl! text-[length:var(--vs-font-size-9)]! font-medium! leading-relaxed! text-[color:var(--vs-color-text-secondary)]! sm:text-[length:var(--vs-font-size-10)]!">
+          <p className="app-section-description mt-0.5! max-w-xl!">
             {description}
           </p>
         </div>

@@ -37,11 +37,11 @@ export const ErrorFallback = () => {
             <span>Code d'erreur : {statusCode}</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[color:var(--vs-color-text-primary)]">
+          <h1 className="app-page-title">
             {statusText}
           </h1>
 
-          <p className="mt-[var(--vs-space-2)] text-sm sm:text-base text-[color:var(--vs-color-neutral-600)] leading-relaxed max-w-sm">
+          <p className="app-body-copy mt-[var(--vs-space-2)] max-w-sm">
             {errorMessage}
           </p>
         </div>
@@ -52,7 +52,7 @@ export const ErrorFallback = () => {
           {/* Action 1 : Retour en arrière */}
           <button
             onClick={() => navigate(-1)}
-            className="w-full sm:w-1/2 inline-flex items-center justify-center gap-[var(--vs-space-2)] px-[var(--vs-space-4)] py-[var(--vs-space-2-5)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] text-sm font-semibold text-[color:var(--vs-color-neutral-700)] hover:bg-[color:var(--vs-color-surface-subtle)] hover:text-[color:var(--vs-color-text-primary)] transition-all shadow-[var(--vs-shadow-utility-sm)] active:scale-[0.98]"
+            className="app-button-text w-full sm:w-1/2 inline-flex items-center justify-center gap-[var(--vs-space-2)] px-[var(--vs-space-4)] py-[var(--vs-space-2-5)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] text-[color:var(--vs-color-neutral-700)]! hover:bg-[color:var(--vs-color-surface-subtle)] hover:text-[color:var(--vs-color-text-primary)]! transition-all shadow-[var(--vs-shadow-utility-sm)] active:scale-[0.98]"
           >
             <ArrowLeft size={16} />
             <span>Retour</span>
@@ -61,7 +61,7 @@ export const ErrorFallback = () => {
           {/* Action 2 : Recharger la page */}
           <button
             onClick={() => window.location.reload()}
-            className="w-full sm:w-1/2 inline-flex items-center justify-center gap-[var(--vs-space-2)] px-[var(--vs-space-4)] py-[var(--vs-space-2-5)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] text-sm font-semibold text-[color:var(--vs-color-neutral-700)] hover:bg-[color:var(--vs-color-surface-subtle)] hover:text-[color:var(--vs-color-text-primary)] transition-all shadow-[var(--vs-shadow-utility-sm)] active:scale-[0.98]"
+            className="app-button-text w-full sm:w-1/2 inline-flex items-center justify-center gap-[var(--vs-space-2)] px-[var(--vs-space-4)] py-[var(--vs-space-2-5)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] text-[color:var(--vs-color-neutral-700)]! hover:bg-[color:var(--vs-color-surface-subtle)] hover:text-[color:var(--vs-color-text-primary)]! transition-all shadow-[var(--vs-shadow-utility-sm)] active:scale-[0.98]"
           >
             <RefreshCw size={16} />
             <span>Réessayer</span>
