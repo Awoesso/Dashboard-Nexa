@@ -2,8 +2,11 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <!-- Typographie d'origine : Geist via Google Fonts (ne pas modifier). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,10 +21,46 @@
         rel="stylesheet"
       />
     </noscript>
-    <title>VendorShell</title>
+    <!-- Ouvrir la connexion TLS à Supabase pendant le parse HTML : gain net
+         sur les connexions lentes et à forte latence. -->
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+    <link rel="dns-prefetch" href="%VITE_SUPABASE_URL%" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <title>VendorShell — Vendez en ligne, simplement.</title>
+    <meta
+      name="description"
+      content="Créez votre boutique en ligne, publiez vos produits et suivez vos ventes depuis un seul tableau de bord."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://vendorshell.app/" />
+
+    <meta property="og:site_name" content="VendorShell" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="VendorShell — Vendez en ligne, simplement." />
+    <meta
+      property="og:description"
+      content="Créez votre boutique en ligne, publiez vos produits et suivez vos ventes depuis un seul tableau de bord."
+    />
+    <meta property="og:image" content="https://vendorshell.app/HeroImage.webp" />
+    <meta property="og:url" content="https://vendorshell.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VendorShell — Vendez en ligne, simplement." />
+    <meta
+      name="twitter:description"
+      content="Créez votre boutique en ligne, publiez vos produits et suivez vos ventes depuis un seul tableau de bord."
+    />
+    <meta name="twitter:image" content="https://vendorshell.app/HeroImage.webp" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p>
+        VendorShell nécessite JavaScript pour afficher votre espace marchand.
+        Activez JavaScript dans votre navigateur puis rechargez la page.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

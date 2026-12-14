@@ -12,6 +12,7 @@ import {
 import type { ProductImage } from "@/Pages/products/ProductsNew";
 import {
   MAX_PRODUCT_IMAGES,
+  PRODUCT_IMAGE_LIMIT_MESSAGE,
   selectProductImageFiles,
 } from "@/lib/productImageUtils";
 import Button from "@/components/ui/Button";
@@ -125,7 +126,7 @@ const ProductImages = ({
               id="product-images-heading"
               className="app-section-title text-[color:var(--vs-color-text-primary)]!"
             >
-              Product images
+              Images du produit
             </h2>
 
             <p className="app-section-description mt-0.5!">
@@ -142,7 +143,7 @@ const ProductImages = ({
               onClick={handleClearAll}
             >
               <Trash2 size={12} strokeWidth={2} />
-              Delete all
+              Tout supprimer
             </Button>
           )}
 
@@ -190,7 +191,7 @@ const ProductImages = ({
               size={13}
               strokeWidth={1.9}
             />
-            Choose files
+            Choisir des fichiers
           </Button>
           <p className="app-body-copy mt-[var(--vs-space-3)]! font-semibold!">
             Cliquez pour sélectionner des images ou faites-les glisser ici.
@@ -257,7 +258,7 @@ const ProductImages = ({
                         image.id,
                       )
                     }
-                    aria-label={`Remove image ${index + 1}`}
+                    aria-label={`Supprimer l’image ${index + 1}`}
                     className="
                     absolute!
                     right-2!
@@ -304,7 +305,7 @@ const ProductImages = ({
       <div className="mt-[var(--vs-space-3)]! flex! flex-wrap! items-center! justify-between! gap-[var(--vs-space-2)]!">
         <p className="app-section-description text-[color:var(--vs-color-text-muted)]!">
           {images.length >= MAX_PRODUCT_IMAGES
-            ? `Limite atteinte : ${MAX_PRODUCT_IMAGES} images maximum par produit.`
+            ? PRODUCT_IMAGE_LIMIT_MESSAGE
             : "La première image sera utilisée comme couverture du produit."}
         </p>
 

@@ -103,7 +103,7 @@ const Marketplace = () => {
         setError(
           err instanceof Error
             ? err.message
-            : "Unable to load products.",
+            : "Impossible de charger les produits.",
         );
       } finally {
         if (showLoading) {
@@ -205,7 +205,7 @@ const Marketplace = () => {
         setError(
           err instanceof Error
             ? err.message
-            : "Unable to delete the product.",
+            : "Impossible de supprimer le produit.",
         );
       } finally {
         setIsDeleting(false);

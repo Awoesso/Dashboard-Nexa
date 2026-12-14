@@ -1,4 +1,6 @@
 export const MAX_PRODUCT_IMAGES = 4;
+export const PRODUCT_IMAGE_LIMIT_MESSAGE =
+  `Limite atteinte : ${MAX_PRODUCT_IMAGES} images maximum par produit.`;
 const MAX_PRODUCT_IMAGE_SIZE_BYTES = 3 * 1024 * 1024;
 
 const ALLOWED_PRODUCT_IMAGE_TYPES = [
@@ -33,9 +35,7 @@ export const selectProductImageFiles = (
     messages.push("Formats acceptés : JPEG, PNG ou WebP.");
   }
   if (acceptedFiles.length !== validFiles.length) {
-    messages.push(
-      `Limite atteinte : ${MAX_PRODUCT_IMAGES} images maximum par produit.`,
-    );
+    messages.push(PRODUCT_IMAGE_LIMIT_MESSAGE);
   }
 
   return {

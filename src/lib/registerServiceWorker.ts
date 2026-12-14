@@ -1,44 +1,44 @@
-export const registerServiceWorker = async (): Promise<
-  ServiceWorkerRegistration | null
-> => {
-  if (!("serviceWorker" in navigator)) {
-    console.warn(
-      "Les Service Workers ne sont pas supportés par ce navigateur."
-    );
+/**
+ * Enregistre le service worker après le premier rendu.
+ *
+ * - En développement, le service worker est ignoré : il servirait des fichiers
+ *   en cache à la place du serveur Vite et masquerait les rechargements.
+ * - En production, l'enregistrement attend l'inactivité du navigateur pour ne
+ *   pas concurrencer les ressources critiques sur une connexion lente.
+ */
+export const registerServiceWorker = async (): Promise<ServiceWorkerRegistration | null> => {
+  if (!import.meta.env.PROD) return null;
 
-    return null;
-  }
+  if (!("serviceWorker" in navigator)) return null;
 
-  try {
-    const existingRegistration =
-      await navigator.serviceWorker.getRegistration(
-        "/"
-      );
-
-    if (existingRegistration) {
-      return existingRegistration;
+  const register = async (): Promise<ServiceWorkerRegistration | null> => {
+    try {
+      return await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    } catch {
+      return null;
     }
+  };
 
-    const registration =
-      await navigator.serviceWorker.register(
-        "/sw.js",
-        {
-          scope: "/",
+  return new Promise((resolve) => {
+    const schedule = () => {
+      const idle = (
+        window as Window & {
+          requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => void;
         }
-      );
+      ).requestIdleCallback;
 
-    console.log(
-      "Service Worker enregistré :",
-      registration.scope
-    );
+      if (typeof idle === "function") {
+        idle(() => void register().then(resolve), { timeout: 3000 });
+        return;
+      }
 
-    return registration;
-  } catch (error) {
-    console.error(
-      "Erreur lors de l'enregistrement du Service Worker :",
-      error
-    );
+      window.setTimeout(() => void register().then(resolve), 1200);
+    };
 
-    return null;
-  }
+    if (document.readyState === "complete") {
+      schedule();
+    } else {
+      window.addEventListener("load", schedule, { once: true });
+    }
+  });
 };

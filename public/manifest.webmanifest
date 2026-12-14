@@ -1,0 +1,19 @@
+{
+  "name": "VendorShell",
+  "short_name": "VendorShell",
+  "description": "Créez votre boutique en ligne, publiez vos produits et suivez vos ventes depuis un seul tableau de bord.",
+  "lang": "fr",
+  "start_url": "/dashboard/home",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

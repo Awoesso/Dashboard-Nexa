@@ -1,0 +1,10 @@
+# Autoriser le contenu public, exclure l'espace marchand privé.
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /editeur
+Disallow: /reset-password
+Disallow: /forgot-password
+
+Sitemap: https://vendorshell.app/sitemap.xml

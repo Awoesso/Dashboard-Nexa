@@ -413,10 +413,6 @@ const ProductPreview = ({
             <p className="text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-text-primary)]!">
               Complétion
             </p>
-
-            <p className="app-body-copy mt-0.5! text-[color:var(--vs-color-text-secondary)]!">
-              Progression de la configuration du produit.
-            </p>
           </div>
 
           <span className="shrink-0! text-[length:var(--vs-font-size-10)]! font-semibold! text-[color:var(--vs-color-action-link-text)]!">

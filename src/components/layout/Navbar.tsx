@@ -287,38 +287,31 @@ interface NavbarProps {
   onMenuClick?: () => void;
   onAddProduct?: () => void;
   isAddProductOpen?: boolean;
+  /**
+   * Desktop : le navbar forme une seule surface avec la sidebar, donc pas de
+   * filet bas. Mobile : le filet sépare le navbar du contenu.
+   */
+  flush?: boolean;
 }
 
 const Navbar = ({
   onMenuClick,
   onAddProduct,
   isAddProductOpen = false,
+  flush = false,
 }: NavbarProps) => {
   const { profile } = useProfile();
 
   return (
     <header
-      className="
-        sticky!
-        top-0!
-        z-30!
-        flex!
-        h-16!
-        w-full!
-        items-center!
-        justify-between!
-        gap-[var(--vs-space-2)]!
-        border-b!
-        border-[color:var(--vs-color-border-default)]!
-        bg-[color:var(--vs-color-surface-canvas)]!
-        px-[var(--vs-space-3)]!
-        py-[var(--vs-space-2)]!
-
-        sm:gap-[var(--vs-space-3)]!
-        sm:px-[var(--vs-space-4)]!
-
-        lg:px-[var(--vs-space-5)]!
-      "
+      className={[
+        "sticky! top-0! z-30! flex! h-16! w-full! items-center! justify-between! gap-[var(--vs-space-2)]!",
+        "bg-[color:var(--vs-color-surface-card)]!",
+        "px-[var(--vs-space-3)]! py-[var(--vs-space-2)]!",
+        "sm:gap-[var(--vs-space-3)]! sm:px-[var(--vs-space-4)]!",
+        "lg:px-[var(--vs-space-5)]!",
+        flush ? "" : "border-b! border-[color:var(--vs-color-border-subtle)]!",
+      ].join(" ")}
     >
       {/* ================= LEFT SIDE ================= */}
 

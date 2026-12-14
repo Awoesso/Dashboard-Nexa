@@ -91,6 +91,8 @@ export interface ProductFormData {
 interface ProductsNewProps {
   presentation?: "page" | "modal";
   onCreated?: () => void;
+  /** En modale : ferme la fenêtre. En page : non fourni, le lien Annuler sert de repli. */
+  onCancel?: () => void;
   onFormStateChange?: (state: {
     isDirty: boolean;
     isSubmitting: boolean;
@@ -107,7 +109,7 @@ const INITIAL_FORM: ProductFormData = {
 
   productName: "",
   brand: "",
-  category: "Electronics",
+  category: "",
   description: "",
 
   price: "",
@@ -124,7 +126,7 @@ const INITIAL_FORM: ProductFormData = {
   height: "",
 
   hasOptions: false,
-  optionName: "Color",
+  optionName: "Couleur",
   optionValues: [""],
 };
 
@@ -135,6 +137,7 @@ const INITIAL_FORM: ProductFormData = {
 const ProductsNew = ({
   presentation = "page",
   onCreated,
+  onCancel,
   onFormStateChange,
 }: ProductsNewProps) => {
   const navigate = useNavigate();
@@ -644,7 +647,7 @@ const ProductsNew = ({
       const message =
         error instanceof Error
           ? error.message
-          : "Unable to create the product.";
+          : "Impossible de créer le produit.";
 
       setNeedsStoreSetup(error instanceof StoreSetupRequiredError);
       setErrors({
@@ -784,11 +787,9 @@ const ProductsNew = ({
               HEADER
           ================================================= */}
 
-          <ProductHeader
-            status={form.status}
-            isEditing={isEditing}
-            showCancelLink={!isModalPresentation}
-          />
+          {!isModalPresentation && (
+            <ProductHeader status={form.status} isEditing={isEditing} />
+          )}
 
           {/* =================================================
               SUBMIT ERROR
@@ -831,7 +832,7 @@ const ProductsNew = ({
                   className="inline-flex! shrink-0! items-center! gap-[var(--vs-space-1-5)]! rounded-[var(--vs-radius-lg)]! border! border-[color:var(--vs-color-palette-red-300)]! bg-[color:var(--vs-color-surface-card)]! px-[var(--vs-space-3)]! py-[var(--vs-space-2)]! text-[length:var(--vs-font-size-11)]! font-semibold! text-[color:var(--vs-color-status-error-text)]! hover:bg-[color:var(--vs-color-danger-100)]!"
                 >
                   <Store size={14} />
-                  Create store
+                  Créer ma boutique
                 </button>
               )}
             </div>
@@ -1012,6 +1013,7 @@ const ProductsNew = ({
                 onReview={
                   handleReview
                 }
+                onCancel={onCancel}
               />
             </aside>
           </div>

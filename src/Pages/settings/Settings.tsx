@@ -1,10 +1,29 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import GeneralSettings from "./GeneralSettings";
-import NotificationSettings from "./NotificationSettings";
-import SecuritySettings from "./SecuritySettings";
 
 import SettingsTabs from "./SettingsTabs";
+
+/*
+ * Seul l'onglet Général est dans le lot initial. Notifications et Sécurité
+ * représentent l'essentiel du poids de la page : les charger au clic sur
+ * l'onglet évite de télécharger le tout avant d'afficher quoi que ce soit.
+ */
+const NotificationSettings = lazy(() => import("./NotificationSettings"));
+const SecuritySettings = lazy(() => import("./SecuritySettings"));
+
+const TabFallback = () => (
+  <div
+    className="animate-pulse! space-y-[var(--vs-space-3)]! p-[var(--vs-space-5)]!"
+    role="status"
+    aria-busy="true"
+  >
+    <span className="sr-only">Chargement de l’onglet…</span>
+    <div className="h-5! w-40! rounded-[var(--vs-radius-md)]! bg-[color:var(--vs-color-surface-subtle)]!" />
+    <div className="h-10! w-full! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-surface-subtle)]!" />
+    <div className="h-10! w-full! rounded-[var(--vs-radius-lg)]! bg-[color:var(--vs-color-surface-subtle)]!" />
+  </div>
+);
 import SettingsHeader from "./SettingsHeader";
 
 export type SettingsTab =
@@ -31,10 +50,18 @@ const Settings = () => {
         return <GeneralSettings />;
 
       case "notifications":
-        return <NotificationSettings />;
+        return (
+          <Suspense fallback={<TabFallback />}>
+            <NotificationSettings />
+          </Suspense>
+        );
 
       case "security":
-        return <SecuritySettings />;
+        return (
+          <Suspense fallback={<TabFallback />}>
+            <SecuritySettings />
+          </Suspense>
+        );
 
       default:
         return <GeneralSettings />;

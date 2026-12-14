@@ -1,10 +1,11 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 
 import Sidebar from "../components/layout/Sidebar";
 import Navbar from "../components/layout/Navbar";
 import { UserAuth } from "../Context/Authcontext";
 import AddProductModal from "../components/products/AddProductModal";
+import { prefetchFrequentRoutes } from "../lib/routePrefetch";
 
 const DashboardLayout = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -19,6 +20,25 @@ const DashboardLayout = () => {
     : { className: "dashboard-theme", "data-theme": "light" };
 
   const { isLoading } = UserAuth();
+
+  /*
+   * Une fois l'écran peint, on télécharge en tâche de fond le code de Finances
+   * et Paramètres : ces deux pages sont les plus lourdes, et leur ouverture ne
+   * doit plus attendre le réseau.
+   */
+  useEffect(() => {
+    if (isLoading) return;
+
+    if (typeof window.requestIdleCallback === "function") {
+      const handle = window.requestIdleCallback(prefetchFrequentRoutes, {
+        timeout: 3000,
+      });
+      return () => window.cancelIdleCallback(handle);
+    }
+
+    const timer = window.setTimeout(prefetchFrequentRoutes, 1500);
+    return () => window.clearTimeout(timer);
+  }, [isLoading]);
 
   const handleToggleSidebar = () => {
     setCollapsed((prev) => !prev);
@@ -48,7 +68,7 @@ const DashboardLayout = () => {
         <div className="text-center">
           <div className="inline-block! h-8! w-8! animate-spin! rounded-[var(--vs-radius-full)]! border-4! border-[color:var(--vs-color-border-strong)]! border-t-[color:var(--vs-color-primary-600)]!" />
           <p className="mt-[var(--vs-space-4)]! text-sm! text-[color:var(--vs-color-neutral-600)]">
-            Loading dashboard...
+            Chargement de l’espace marchand…
           </p>
         </div>
       </div>
@@ -77,8 +97,8 @@ const DashboardLayout = () => {
           lg:ease-out!
           ${
             collapsed
-              ? "lg:grid-cols-[68px_minmax(0,1fr)]!"
-              : "lg:grid-cols-[260px_minmax(0,1fr)]!"
+              ? "lg:grid-cols-[72px_minmax(0,1fr)]!"
+              : "lg:grid-cols-[272px_minmax(0,1fr)]!"
           }
         `}
       >
@@ -87,13 +107,14 @@ const DashboardLayout = () => {
           onToggle={handleToggleSidebar}
         />
 
-        <div className="flex! h-screen! flex-col! min-w-0! w-full! overflow-y-auto! overflow-x-hidden!">
+        <div className="flex! h-screen! min-w-0! w-full! flex-col! overflow-hidden! bg-[color:var(--vs-color-surface-card)]!">
           <Navbar
             onAddProduct={handleOpenAddProduct}
             isAddProductOpen={addProductOpen}
+            flush
           />
 
-          <main className="min-w-0! w-full! flex-1!">
+          <main className="dashboard-content min-h-0! w-full! flex-1! overflow-y-auto! overflow-x-hidden! bg-[color:var(--vs-color-surface-canvas)]! lg:rounded-tl-[var(--vs-radius-2xl)]! lg:border-l! lg:border-t! lg:border-[color:var(--vs-color-border-subtle)]!">
             <Outlet />
           </main>
         </div>
@@ -126,6 +147,10 @@ const DashboardLayout = () => {
         ================================================= */}
 
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation"
+          aria-hidden={!mobileSidebarOpen}
           className={`
             fixed!
             inset-0!

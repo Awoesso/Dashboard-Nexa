@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import useNotifications from "@/hooks/useNotifications";
+import { orderDetailsPath } from "@/lib/notificationLinks";
 import {
   getNotificationOrderId,
   type Notification,
@@ -168,7 +169,7 @@ const NotificationCenter = () => {
     const orderId = getNotificationOrderId(notification);
 
     if (notification.type === "order" && orderId) {
-      navigate(`/dashboard/leaderboard/orders/${orderId}`);
+      navigate(orderDetailsPath(orderId));
     }
   };
 

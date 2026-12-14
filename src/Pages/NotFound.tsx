@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import { APP_NAME } from "@/lib/appConfig";
 import { ArrowLeft, Home } from "lucide-react";
 import Button from "@/components/ui/Button";
 const NotFound = () => {
@@ -52,7 +53,7 @@ const NotFound = () => {
           {" "}
           <p className="app-caption">
             {" "}
-            VendorShell Digital Asset Platform{" "}
+            {APP_NAME} Digital Asset Platform{" "}
           </p>{" "}
         </div>{" "}
       </div>{" "}

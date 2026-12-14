@@ -1,0 +1,22 @@
+# Cache HTTP — lu par Netlify et Cloudflare Pages.
+# Les assets portent un hash : ils ne changent jamais, on les garde un an.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images et polices publiques : un mois, revalidation en arrière-plan.
+/*.webp
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/*.png
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/*.svg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# Le service worker doit toujours être revalidé pour se mettre à jour.
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Le document d'entrée reste court en cache : il référence des assets hachés.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate

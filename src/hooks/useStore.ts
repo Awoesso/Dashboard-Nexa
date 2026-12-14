@@ -3,7 +3,9 @@ import {
   loadStoreDashboard,
   saveStoreInformation,
   updateStoreStatus,
+  type StoreDashboardData,
 } from "@/services/storeService";
+import { createQueryCache, isFresh, registerCacheReset } from "@/lib/queryCache";
 import type {
   StoreFieldErrors,
   StoreFormValues,
@@ -20,38 +22,74 @@ const EMPTY_FORM: StoreFormValues = {
   timezone: "Africa/Lome",
 };
 
+/*
+ * Une seule lecture de la boutique par onglet, partagée par toutes les pages.
+ * `storeLoading` reste vrai au tout premier chargement ; ensuite la valeur en
+ * cache s'affiche immédiatement et le réseau ne sert qu'à rafraîchir.
+ */
+const STORE_CACHE_TTL_MS = 30_000;
+const storeCache = createQueryCache<StoreDashboardData>(() =>
+  loadStoreDashboard(),
+);
+
+registerCacheReset(() => storeCache.clear());
+
+const toForm = (store: StoreRecord): StoreFormValues => ({
+  name: store.name,
+  slug: store.slug,
+  country: store.country,
+  currency: store.currency,
+  language: store.language,
+  timezone: store.timezone,
+});
+
 export const useStore = () => {
-  const [store, setStore] = useState<StoreRecord | null>(null);
-  const [form, setForm] = useState<StoreFormValues>(EMPTY_FORM);
-  const [productCount, setProductCount] = useState(0);
-  const [publishedProducts, setPublishedProducts] = useState<StoreProductPreview[]>([]);
-  const [loading, setLoading] = useState(true);
+  /*
+   * La valeur en cache sert d'état initial : au retour sur une page, la
+   * boutique est déjà là au premier rendu, sans écran de chargement.
+   */
+  const initial = storeCache.get();
+
+  const [store, setStore] = useState<StoreRecord | null>(initial?.data.store ?? null);
+  const [form, setForm] = useState<StoreFormValues>(
+    initial?.data.store ? toForm(initial.data.store) : EMPTY_FORM,
+  );
+  const [productCount, setProductCount] = useState(initial?.data.productCount ?? 0);
+  const [publishedProducts, setPublishedProducts] = useState<StoreProductPreview[]>(
+    initial?.data.publishedProducts ?? [],
+  );
+  const [loading, setLoading] = useState(initial === null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<StoreFieldErrors>({});
+
   useEffect(() => {
     let active = true;
 
-    void loadStoreDashboard()
+    const applyDashboard = (result: StoreDashboardData) => {
+      setStore(result.store);
+      setProductCount(result.productCount);
+      setPublishedProducts(result.publishedProducts);
+      if (result.store) {
+        setForm(toForm(result.store));
+      }
+    };
+
+    if (isFresh(storeCache.get(), STORE_CACHE_TTL_MS)) {
+      return () => {
+        active = false;
+      };
+    }
+
+    void storeCache
+      .load()
       .then((result) => {
-        if (!active) return;
-        setStore(result.store);
-        setProductCount(result.productCount);
-        setPublishedProducts(result.publishedProducts);
-        if (result.store) {
-          setForm({
-            name: result.store.name,
-            slug: result.store.slug,
-            country: result.store.country,
-            currency: result.store.currency,
-            language: result.store.language,
-            timezone: result.store.timezone,
-          });
-        }
+        if (active) applyDashboard(result);
       })
       .catch((loadError: unknown) => {
-        if (active) {
+        /* Une erreur de rafraîchissement n'efface pas une donnée déjà affichée. */
+        if (active && !storeCache.get()) {
           setError(
             loadError instanceof Error
               ? loadError.message
@@ -66,6 +104,7 @@ export const useStore = () => {
     return () => {
       active = false;
     };
+    // Les setters sont stables : la lecture ne dépend d'aucune valeur de rendu.
   }, []);
 
   const updateForm = <Key extends keyof StoreFormValues>(
@@ -103,6 +142,8 @@ export const useStore = () => {
         slug: form.slug.trim(),
       });
       setStore(savedStore);
+      const cached = storeCache.get()?.data;
+      if (cached) storeCache.set({ ...cached, store: savedStore });
       setForm({
         name: savedStore.name,
         slug: savedStore.slug,
@@ -155,6 +196,8 @@ export const useStore = () => {
     try {
       const updated = await updateStoreStatus(store.id, published ? "active" : "inactive");
       setStore(updated);
+      const cached = storeCache.get()?.data;
+      if (cached) storeCache.set({ ...cached, store: updated });
       setMessage(published ? "Boutique activée." : "Boutique désactivée.");
       return true;
     } catch (statusError: unknown) {

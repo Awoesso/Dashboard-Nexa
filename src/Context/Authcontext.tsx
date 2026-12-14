@@ -10,6 +10,7 @@ import type { Session } from "@supabase/supabase-js";
 
 import { supabase } from "@/lib/supabase";
 import { rateLimit } from "@/lib/rateLimiting";
+import { resetCaches } from "@/lib/queryCache";
 
 interface AuthResponse {
   success: boolean;
@@ -360,6 +361,7 @@ export const AuthcontextProvider = ({
         throw error;
       }
 
+      resetCaches();
       setSession(null);
     } catch (error) {
       if (import.meta.env.DEV) {

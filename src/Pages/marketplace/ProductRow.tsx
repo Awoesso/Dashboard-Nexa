@@ -266,6 +266,7 @@ const ProductRow = ({
               src={product.image_url}
               alt={product.name}
               loading="lazy"
+              decoding="async"
               className="
                 h-full!
                 w-full!

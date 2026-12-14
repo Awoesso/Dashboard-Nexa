@@ -7,6 +7,9 @@ import {
   Wallet,
 } from "lucide-react";
 
+import PublicSectionHeading from "./PublicSectionHeading";
+import { reveal } from "./reveal";
+
 const reasons = [
   {
     icon: Store,
@@ -24,51 +27,67 @@ const reasons = [
     icon: Package,
     title: "Gérez vos produits",
     description:
-      "Organisez votre catalogue et gérez facilement les informations de vos produits.",
+      "Organisez votre catalogue : prix, stock, photos et description au même endroit.",
   },
   {
     icon: Smartphone,
     title: "Accessible sur tous les écrans",
     description:
-      "Offrez à vos clients une expérience adaptée aux téléphones, tablettes et ordinateurs.",
+      "Vos clients naviguent depuis un téléphone, une tablette ou un ordinateur, sans effort.",
   },
   {
     icon: ChartNoAxesCombined,
     title: "Suivez votre activité",
     description:
-      "Retrouvez les informations essentielles de votre boutique dans un tableau de bord centralisé.",
+      "Revenus du mois, produits qui se vendent, commandes en attente : l’essentiel en un écran.",
   },
   {
     icon: Wallet,
-    title: "Une offre accessible",
+    title: "Gardez une longueur d’avance",
     description:
-      "Choisissez une formule adaptée à vos besoins et faites évoluer votre activité à votre rythme.",
+      "Comparez votre mois en cours au précédent et repérez tout de suite ce qui ralentit vos ventes.",
   },
 ];
 
-export default function VendorShellReasons() {
+const PublicCadreService = () => {
   return (
-    <section id="fonctionnalites" className="grid grid-cols-1 gap-[var(--vs-space-2)] py-[var(--vs-space-1)]5 sm:grid-cols-2 lg:grid-cols-3">
-      {reasons.map(({ icon: Icon, title, description }) => (
-        <article
-          key={title}
-          className="flex flex-col gap-[var(--vs-space-5)] border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-6)] "
-        >
-          <div className="flex h-12 w-12 items-center justify-center ">
-            <Icon size={25} strokeWidth={1.8} />
-          </div>
+    <section
+      id="fonctionnalites"
+      aria-labelledby="public-features-title"
+      className="scroll-mt-20 py-[var(--vs-space-8)] sm:py-[var(--vs-space-12)]"
+    >
+      <PublicSectionHeading
+        id="public-features-title"
+        eyebrow="Fonctionnalités"
+        title="Tout ce qu’il faut pour vendre, rien de superflu"
+        description="Chaque écran a un objectif : vous faire gagner du temps et rendre vos chiffres compréhensibles."
+      />
 
-          <div className="flex flex-col gap-[var(--vs-space-2)]">
-            <h2 className="text-[length:var(--vs-font-size-17)] font-semibold text-[color:var(--vs-color-palette-black)]">
-              {title}
-            </h2>
+      <div className="mt-[var(--vs-space-8)] grid grid-cols-1 gap-[var(--vs-space-4)] sm:grid-cols-2 sm:gap-[var(--vs-space-5)] lg:grid-cols-3">
+        {reasons.map(({ icon: Icon, title, description }, index) => (
+          <article
+            key={title}
+            {...reveal((index % 3) + 1)}
+            className="public-card flex min-w-0 flex-col gap-[var(--vs-space-4)] border border-[color:var(--public-hairline)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:gap-[var(--vs-space-5)] sm:p-[var(--vs-space-6)]"
+          >
+            <div className="public-card-icon flex h-11 w-11 items-center justify-center text-[color:var(--public-ink)] sm:h-12 sm:w-12">
+              <Icon aria-hidden="true" size={24} strokeWidth={1.8} />
+            </div>
 
-            <p className="text-[length:var(--vs-font-size-15)] leading-6 text-[color:var(--vs-color-neutral-600)]">
-              {description}
-            </p>
-          </div>
-        </article>
-      ))}
+            <div className="flex flex-col gap-[var(--vs-space-2)]">
+              <h3 className="public-card-title text-[length:var(--vs-font-size-17)] font-semibold text-[color:var(--public-ink)]">
+                {title}
+              </h3>
+
+              <p className="text-[length:var(--vs-font-size-15)] leading-6 text-[color:var(--public-muted)]">
+                {description}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
-}
+};
+
+export default PublicCadreService;

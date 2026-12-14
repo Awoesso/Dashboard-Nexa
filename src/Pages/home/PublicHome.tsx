@@ -1,22 +1,40 @@
-import PublicCadreService from "./PublicCadreService";
+import { useRef } from "react";
+
+import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
+
 import PublicHeader from "./PublicHeader";
-import  PublicHero from "./PublicHero";
-import "./PublicHome.css";
+import PublicHero from "./PublicHero";
+import PublicHighlights from "./PublicHighlights";
+import PublicSteps from "./PublicSteps";
+import PublicCadreService from "./PublicCadreService";
+import PublicFinancePreview from "./PublicFinancePreview";
+import PublicPayments from "./PublicPayments";
+import PublicFaq from "./PublicFaq";
+import PublicCta from "./PublicCta";
 import PublicFooter from "./PublicFooter";
+import "./PublicHome.css";
 
 const PublicHome = () => {
-  return (
-    <main className="public-home px-[var(--vs-space-4)] sm:px-[var(--vs-space-6)] lg:px-[var(--vs-space-2)]4">
-      <div className="h-17">
-        <PublicHeader />
-      </div>
+  const revealRoot = useRef<HTMLDivElement>(null);
+  useRevealOnScroll(revealRoot);
 
-      <section className=" px-[var(--vs-space-6)] sm:px-[var(--vs-space-8)] ">
+  return (
+    <div ref={revealRoot} className="public-home min-h-screen">
+      <PublicHeader />
+
+      <main className="mx-auto w-full max-w-7xl px-[var(--vs-space-4)] pt-17 sm:px-[var(--vs-space-6)] lg:px-[var(--vs-space-12)]">
         <PublicHero />
+        <PublicHighlights />
+        <PublicSteps />
         <PublicCadreService />
-        <PublicFooter/>
-      </section>
-    </main>
+        <PublicFinancePreview />
+        <PublicPayments />
+        <PublicFaq />
+        <PublicCta />
+      </main>
+
+      <PublicFooter />
+    </div>
   );
 };
 

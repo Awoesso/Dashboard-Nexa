@@ -5,6 +5,10 @@ import {
   CircleCheck,
 } from "lucide-react";
 
+import { Link } from "react-router-dom";
+
+import { t } from "@/lib/locale.fr-TG";
+
 import type {
   DashboardActivity,
   DashboardActivityType,
@@ -54,23 +58,23 @@ const formatRelativeTime = (
   );
 
   if (diffMinutes < 1) {
-    return "À l’instant";
+    return t("activity.justNow");
   }
 
   if (diffMinutes < 60) {
-    return `Il y a ${diffMinutes} min`;
+    return t("activity.minutesAgo", { count: diffMinutes });
   }
 
   const diffHours = Math.floor(diffMinutes / 60);
 
   if (diffHours < 24) {
-    return `Il y a ${diffHours} h`;
+    return t("activity.hoursAgo", { count: diffHours });
   }
 
   const diffDays = Math.floor(diffHours / 24);
 
   if (diffDays < 7) {
-    return `Il y a ${diffDays} j`;
+    return t("activity.daysAgo", { count: diffDays });
   }
 
   return new Date(createdAt).toLocaleDateString(
@@ -123,9 +127,9 @@ const RecentActivities = ({
     ? filteredActivities
     : filteredActivities.slice(0, 4);
   const filters: { id: ActivityFilter; label: string }[] = [
-    { id: "today", label: "Aujourd’hui" },
-    { id: "yesterday", label: "Hier" },
-    { id: "week", label: "Cette semaine" },
+    { id: "today", label: t("activity.filterToday") },
+    { id: "yesterday", label: t("activity.filterYesterday") },
+    { id: "week", label: t("activity.filterWeek") },
   ];
 
   return (
@@ -136,7 +140,7 @@ const RecentActivities = ({
       <div className="flex min-w-0 items-center justify-between gap-[var(--vs-space-3)]">
 
         <h2 className="app-section-title min-w-0 truncate text-[color:var(--vs-color-text-primary)]">
-          Activité récente
+          {t("activity.title")}
         </h2>
 
         <button
@@ -145,7 +149,7 @@ const RecentActivities = ({
           onClick={() => setShowAll((current) => !current)}
           className="shrink-0 rounded-[var(--vs-radius-full)] border border-[color:var(--vs-color-border-default)] px-[var(--vs-space-2-5)] py-[var(--vs-space-1)] !text-xs font-medium text-[color:var(--vs-color-neutral-700)] transition-colors hover:bg-[color:var(--vs-color-state-hover-surface)]"
         >
-          {showAll ? "Afficher moins" : "Tout afficher"}
+          {showAll ? t("activity.showLess") : t("activity.showMore")}
         </button>
 
       </div>
@@ -180,8 +184,20 @@ const RecentActivities = ({
       <div className="mt-[var(--vs-space-3)] divide-y divide-[color:var(--vs-color-border-subtle)]">
 
         {filteredActivities.length === 0 ? (
-          <div className="py-[var(--vs-space-6)] text-center text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-text-muted)]">
-            Aucune activité pour cette période.
+          <div className="py-[var(--vs-space-5)] text-center">
+            <p className="text-[length:var(--vs-font-size-11)] leading-5 text-[color:var(--vs-color-text-secondary)]">
+              {activities.length === 0
+                ? t("activity.empty")
+                : t("activity.emptyPeriod")}
+            </p>
+            {activities.length === 0 && (
+              <Link
+                to="/dashboard/store"
+                className="mt-[var(--vs-space-2)] inline-flex text-[length:var(--vs-font-size-11)] font-semibold text-[color:var(--vs-color-primary-700)] underline-offset-4 hover:underline"
+              >
+                {t("activity.emptyAction")}
+              </Link>
+            )}
           </div>
         ) : (
           visibleActivities.map((activity) => {

@@ -8,6 +8,7 @@ import { ProtectedRoute, PublicRoute } from "./components/ProtectedRoute";
 import {
   ForgotPassword,
   DashboardPage,
+  LegalCenter,
   FinancePage,
   HelpPage,
   Leaderboard,
@@ -38,6 +39,16 @@ export const router = createBrowserRouter([
           <PublicHome />
         </Suspense>
       </PublicRoute>
+    ),
+  },
+
+  {
+    path: "/centre-juridique",
+    errorElement: <ErrorFallback />,
+    element: (
+      <Suspense fallback={<RouteLoading />}>
+        <LegalCenter />
+      </Suspense>
     ),
   },
 
@@ -202,7 +213,7 @@ export const router = createBrowserRouter([
         ),
       },
        {
-        path: "/dashboard/marketplace/:productId",
+        path: "marketplace/:productId",
         errorElement: <ErrorFallback />,
         element: (
           <Suspense fallback={<RouteLoading />}>
@@ -211,7 +222,7 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: "/dashboard/marketplace/:productId/edit",
+        path: "marketplace/:productId/edit",
         errorElement: <ErrorFallback />,
         element: (
           <Suspense fallback={<RouteLoading />}>

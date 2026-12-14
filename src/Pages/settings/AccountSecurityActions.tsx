@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { APP_NAME } from "@/lib/appConfig";
 import { useNavigate } from "react-router-dom";
 import { UserAuth } from "@/Context/Authcontext";
 import { supabase } from "@/lib/supabase";
@@ -74,7 +75,7 @@ const AccountSecurityActions = () => {
     showResult("");
     const { data, error: enrollError } = await supabase.auth.mfa.enroll({
       factorType: "totp",
-      friendlyName: "VendorShell Authenticator",
+      friendlyName: `${APP_NAME} Authenticator`,
     });
     setBusy(false);
     if (enrollError) {
@@ -106,7 +107,7 @@ const AccountSecurityActions = () => {
       showResult(verifyError.message, true);
       return;
     }
-    setFactors((current) => [...current, { id: factorId, friendly_name: "VendorShell Authenticator" }]);
+    setFactors((current) => [...current, { id: factorId, friendly_name: `${APP_NAME} Authenticator` }]);
     setFactorId("");
     setQrCode("");
     setSecret("");

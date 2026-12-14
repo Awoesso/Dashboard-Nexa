@@ -3,23 +3,26 @@ import { FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { DashboardTopProduct } from "@/services/dashboard.service";
 import { fetchProductImagePreview } from "@/services/productImageAccess";
+import { formatMoney } from "@/lib/display";
+import { t } from "@/lib/locale.fr-TG";
 
 type DocPerformanceProps = {
   products: DashboardTopProduct[];
 };
 
-const columns = [
-  "Produits",
-  "Prix",
-  "Ventes",
-  "Revenus",
-  "Statut",
-];
+const COLUMNS = [
+  "products.columnProduct",
+  "products.columnPrice",
+  "products.columnSales",
+  "products.columnRevenue",
+  "products.columnStatus",
+] as const;
 
-const formatCurrency = (value: number, currency: string) =>
-  `${value.toLocaleString("fr-FR")} ${currency}`;
+
 
 const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
+  /* Sans vente, le classement n'existe pas : on affiche le catalogue. */
+  const hasSales = products.some((product) => product.sales > 0);
   const imageIds = Array.from(new Set(
     products.flatMap((product) =>
       product.coverImageId ? [product.coverImageId] : [],
@@ -90,9 +93,17 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
             />
           </div>
 
-          <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]">
-            Produits les plus vendus
-          </h2>
+          <div className="flex min-w-0 flex-wrap items-center gap-x-[var(--vs-space-2)] gap-y-[var(--vs-space-1)]">
+            <h2 className="app-section-title text-[color:var(--vs-color-text-primary)]">
+              {hasSales ? t("products.titleWithSales") : t("products.title")}
+            </h2>
+
+            {!hasSales && products.length > 0 && (
+              <span className="rounded-[var(--vs-radius-full)] border border-[color:var(--vs-color-border-default)] px-[var(--vs-space-2)] py-0.5 text-[length:var(--vs-font-size-10)] font-medium text-[color:var(--vs-color-text-secondary)]">
+                {t("products.noSalesBadge")}
+              </span>
+            )}
+          </div>
 
         </div>
 
@@ -101,7 +112,7 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
           to="/dashboard/marketplace"
           className="rounded-[var(--vs-radius-full)] border border-[color:var(--vs-color-border-default)] px-[var(--vs-space-3)] py-[var(--vs-space-1-5)] text-xs font-semibold text-[color:var(--vs-color-text-primary)] transition hover:bg-[color:var(--vs-color-state-hover-surface)]"
         >
-          Tout afficher
+          {t("products.showAll")}
         </Link>
 
       </div>
@@ -114,12 +125,12 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
 
         <div className="grid grid-cols-[1.8fr_0.8fr_0.7fr_0.9fr_0.7fr] rounded-[var(--vs-radius-lg)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-subtle)] px-[var(--vs-space-3)] py-[var(--vs-space-2)]">
 
-          {columns.map((column) => (
+          {COLUMNS.map((column) => (
             <span
               key={column}
               className="text-[length:var(--vs-font-size-10)] font-semibold uppercase tracking-wide text-[color:var(--vs-color-text-primary)]"
             >
-              {column}
+              {t(column)}
             </span>
           ))}
 
@@ -131,7 +142,7 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
 
         {products.length === 0 && (
           <div className="py-[var(--vs-space-8)] text-center text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-text-muted)]">
-            Aucun produit n’a été trouvé.
+            {t("products.empty")}
           </div>
         )}
 
@@ -159,6 +170,8 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
                     <img
                       src={imageUrls.urls.get(product.coverImageId)}
                       alt={product.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   ) : (
@@ -181,7 +194,7 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
               {/* Price */}
 
               <span className="text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-neutral-700)]">
-                {formatCurrency(product.price, product.currency)}
+                {formatMoney(product.price, product.currency)}
               </span>
 
               {/* Downloads */}
@@ -193,7 +206,7 @@ const DOCPERFORMANCE = ({ products }: DocPerformanceProps) => {
               {/* Earnings */}
 
               <span className="text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-neutral-700)]">
-                {formatCurrency(product.earnings, product.currency)}
+                {formatMoney(product.earnings, product.currency)}
               </span>
 
               {/* Status */}

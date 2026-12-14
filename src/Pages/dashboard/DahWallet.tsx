@@ -12,21 +12,20 @@ import {
 } from "@/services/orders.service";
 import Button from "@/components/ui/Button";
 import { useStore } from "@/hooks/useStore";
+import { formatMoney } from "@/lib/display";
+import { t } from "@/lib/locale.fr-TG";
 
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                    */
 /* -------------------------------------------------------------------------- */
 
-const formatAmount = (amount: number, currency: string): string =>
-  `${new Intl.NumberFormat("fr-FR", {
-    maximumFractionDigits: 2,
-  }).format(amount)} ${currency}`;
+
 
 const formatRelativeTime = (
   date: string | null
 ): string => {
   if (!date) {
-    return "Aucune activité";
+    return "—";
   }
 
   const createdAt = new Date(date);
@@ -147,9 +146,9 @@ const DahWallet = () => {
   /* Données affichées                                                        */
   /* ------------------------------------------------------------------------ */
 
-  const lastActivity = wallet
+  const lastActivity = wallet?.lastActivity
     ? formatRelativeTime(wallet.lastActivity)
-    : "—";
+    : null;
   const walletLoading = storeLoading || Boolean(storeId && loading);
   const walletError = storeId ? error : storeError;
   const walletData = storeId
@@ -172,7 +171,7 @@ const DahWallet = () => {
           />
 
           <span className="truncate text-[length:var(--vs-font-size-14)]! font-semibold text-[color:var(--vs-color-text-primary)]">
-            Revenus encaissés
+            {t("wallet.title")}
           </span>
 
         </div>
@@ -196,7 +195,7 @@ const DahWallet = () => {
         <div className="text-center">
 
           <p className="app-section-description">
-            Total des paiements reçus
+            {t("wallet.totalLabel")}
           </p>
 
           {walletLoading ? (
@@ -205,7 +204,7 @@ const DahWallet = () => {
             </p>
           ) : walletError ? (
             <p className="app-body-copy mt-[var(--vs-space-1)] font-medium! text-[color:var(--vs-color-danger-600)]!">
-              Revenus indisponibles
+              {t("wallet.error")}
             </p>
           ) : walletData?.balances.length ? (
             <ul className="mt-[var(--vs-space-2)] space-y-[var(--vs-space-1)]">
@@ -214,13 +213,13 @@ const DahWallet = () => {
                   key={currency}
                   className="text-[length:var(--vs-font-size-20)] font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-22)]"
                 >
-                  {formatAmount(amount, currency)}
+                  {formatMoney(amount, currency)}
                 </li>
               ))}
             </ul>
           ) : (
             <p className="mt-[var(--vs-space-1)] text-[length:var(--vs-font-size-20)]! font-semibold tracking-tight text-[color:var(--vs-color-text-primary)] sm:text-[length:var(--vs-font-size-22)]!">
-              0 XOF
+              {formatMoney(0, store?.currency)}
             </p>
           )}
 
@@ -257,7 +256,7 @@ const DahWallet = () => {
             sm:text-[length:var(--vs-font-size-11)]!
           "
         >
-          Consulter les commandes
+          {t("wallet.ordersAction")}
           <ChevronRight size={16} />
         </Link>
         {error && storeId && (
@@ -268,39 +267,44 @@ const DahWallet = () => {
             disabled={loading}
             className="mt-[var(--vs-space-3)]! w-full!"
           >
-            {loading ? "Actualisation en cours…" : "Réessayer"}
+            {loading ? t("wallet.refreshing") : t("wallet.retry")}
           </Button>
         )}
 
       </div>
 
-      {/* ================= DETAILS ================= */}
+      {/* ================= DÉTAILS ================= */}
 
-      <div className="mt-[var(--vs-space-4)] divide-y divide-[color:var(--vs-color-border-subtle)] border-t border-[color:var(--vs-color-border-subtle)]">
+      <div className="mt-[var(--vs-space-4)] border-t border-[color:var(--vs-color-border-subtle)] pt-[var(--vs-space-3)]">
 
-        {/* Activity */}
+        {loading ? (
+          <p className="text-[length:var(--vs-font-size-11)] text-[color:var(--vs-color-text-muted)]">
+            {t("wallet.pending")}
+          </p>
+        ) : lastActivity ? (
+          <div className="flex items-center justify-between gap-[var(--vs-space-4)]">
 
-        <div className="flex items-center justify-between gap-[var(--vs-space-4)] py-[var(--vs-space-3)]">
+            <div className="flex min-w-0 items-center gap-[var(--vs-space-2)]">
+              <Clock
+                size={12}
+                strokeWidth={1.8}
+                className="shrink-0 text-[color:var(--vs-color-neutral-600)]"
+              />
+              <span className="truncate text-[length:var(--vs-font-size-12)]! font-medium text-[color:var(--vs-color-text-secondary)]">
+                {t("wallet.lastPayment")}
+              </span>
+            </div>
 
-          <div className="flex min-w-0 items-center gap-[var(--vs-space-2)]">
-
-            <Clock
-              size={12}
-              strokeWidth={1.8}
-              className="shrink-0 text-[color:var(--vs-color-neutral-600)]"
-            />
-
-            <span className="truncate text-[length:var(--vs-font-size-12)]! font-medium text-[color:var(--vs-color-text-secondary)]">
-              Dernière activité
+            <span className="shrink-0 text-[length:var(--vs-font-size-11)]! font-semibold text-[color:var(--vs-color-neutral-700)]">
+              {lastActivity}
             </span>
 
           </div>
-
-          <span className="shrink-0 text-[length:var(--vs-font-size-10)]! font-semibold text-[color:var(--vs-color-neutral-700)]">
-            {loading ? "—" : lastActivity}
-          </span>
-
-        </div>
+        ) : (
+          <p className="text-[length:var(--vs-font-size-11)] leading-5 text-[color:var(--vs-color-text-secondary)]">
+            {t("wallet.emptyHint")}
+          </p>
+        )}
 
       </div>
 

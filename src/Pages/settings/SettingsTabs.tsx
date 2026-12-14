@@ -29,6 +29,19 @@ const tabs = [
   },
 ];
 
+/**
+ * Survoler un onglet télécharge son contenu : le passage d'un onglet à
+ * l'autre devient immédiat, sans attendre la fin du clic.
+ */
+const prefetchTab = (tab: SettingsTab) => {
+  if (tab === "notifications") {
+    void import("./NotificationSettings").catch(() => {});
+  }
+  if (tab === "security") {
+    void import("./SecuritySettings").catch(() => {});
+  }
+};
+
 const SettingsTabs = ({
   activeTab,
   onChange,
@@ -48,6 +61,8 @@ const SettingsTabs = ({
               key={tab.id}
               type="button"
               onClick={() => onChange(tab.id)}
+              onMouseEnter={() => prefetchTab(tab.id)}
+              onFocus={() => prefetchTab(tab.id)}
               className={`
                 relative!
                 inline-flex!

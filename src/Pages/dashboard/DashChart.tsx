@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Bar,
   BarChart,
@@ -9,7 +10,10 @@ import {
   YAxis,
 } from "recharts";
 import { getDashboardAnalytics } from "@/services/dashboard.service";
+import { ChartNoAxesColumn } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { formatMoney } from "@/lib/display";
+import { t } from "@/lib/locale.fr-TG";
 import { formControlClassName } from "@/components/ui/formControlStyles";
 
 import type {
@@ -74,11 +78,11 @@ const CustomTooltip = ({
 
         <div className="flex items-center justify-between gap-[var(--vs-space-4)]">
           <span className="text-[length:var(--vs-font-size-9)]! font-normal text-[color:var(--vs-color-text-secondary)]">
-            Revenus
+            {t("chart.legendRevenue")}
           </span>
 
           <span className="font-mono text-[length:var(--vs-font-size-9)]! font-medium text-[color:var(--vs-color-text-primary)]">
-            {data.earnings.toLocaleString("fr-FR")} {currency}
+            {formatMoney(data.earnings, currency)}
           </span>
         </div>
 
@@ -86,7 +90,7 @@ const CustomTooltip = ({
 
         <div className="flex items-center justify-between gap-[var(--vs-space-4)]">
           <span className="text-[length:var(--vs-font-size-9)]! font-normal text-[color:var(--vs-color-text-secondary)]">
-            Commandes
+            {t("chart.legendOrders")}
           </span>
 
           <span className="font-mono text-[length:var(--vs-font-size-9)]! font-medium text-[color:var(--vs-color-text-primary)]">
@@ -137,6 +141,7 @@ const DashChart = ({
     chartState.period !== period &&
     chartState.error === null;
   const chartData = storeId ? chartState.data?.points ?? [] : [];
+  const chartIsEmpty = chartData.length === 0 && !chartState.error;
 
   useEffect(() => {
     if (!storeId) {
@@ -166,7 +171,7 @@ const DashChart = ({
           error:
             loadError instanceof Error
               ? loadError.message
-              : "Impossible de charger le graphique.",
+              : t("chart.error"),
         }));
       });
 
@@ -176,8 +181,8 @@ const DashChart = ({
   }, [period, refreshKey, retryVersion, storeCreatedAt, storeId]);
 
   const chartCurrency = storeId
-    ? chartState.data?.currency ?? analytics?.currency ?? "XOF"
-    : "XOF";
+    ? chartState.data?.currency ?? analytics?.currency ?? null
+    : null;
 
   return (
     <section
@@ -212,11 +217,11 @@ const DashChart = ({
         <div className="min-w-0">
 
           <h2 className="app-section-title truncate text-[color:var(--vs-color-text-primary)]">
-            Analytics & Performances
+            {t("chart.title")}
           </h2>
 
           <p className="app-section-description mt-0.5 text-[color:var(--vs-color-text-secondary)]">
-            Understand your earnings and orders
+            {t("chart.description")}
           </p>
 
         </div>
@@ -228,9 +233,9 @@ const DashChart = ({
             w-fit shrink-0
           "
         >
-          <span className="sr-only">Période du graphique</span>
+          <span className="sr-only">{t("chart.periodLabel")}</span>
           <select
-            aria-label="Période du graphique"
+            aria-label={t("chart.periodLabel")}
             value={period}
             onChange={(event) => {
               setChartState((current) => ({ ...current, error: null }));
@@ -257,7 +262,7 @@ const DashChart = ({
           <span className="h-2 w-2 shrink-0 rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-palette-blue-600)]" />
 
           <span className="text-[length:var(--vs-font-size-10)]! font-medium text-[color:var(--vs-color-neutral-600)]">
-            Revenus
+            {t("chart.legendRevenue")}
           </span>
 
         </div>
@@ -267,14 +272,10 @@ const DashChart = ({
       {/* ================= CHART ================= */}
 
       <div
-        className="
-          mt-[var(--vs-space-3)]
-          h-[210px]
-          w-full
-          min-w-0
-          sm:mt-[var(--vs-space-4)]
-          sm:h-[240px]
-        "
+        className={[
+          "mt-[var(--vs-space-3)] w-full min-w-0 sm:mt-[var(--vs-space-4)]",
+          chartIsEmpty ? "h-[190px]" : "h-[210px] sm:h-[240px]",
+        ].join(" ")}
       >
 
         {chartState.error ? (
@@ -287,14 +288,26 @@ const DashChart = ({
               type="button"
               onClick={() => setRetryVersion((version) => version + 1)}
             >
-              Réessayer
+              {t("dashboard.retry")}
             </Button>
           </div>
-        ) : chartData.length === 0 && !chartLoading ? (
-          <div className="flex h-full items-center justify-center">
-            <p className="app-section-description">
-              Aucune donnée disponible
+        ) : chartIsEmpty && !chartLoading ? (
+          <div className="flex h-full flex-col items-center justify-center gap-[var(--vs-space-2)] border border-dashed border-[color:var(--vs-color-border-default)] px-[var(--vs-space-4)] text-center">
+            <ChartNoAxesColumn
+              aria-hidden="true"
+              size={22}
+              strokeWidth={1.6}
+              className="text-[color:var(--vs-color-text-muted)]"
+            />
+            <p className="app-section-description max-w-xs">
+              {t("chart.emptyTitle")}
             </p>
+            <Link
+              to="/dashboard/store"
+              className="text-[length:var(--vs-font-size-11)] font-semibold text-[color:var(--vs-color-primary-700)] underline-offset-4 hover:underline"
+            >
+              {t("chart.emptyAction")}
+            </Link>
           </div>
         ) : (
           <ResponsiveContainer
@@ -410,7 +423,7 @@ const DashChart = ({
         )}
         {chartLoading && (
           <p role="status" className="app-caption mt-[var(--vs-space-1)] text-center">
-            Mise à jour du graphique…
+            {t("chart.loading")}
           </p>
         )}
 

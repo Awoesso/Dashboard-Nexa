@@ -210,6 +210,37 @@ test("ProductImages renders the fallback and inline access error for an empty pr
   assert.doesNotMatch(markup, /<img[^>]+src=""/);
 });
 
+test("La section des images affiche les libellés français et l’erreur de limite", () => {
+  const emptyMarkup = renderToStaticMarkup(
+    createElement(ProductImages, {
+      images: [],
+      fileInputRef: { current: null },
+      validationTargetRef: () => {},
+      errors: {
+        images: "Limite atteinte : 4 images maximum par produit.",
+      },
+      onChange: () => {},
+      onError: () => {},
+    }),
+  );
+  const existingImageMarkup = renderToStaticMarkup(
+    createElement(ProductImages, {
+      images: [{ id: "image-uuid", preview: "" }],
+      fileInputRef: { current: null },
+      validationTargetRef: () => {},
+      errors: {},
+      onChange: () => {},
+      onError: () => {},
+    }),
+  );
+
+  assert.match(emptyMarkup, /Images du produit/);
+  assert.match(emptyMarkup, /Choisir des fichiers/);
+  assert.match(emptyMarkup, /Limite atteinte : 4 images maximum par produit/);
+  assert.match(existingImageMarkup, /aria-label="Supprimer l’image 1"/);
+  assert.doesNotMatch(emptyMarkup, /Product images|Choose files/);
+});
+
 test("ProductReviewModal uses the fallback instead of the missing dashboard image", () => {
   const markup = renderToStaticMarkup(
     createElement(ProductReviewModal, {

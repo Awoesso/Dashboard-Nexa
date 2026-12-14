@@ -1,6 +1,7 @@
 import { Bell, CheckCheck, Clock3, RefreshCw, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useNotifications } from "@/hooks/useNotifications";
+import { orderDetailsPath } from "@/lib/notificationLinks";
 import { getNotificationOrderId } from "@/services/notifications.service";
 import Button from "@/components/ui/Button";
 
@@ -32,7 +33,7 @@ const NotificationsPage = () => {
     void markAsRead(id);
     const orderId = getNotificationOrderId(metadata);
     if (orderId) {
-      navigate(`/dashboard/orders/${orderId}`);
+      navigate(orderDetailsPath(orderId));
     }
   };
 

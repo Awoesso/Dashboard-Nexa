@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { APP_NAME } from "@/lib/appConfig";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -59,7 +60,7 @@ export const StoreEditorPage = ({ slug }: StoreEditorPageProps) => {
               className="app-button-text inline-flex h-9 items-center gap-[var(--vs-space-2)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] px-[var(--vs-space-3)] text-[color:var(--vs-color-neutral-800)]! hover:bg-[color:var(--vs-color-surface-subtle)]"
             >
               <ArrowLeft size={14} />
-              VendorShell
+              {APP_NAME}
             </Link>
             <div className="min-w-0">
               <p className="app-subsection-title truncate">{store.name}</p>

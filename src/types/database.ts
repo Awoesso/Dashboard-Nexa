@@ -141,14 +141,14 @@ isOneToOne: false
                   ]
                 },"products": {
                   Row: {
-                    "brand": string | null,"category": string | null,"compare_price": number | null,"cover_image_url": string | null,"created_at": string,"currency": string,"description": string | null,"height": number | null,"id": string,"length": number | null,"name": string,"options": NonNullable<Json>,"price": number,"product_type": string,"sales_count": number,"sku": string | null,"slug": string,"status": string,"stock_quantity": number,"store_id": string | null,"track_inventory": boolean,"updated_at": string,"view_count": number,"weight": number | null,"width": number | null
+                    "brand": string | null,"category": string | null,"compare_price": number | null,"cost_price": number | null,"cover_image_url": string | null,"created_at": string,"currency": string,"description": string | null,"height": number | null,"id": string,"length": number | null,"name": string,"options": NonNullable<Json>,"price": number,"product_type": string,"sales_count": number,"sku": string | null,"slug": string,"status": string,"stock_quantity": number,"store_id": string | null,"track_inventory": boolean,"updated_at": string,"view_count": number,"weight": number | null,"width": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "brand"?: string | null,"category"?: string | null,"compare_price"?: number | null,"cover_image_url"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string | null,"height"?: number | null,"id"?: string,"length"?: number | null,"name": string,"options"?: NonNullable<Json>,"price"?: number,"product_type"?: string,"sales_count"?: number,"sku"?: string | null,"slug": string,"status"?: string,"stock_quantity"?: number,"store_id"?: string | null,"track_inventory"?: boolean,"updated_at"?: string,"view_count"?: number,"weight"?: number | null,"width"?: number | null
+                    "brand"?: string | null,"category"?: string | null,"compare_price"?: number | null,"cost_price"?: number | null,"cover_image_url"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string | null,"height"?: number | null,"id"?: string,"length"?: number | null,"name": string,"options"?: NonNullable<Json>,"price"?: number,"product_type"?: string,"sales_count"?: number,"sku"?: string | null,"slug": string,"status"?: string,"stock_quantity"?: number,"store_id"?: string | null,"track_inventory"?: boolean,"updated_at"?: string,"view_count"?: number,"weight"?: number | null,"width"?: number | null
                   }
                   Update: {
-                    "brand"?: string | null,"category"?: string | null,"compare_price"?: number | null,"cover_image_url"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string | null,"height"?: number | null,"id"?: string,"length"?: number | null,"name"?: string,"options"?: NonNullable<Json>,"price"?: number,"product_type"?: string,"sales_count"?: number,"sku"?: string | null,"slug"?: string,"status"?: string,"stock_quantity"?: number,"store_id"?: string | null,"track_inventory"?: boolean,"updated_at"?: string,"view_count"?: number,"weight"?: number | null,"width"?: number | null
+                    "brand"?: string | null,"category"?: string | null,"compare_price"?: number | null,"cost_price"?: number | null,"cover_image_url"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string | null,"height"?: number | null,"id"?: string,"length"?: number | null,"name"?: string,"options"?: NonNullable<Json>,"price"?: number,"product_type"?: string,"sales_count"?: number,"sku"?: string | null,"slug"?: string,"status"?: string,"stock_quantity"?: number,"store_id"?: string | null,"track_inventory"?: boolean,"updated_at"?: string,"view_count"?: number,"weight"?: number | null,"width"?: number | null
                   }
                   Relationships: [
                     {
@@ -383,7 +383,16 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "create_multivendor_order":
-{ Args: { "p_city"?: string,"p_customer_name": string,"p_customer_phone": string,"p_items": Json,"p_notes"?: string,"p_shipping_address": string }; Returns: string
+{ Args: { "p_city"?: string,"p_customer_name": string,"p_customer_phone": string,"p_idempotency_key"?: string,"p_items": Json,"p_notes"?: string,"p_shipping_address": string }; Returns: string
+                           },
+"finance_overview":
+{ Args: { "p_days"?: number,"p_store_id": string }; Returns: Json
+                           },
+"record_product_view":
+{ Args: { "p_product_id": string }; Returns: undefined
+                           },
+"set_product_cost_price":
+{ Args: { "p_cost_price": number | null,"p_product_id": string }; Returns: number
                            },
 "has_store_feature":
 { Args: { "p_feature": string,"p_store_id": string }; Returns: boolean

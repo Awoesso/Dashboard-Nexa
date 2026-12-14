@@ -14,6 +14,14 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
+            // clsx/tailwind-merge/cva étaient absorbés par le chunk charts,
+            // ce qui forçait le téléchargement de tout recharts dès l'entrée.
+            // Priorité haute : ils restent dans un petit chunk d'UI partagé.
+            {
+              name: "ui-vendor",
+              test: /node_modules[\\/](clsx|tailwind-merge|class-variance-authority|cn|@base-ui[\\/](react|utils))[\\/]/,
+              priority: 40,
+            },
             {
               name: "react-vendor",
               test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/,
@@ -41,5 +49,10 @@ export default defineConfig({
   },
   resolve: {
     tsconfigPaths: true,
+  },
+  server: {
+    allowedHosts: process.env.FREECODE_PREVIEW_HOST
+      ? [process.env.FREECODE_PREVIEW_HOST]
+      : [],
   },
 })

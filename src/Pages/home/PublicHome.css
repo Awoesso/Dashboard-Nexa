@@ -1,11 +1,306 @@
-
 .public-home {
+  /* Palette alignée sur le dashboard : bleu-nuit + gris ardoise + bleu primaire. */
+  --public-ink: #0f172a; /* neutral-900 du dashboard */
+  --public-ink-hover: #1e293b; /* neutral-800 */
+  --public-muted: #475569; /* neutral-600 */
+  --public-hairline: #e2e8f0; /* border-default */
+  --public-soft: #f1f5f9; /* neutral-100 */
+  --public-accent: #2563eb; /* primary-600 */
+  --public-accent-strong: #1d4ed8; /* primary-700 */
+  --public-accent-soft: #eff6ff; /* primary-50 */
+
   font-family: var(--vs-font-family-sans);
   background-color: var(--vs-color-neutral-0);
-  color: var(--vs-color-text-brand);
-  min-height: 100vh;
-  padding: 0 ;
+  color: var(--public-ink);
+  min-height: 100svh;
+  /* Un menu mobile ouvert ou une maquette large ne doit jamais créer de scroll latéral. */
+  overflow-x: clip;
 }
+
+/* Les ancres du menu doivent atterrir sous l'en-tête fixe. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.public-home img {
+  max-width: 100%;
+  height: auto;
+}
+
+.public-home {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.public-home main > section:not([aria-label="Ce que VendorShell vous apporte"]) {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.public-home main > section[aria-label="Ce que VendorShell vous apporte"] {
+  padding-block: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+/* Cible clavier visible, sans casser le rythme visuel de la page. */
+.public-home :where(a, button, summary):focus-visible {
+  outline: 2px solid var(--public-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Très petits écrans : le titre du hero garde trois lignes lisibles. */
+@media (max-width: 380px) {
+  .public-hero-title {
+    font-size: var(--vs-font-size-30);
+  }
+}
+
+/* `summary` garde son marqueur natif sur Safari sans cette règle. */
+.public-home summary::-webkit-details-marker {
+  display: none;
+}
+
+/* =====================================================
+   APPARITION AU SCROLL
+   ===================================================== */
+
+.public-home [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-order, 0) * 65ms);
+}
+
+.public-home [data-reveal="scale"] {
+  transform: scale(0.965);
+}
+
+.public-home [data-reveal="left"] {
+  transform: translate3d(-14px, 0, 0);
+}
+
+.public-home [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* =====================================================
+   EN-TÊTE
+   ===================================================== */
+
+.public-header {
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.public-header.is-scrolled {
+  background-color: var(--vs-color-neutral-0);
+  box-shadow: 0 10px 30px -28px rgba(15, 23, 42, 0.5);
+}
+
+.public-nav-link {
+  position: relative;
+}
+
+.public-nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.3rem;
+  height: 1px;
+  background-color: var(--public-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.public-nav-link:hover::after,
+.public-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Soulignement qui balaie de gauche à droite. */
+.public-link-sweep {
+  position: relative;
+  text-decoration: none;
+}
+
+.public-link-sweep::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: var(--public-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.public-link-sweep:hover::after,
+.public-link-sweep:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.public-link-arrow {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.public-link-sweep:hover .public-link-arrow {
+  transform: translateX(3px);
+}
+
+/* =====================================================
+   CARTES
+   ===================================================== */
+
+.public-card {
+  transition:
+    border-color 240ms ease,
+    background-color 240ms ease,
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.public-card-icon {
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .public-card:hover {
+    border-color: var(--public-accent);
+    background-color: var(--public-accent-soft);
+    transform: translateY(-2px);
+  }
+
+  .public-card:hover .public-card-icon {
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  .public-card:hover .public-card-title {
+    text-decoration-color: currentColor;
+  }
+}
+
+.public-card-title {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 240ms ease;
+}
+
+/* =====================================================
+   ÉTAPES
+   ===================================================== */
+
+.public-step {
+  position: relative;
+}
+
+.public-step::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 1px;
+  background-color: var(--public-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-order, 0) * 65ms + 120ms);
+}
+
+.public-step.is-visible::before {
+  transform: scaleX(1);
+}
+
+.public-step-number {
+  transition: color 240ms ease, transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .public-step:hover .public-step-number {
+    color: var(--public-accent);
+    transform: translateX(2px);
+  }
+}
+
+/* =====================================================
+   MAQUETTE DU TABLEAU DE BORD
+   ===================================================== */
+
+.public-mock-bar {
+  transform: scaleY(0.08);
+  transform-origin: bottom;
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--bar, 0) * 42ms + 180ms);
+}
+
+[data-reveal].is-visible .public-mock-bar {
+  transform: scaleY(1);
+}
+
+.public-mock-spark {
+  opacity: 0;
+  transition: opacity 500ms ease;
+  transition-delay: calc(var(--bar, 0) * 40ms + 220ms);
+}
+
+[data-reveal].is-visible .public-mock-spark {
+  opacity: 1;
+}
+
+/* =====================================================
+   FAQ
+   ===================================================== */
+
+@keyframes public-faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.public-faq-item[open] .public-faq-answer {
+  animation: public-faq-in 260ms ease-out both;
+}
+
+.public-faq-item summary {
+  transition: color 200ms ease;
+}
+
+.public-faq-item summary:hover {
+  color: var(--public-accent-strong);
+}
+
+.public-faq-item[open] summary {
+  color: var(--public-ink);
+}
+
+.public-faq-item[open] .public-faq-icon {
+  color: var(--public-accent);
+}
+
+.public-faq-item .public-faq-icon {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease;
+}
+
+.public-faq-item[open] .public-faq-icon {
+  transform: rotate(45deg);
+}
+
+/* =====================================================
+   MENU MOBILE
+   ===================================================== */
 
 @keyframes public-menu-enter {
   from {
@@ -19,7 +314,51 @@
 }
 
 .public-menu-enter {
-  animation: public-menu-enter 180ms ease-out;
+  animation: public-menu-enter 200ms ease-out;
+}
+
+@keyframes public-menu-row {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.public-menu-row {
+  animation: public-menu-row 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--row, 0) * 55ms + 80ms);
+}
+
+.public-menu-link {
+  transition: color 200ms ease, padding-left 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.public-menu-link:hover {
+  padding-left: 6px;
+  color: var(--public-accent);
+}
+
+/* =====================================================
+   BOUTONS
+   ===================================================== */
+
+.public-home .public-cta,
+.public-home #public-cta-title,
+.public-home #public-cta-title + p,
+.public-menu-enter a[href="/signup"] {
+  color: #fff;
+}
+
+.public-home .public-cta {
+  background-color: var(--public-ink);
+}
+
+.public-menu-enter a[href="/signup"] {
+  background-color: #0f172a;
 }
 
 .public-cta-label-hover {
@@ -43,11 +382,41 @@
   transform: scale(0.97);
 }
 
+/* =====================================================
+   MOUVEMENT RÉDUIT
+   ===================================================== */
+
 @media (prefers-reduced-motion: reduce) {
+  .public-home [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .public-menu-enter,
+  .public-menu-row,
   .public-cta-label,
-  .public-cta-label-hover {
+  .public-cta-label-hover,
+  .public-mock-bar,
+  .public-mock-spark,
+  .public-step::before {
     animation: none;
     transition: none;
+  }
+
+  .public-mock-bar {
+    transform: scaleY(1);
+  }
+
+  .public-mock-spark {
+    opacity: 1;
+  }
+
+  .public-faq-item[open] .public-faq-answer {
+    animation: none;
+  }
+
+  .public-step::before {
+    transform: scaleX(1);
   }
 }

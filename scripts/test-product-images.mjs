@@ -135,7 +135,7 @@ after(async () => {
   await vite.close();
 });
 
-test("UI selection accepts four, rejects a fifth, and preserves cover order", () => {
+test("La sélection accepte quatre images, refuse la cinquième et préserve l’ordre de couverture", () => {
   const firstFour = Array.from({ length: 4 }, (_, index) =>
     makeFile(`image-${index + 1}.jpg`, "image/jpeg", 10),
   );
@@ -149,11 +149,17 @@ test("UI selection accepts four, rejects a fifth, and preserves cover order", ()
     makeFile("image-5.jpg", "image/jpeg", 10),
   ]);
   assert.equal(overLimit.acceptedFiles.length, 4);
-  assert.match(overLimit.error, /4 images maximum/);
+  assert.equal(
+    overLimit.error,
+    "Limite atteinte : 4 images maximum par produit.",
+  );
 
   const atLimit = images.selectProductImageFiles(4, [firstFour[0]]);
   assert.equal(atLimit.acceptedFiles.length, 0);
-  assert.match(atLimit.error, /4 images maximum/);
+  assert.equal(
+    atLimit.error,
+    "Limite atteinte : 4 images maximum par produit.",
+  );
 });
 
 test("service accepts four images and rejects a fifth before product creation", async () => {

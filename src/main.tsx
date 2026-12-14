@@ -9,7 +9,9 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { ProfileProvider } from "./Context/ProfileContext";
 
 import { registerServiceWorker } from "./lib/registerServiceWorker";
+import { installDocumentMeta } from "./lib/seo";
 
+installDocumentMeta();
 void registerServiceWorker();
 
 ReactDOM.createRoot(

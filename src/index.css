@@ -1436,3 +1436,19 @@ b {
     @apply font-sans;
   }
 }
+
+/* =========================================================
+   PANNEAU DE CONTENU DU DASHBOARD
+   ========================================================= */
+
+/* Le panneau commence sous le navbar (4rem) : les pages se calent sur sa
+   hauteur, pas sur celle de la fenêtre, sinon elles dépassent de 4rem.
+   Règle hors couche pour primer sur l'utilitaire `min-h-screen` des pages. */
+.dashboard-content > * {
+  min-height: 100%;
+}
+
+/* Le coin arrondi du panneau ne doit pas être masqué par le fond de la page. */
+.dashboard-content {
+  scrollbar-gutter: stable;
+}

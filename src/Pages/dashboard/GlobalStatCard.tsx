@@ -1,5 +1,6 @@
 import StatCard from "./StatCard";
 import type { DashboardStats } from "@/services/dashboard.service";
+import { t } from "@/lib/locale.fr-TG";
 
 type GlobalStatCardProps = {
   stats: DashboardStats | null;
@@ -14,34 +15,38 @@ const GlobalStatCard = ({ stats, period }: GlobalStatCardProps) => {
   const metrics = [
     {
       id: "earnings",
-      label: "Revenus totaux",
+      label: t("stats.earnings"),
       value: stats.totalEarnings,
       change: stats.earningsChange,
       currency: stats.currency,
       period,
+      emptyHint: t("stats.earningsEmpty"),
     },
     {
       id: "orders",
-      label: "Commandes totales",
+      label: t("stats.orders"),
       value: stats.totalOrders,
       change: stats.ordersChange,
       currency: "",
       period,
+      emptyHint: t("stats.ordersEmpty"),
     },
     {
       id: "products",
-      label: "Produits",
+      label: t("stats.products"),
       value: stats.products,
       change: stats.productsChange,
       currency: "",
       period,
+      emptyHint: t("stats.productsEmpty"),
     },
     {
       id: "sales",
-      label: "Ventes totales",
+      label: t("stats.sales"),
       value: stats.totalSales,
       change: stats.salesChange,
       period,
+      emptyHint: t("stats.salesEmpty"),
     },
   ];
 
@@ -65,6 +70,7 @@ const GlobalStatCard = ({ stats, period }: GlobalStatCardProps) => {
           change={metric.change}
           currency={metric.currency || undefined}
           period={metric.period}
+          emptyHint={metric.emptyHint}
         />
       ))}
     </div>

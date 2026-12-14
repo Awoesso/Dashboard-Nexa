@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { APP_NAME } from "@/lib/appConfig";
 import { Eye, EyeOff, MailCheck } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { UserAuth } from "@/Context/Authcontext";
@@ -263,8 +264,8 @@ const SignUp = () => {
           {/* ================= LOGO ================= */}
 
           <div className="mb-[var(--vs-space-6)] flex justify-center sm:mb-7">
-            <Link to="/" aria-label="VendorShell - accueil">
-              <img src="/favicon.png" alt="VendorShell" width={48} height={48} className="h-12 w-12 object-contain" />
+            <Link to="/" aria-label={`${APP_NAME} - accueil`}>
+              <img src="/favicon.png" alt={APP_NAME} width={48} height={48} className="h-12 w-12 object-contain" />
             </Link>
           </div>
 
@@ -399,8 +400,8 @@ const SignUp = () => {
         {/* ================= LOGO ================= */}
 
         <div className="mb-[var(--vs-space-6)] flex justify-center sm:mb-7">
-          <Link to="/" aria-label="VendorShell - accueil">
-            <img src="/favicon.png" alt="VendorShell" width={48} height={48} className="h-12 w-12 object-contain" />
+          <Link to="/" aria-label={`${APP_NAME} - accueil`}>
+            <img src="/favicon.png" alt={APP_NAME} width={48} height={48} className="h-12 w-12 object-contain" />
           </Link>
         </div>
 
@@ -431,6 +432,12 @@ const SignUp = () => {
 
           <div className="mb-[var(--vs-space-5)]">
             <Button variant="secondary" type="button" onClick={() => void handleGoogleOAuth()} disabled={loading} className="w-full!">
+             <img
+               src="/JUST_IN__Google-removebg-preview.png"
+               alt=""
+               aria-hidden="true"
+               className="h-5 w-5 object-contain"
+             />
               {loading ? "Connexion à Google…" : "Continuer avec Google"}
             </Button>
           </div>

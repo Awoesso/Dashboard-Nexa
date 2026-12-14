@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import type { Json } from "@/types/database";
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
@@ -399,4 +400,106 @@ export async function getWalletSummary(
     })),
     lastActivity,
   };
+}
+/* -------------------------------------------------------------------------- */
+/* Checkout public (RPC idempotente)                                          */
+/* -------------------------------------------------------------------------- */
+
+export interface CheckoutItemInput {
+  product_id: string;
+  quantity: number;
+  selected_variant?: string | null;
+}
+
+export interface CreateMultivendorOrderInput {
+  customerName: string;
+  customerPhone: string;
+  shippingAddress: string;
+  items: CheckoutItemInput[];
+  city?: string;
+  notes?: string | null;
+  /**
+   * Clé d'idempotence à réutiliser pour toutes les tentatives du même panier
+   * (double clic, retry réseau). Générée automatiquement si absente.
+   */
+  idempotencyKey?: string;
+}
+
+export interface CreatedOrder {
+  orderId: string;
+  /** À conserver tant que la commande n'a pas été confirmée auprès du client. */
+  idempotencyKey: string;
+}
+
+const UUID_V4_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/** Génère une clé d'idempotence UUID v4 (avec repli sans `crypto.randomUUID`). */
+export const createIdempotencyKey = (): string => {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return [
+    hex.slice(0, 8),
+    hex.slice(8, 12),
+    hex.slice(12, 16),
+    hex.slice(16, 20),
+    hex.slice(20),
+  ].join("-");
+};
+
+const CHECKOUT_RATE_LIMIT_CODE = "53400";
+
+/**
+ * Crée une commande multi-vendeurs.
+ *
+ * La RPC est idempotente : réutiliser la même `idempotencyKey` renvoie la
+ * commande existante au lieu d'en créer une seconde. Le serveur limite aussi
+ * à 5 créations par minute et par IP.
+ */
+export async function createMultivendorOrder(
+  input: CreateMultivendorOrderInput
+): Promise<CreatedOrder> {
+  if (input.items.length === 0) {
+    throw new Error("Le panier est vide.");
+  }
+
+  const idempotencyKey =
+    input.idempotencyKey && UUID_V4_PATTERN.test(input.idempotencyKey)
+      ? input.idempotencyKey
+      : createIdempotencyKey();
+
+  const { data, error } = await supabase.rpc("create_multivendor_order", {
+    p_customer_name: input.customerName.trim(),
+    p_customer_phone: input.customerPhone.trim(),
+    p_shipping_address: input.shippingAddress.trim(),
+    p_items: input.items as unknown as Json,
+    p_city: input.city?.trim() || undefined,
+    p_notes: input.notes?.trim() || undefined,
+    p_idempotency_key: idempotencyKey,
+  });
+
+  if (error) {
+    if (error.code === CHECKOUT_RATE_LIMIT_CODE) {
+      throw new Error(
+        "Trop de tentatives de commande. Patientez une minute avant de réessayer."
+      );
+    }
+
+    console.error("Erreur création commande :", error);
+    throw new Error(`Impossible de créer la commande : ${error.message}`);
+  }
+
+  if (typeof data !== "string" || data.length === 0) {
+    throw new Error("La commande n'a pas pu être créée (réponse invalide).");
+  }
+
+  return { orderId: data, idempotencyKey };
 }

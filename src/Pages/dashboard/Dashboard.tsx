@@ -6,6 +6,7 @@ import DashWallet from "./DahWallet";
 import RecentActivities from "./RecentActivities";
 import { useProfile } from "@/Context/useProfile";
 import Button from "@/components/ui/Button";
+import { t } from "@/lib/locale.fr-TG";
 
 const DashChart = lazy(() => import("./DashChart"));
 
@@ -73,7 +74,7 @@ const Dashboard = () => {
       <div
         className="min-h-screen bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-spacing-page-inline)] py-[var(--vs-spacing-page-block)]"
         role="status"
-        aria-label="Chargement du tableau de bord"
+        aria-label={t("dashboard.loading")}
       >
         <div>
           {/* Header Skeleton */}
@@ -226,8 +227,8 @@ const Dashboard = () => {
         <div className="rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-5)] text-center">
           <p className="app-body-copy font-medium! text-[color:var(--vs-color-danger-600)]!">
             {profileError
-              ? "Impossible de charger votre profil."
-              : "Impossible de charger le dashboard."}
+              ? t("dashboard.profileError")
+              : t("dashboard.dashboardError")}
           </p>
           <p className="app-body-copy mt-[var(--vs-space-1)]">
             {profileError ?? dashboardError}
@@ -241,7 +242,7 @@ const Dashboard = () => {
             }}
             className="mt-[var(--vs-space-4)]!"
           >
-            Réessayer
+            {t("dashboard.retry")}
           </Button>
         </div>
       </div>
@@ -257,7 +258,9 @@ const Dashboard = () => {
       {/* Header */}
       <section>
         <h1 className="app-page-title text-[color:var(--vs-color-text-primary)]">
-          {firstName ? `Bonjour, ${firstName} !` : "Bienvenue !"}
+          {firstName
+            ? t("dashboard.greeting", { name: firstName })
+            : t("dashboard.greetingFallback")}
         </h1>
         <div className="mt-[var(--vs-space-1)]">
           <p className="app-page-description text-[color:var(--vs-color-text-secondary)]">
@@ -277,7 +280,7 @@ const Dashboard = () => {
                   <span className="text-[length:var(--vs-font-size-10)]">✦</span>
                 </div>
                 <span className="app-section-title truncate text-[color:var(--vs-color-text-primary)]">
-                  Résumé de votre activité
+                  {t("stats.sectionTitle")}
                 </span>
               </div>
 
