@@ -151,7 +151,7 @@ const FinanceProducts = ({
             <div className="min-w-0">
               <h3 className="app-section-title">Top 5 par marge</h3>
               <p className="app-section-description mt-0.5 text-[color:var(--vs-color-text-secondary)]">
-                Estimation : ventes − coût d’achat.
+                Estimation : ventes − coût d’achat actuel.
               </p>
             </div>
             <BadgePercent
@@ -331,7 +331,8 @@ const FinanceProducts = ({
 
       <p className="mt-[var(--vs-space-2)] flex items-center gap-[var(--vs-space-1)] text-[length:var(--vs-font-size-10)] text-[color:var(--vs-color-text-secondary)]">
         <TrendingUp aria-hidden="true" size={12} />
-        Marge estimée, hors frais de livraison et taxes. Ce n’est pas un résultat comptable.
+        Marge estimée au coût d’achat actuel, hors frais de livraison et taxes. Ce
+        n’est pas un résultat comptable.
       </p>
     </section>
   );

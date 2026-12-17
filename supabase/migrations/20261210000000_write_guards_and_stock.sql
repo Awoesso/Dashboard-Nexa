@@ -119,6 +119,10 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  PERFORM pg_catalog.pg_advisory_xact_lock(
+    pg_catalog.hashtextextended(NEW.product_id::text, 0)
+  );
+
   SELECT count(*) INTO image_count
   FROM public.product_images
   WHERE product_id = NEW.product_id

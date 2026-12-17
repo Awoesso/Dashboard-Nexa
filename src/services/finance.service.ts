@@ -52,6 +52,8 @@ const mapArray = <T>(value: unknown, mapper: (entry: Record<string, unknown>) =>
 export type FinanceErrorCode =
   /** La migration finance_analytics n'est pas appliquée sur la base. */
   | "migration_required"
+  /** Une étape MFA récente est requise avant d'accéder aux finances. */
+  | "mfa_required"
   /** Le vendeur n'est pas propriétaire de la boutique. */
   | "forbidden"
   /** Réseau, session expirée ou erreur serveur. */
@@ -92,6 +94,13 @@ export const getFinanceOverview = async (
 
   if (error) {
     if (error.code === "42501") {
+      if (/authentification multifacteur requise/i.test(error.message ?? "")) {
+        throw new FinanceServiceError(
+          "mfa_required",
+          "Une authentification multifacteur récente est requise pour consulter les finances.",
+        );
+      }
+
       throw new FinanceServiceError(
         "forbidden",
         "Vous n’avez pas accès aux finances de cette boutique.",
@@ -265,7 +274,7 @@ export const getFinanceOverview = async (
   };
 };
 
-/** Enregistre une visite de fiche produit (dédupliquée côté serveur). */
+/** Incrémente le compteur horaire de vues, plafonné côté serveur. */
 export const recordProductView = async (productId: string): Promise<void> => {
   try {
     await supabase.rpc("record_product_view", { p_product_id: productId });
@@ -286,6 +295,13 @@ export const setProductCostPrice = async (
 
   if (error) {
     if (error.code === "42501") {
+      if (/authentification multifacteur requise/i.test(error.message ?? "")) {
+        throw new FinanceServiceError(
+          "mfa_required",
+          "Une authentification multifacteur récente est requise pour modifier ce coût.",
+        );
+      }
+
       throw new FinanceServiceError("forbidden", "Vous n’avez pas accès à ce produit.");
     }
 

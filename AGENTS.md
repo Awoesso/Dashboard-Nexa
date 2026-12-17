@@ -29,8 +29,8 @@
 - Tous les agrégats viennent d'une seule RPC : `public.finance_overview(store_id, days)` (SECURITY DEFINER, `search_path=''`, gated `owns_store`). Ne pas ajouter de requêtes Supabase dans la page.
 - « Encaissé » = `finance_is_collected(order_status, payment_status)` : livrée ou payée, jamais annulée/retournée. Cette définition doit rester la seule source de vérité.
 - Devise : toujours `stores.currency`, jamais `'XOF'` en dur. `currencyLabel()` affiche FCFA pour XOF.
-- `products.cost_price` est privé, saisi via `set_product_cost_price` (RPC). Pas dans le formulaire produit : la marge se complète depuis la carte « Top 5 par marge ».
-- `store_product_views` alimente la conversion ; aucune policy (écriture via `record_product_view` uniquement). Sans appels, la carte conversion affiche « — ».
+- `product_costs` contient le coût d'achat privé, séparé de `products` et saisi via `set_product_cost_price` (RPC). RLS propriétaire + MFA ; la marge utilise le coût actuel. Pas dans le formulaire produit : la saisie se fait depuis la carte « Top 5 par marge ».
+- `store_product_views` contient seulement un compteur horaire, plafonné à 200 par produit et par heure, purgé après 120 jours ; aucune policy ni donnée visiteur/IP (écriture via `record_product_view`). Sans appels, la carte conversion affiche « — ».
 - Graphique : `FinanceRevenueChart` est chargé en `lazy`. Vérifier après build que `dist/assets/index-*.js` ne contient pas `charts-vendor`.
 - Rafraîchissement : 5 minutes + retour d'onglet (min. 60 s). Pas de realtime.
 

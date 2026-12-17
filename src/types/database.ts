@@ -99,6 +99,32 @@ isOneToOne: false
                   Relationships: [
 
                   ]
+                },"product_costs": {
+                  Row: {
+                    "cost_price": number | null,"product_id": string,"store_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cost_price"?: number | null,"product_id": string,"store_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "cost_price"?: number | null,"product_id"?: string,"store_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "product_costs_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: true
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "product_costs_store_id_fkey"
+      columns: ["store_id"]
+isOneToOne: false
+      referencedRelation: "stores"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"product_files": {
                   Row: {
                     "created_at": string,"file_name": string,"file_size": number | null,"id": string,"mime_type": string | null,"product_id": string,"storage_path": string
@@ -141,14 +167,14 @@ isOneToOne: false
                   ]
                 },"products": {
                   Row: {
-                    "brand": string | null,"category": string | null,"compare_price": number | null,"cost_price": number | null,"cover_image_url": string | null,"created_at": string,"currency": string,"description": string | null,"height": number | null,"id": string,"length": number | null,"name": string,"options": NonNullable<Json>,"price": number,"product_type": string,"sales_count": number,"sku": string | null,"slug": string,"status": string,"stock_quantity": number,"store_id": string | null,"track_inventory": boolean,"updated_at": string,"view_count": number,"weight": number | null,"width": number | null
+                    "brand": string | null,"category": string | null,"compare_price": number | null,"cover_image_url": string | null,"created_at": string,"currency": string,"description": string | null,"height": number | null,"id": string,"length": number | null,"name": string,"options": NonNullable<Json>,"price": number,"product_type": string,"sales_count": number,"sku": string | null,"slug": string,"status": string,"stock_quantity": number,"store_id": string | null,"track_inventory": boolean,"updated_at": string,"view_count": number,"weight": number | null,"width": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "brand"?: string | null,"category"?: string | null,"compare_price"?: number | null,"cost_price"?: number | null,"cover_image_url"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string | null,"height"?: number | null,"id"?: string,"length"?: number | null,"name": string,"options"?: NonNullable<Json>,"price"?: number,"product_type"?: string,"sales_count"?: number,"sku"?: string | null,"slug": string,"status"?: string,"stock_quantity"?: number,"store_id"?: string | null,"track_inventory"?: boolean,"updated_at"?: string,"view_count"?: number,"weight"?: number | null,"width"?: number | null
+                    "brand"?: string | null,"category"?: string | null,"compare_price"?: number | null,"cover_image_url"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string | null,"height"?: number | null,"id"?: string,"length"?: number | null,"name": string,"options"?: NonNullable<Json>,"price"?: number,"product_type"?: string,"sales_count"?: number,"sku"?: string | null,"slug": string,"status"?: string,"stock_quantity"?: number,"store_id"?: string | null,"track_inventory"?: boolean,"updated_at"?: string,"view_count"?: number,"weight"?: number | null,"width"?: number | null
                   }
                   Update: {
-                    "brand"?: string | null,"category"?: string | null,"compare_price"?: number | null,"cost_price"?: number | null,"cover_image_url"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string | null,"height"?: number | null,"id"?: string,"length"?: number | null,"name"?: string,"options"?: NonNullable<Json>,"price"?: number,"product_type"?: string,"sales_count"?: number,"sku"?: string | null,"slug"?: string,"status"?: string,"stock_quantity"?: number,"store_id"?: string | null,"track_inventory"?: boolean,"updated_at"?: string,"view_count"?: number,"weight"?: number | null,"width"?: number | null
+                    "brand"?: string | null,"category"?: string | null,"compare_price"?: number | null,"cover_image_url"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string | null,"height"?: number | null,"id"?: string,"length"?: number | null,"name"?: string,"options"?: NonNullable<Json>,"price"?: number,"product_type"?: string,"sales_count"?: number,"sku"?: string | null,"slug"?: string,"status"?: string,"stock_quantity"?: number,"store_id"?: string | null,"track_inventory"?: boolean,"updated_at"?: string,"view_count"?: number,"weight"?: number | null,"width"?: number | null
                   }
                   Relationships: [
                     {
@@ -207,6 +233,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "store_orders_store_id_fkey"
+      columns: ["store_id"]
+isOneToOne: false
+      referencedRelation: "stores"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"store_product_views": {
+                  Row: {
+                    "hour": string,"product_id": string,"store_id": string,"views": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "hour"?: string,"product_id": string,"store_id": string,"views"?: number
+                  }
+                  Update: {
+                    "hour"?: string,"product_id"?: string,"store_id"?: string,"views"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "store_product_views_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "store_product_views_store_id_fkey"
       columns: ["store_id"]
 isOneToOne: false
       referencedRelation: "stores"
@@ -392,7 +444,7 @@ isOneToOne: false
 { Args: { "p_product_id": string }; Returns: undefined
                            },
 "set_product_cost_price":
-{ Args: { "p_cost_price": number | null,"p_product_id": string }; Returns: number
+{ Args: { "p_cost_price": number | null,"p_product_id": string }; Returns: number | null
                            },
 "has_store_feature":
 { Args: { "p_feature": string,"p_store_id": string }; Returns: boolean
