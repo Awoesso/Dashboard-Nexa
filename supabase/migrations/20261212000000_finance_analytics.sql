@@ -1,34 +1,79 @@
 -- But: alimenter la page /dashboard/finance avec des agrégats calculés en base.
--- Risque: nouvelle fonction SECURITY DEFINER et nouvelle colonne products.cost_price.
--- Impact: lecture seule côté client; aucun calcul lourd, aucun accès direct aux
---         tables. Une seule RPC par chargement pour épargner la connexion mobile.
+-- Risque: nouvelles fonctions SECURITY DEFINER et tables privées de coûts et de vues.
+-- Impact: RLS cloisonne les données privées; une seule RPC par chargement
+--         fournit les agrégats et épargne la connexion mobile.
+-- Question ouverte: un paiement remboursé ou échoué après livraison doit-il
+--                    rester compté comme encaissé? La règle actuelle est conservée.
+-- La marge utilise le coût d'achat actuel, pas un coût historique au moment de la vente.
 
--- 1. Coût d'achat : indispensable pour une marge honnête -----------------------
+-- 1. Coûts d'achat privés -----------------------------------------------------
 
-ALTER TABLE public.products
-  ADD COLUMN IF NOT EXISTS cost_price numeric(12, 2);
+CREATE TABLE IF NOT EXISTS public.product_costs (
+  product_id uuid PRIMARY KEY
+    REFERENCES public.products (id) ON DELETE CASCADE,
+  store_id uuid NOT NULL
+    REFERENCES public.stores (id) ON DELETE CASCADE,
+  cost_price numeric(12, 2),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT product_costs_cost_price_nonnegative
+    CHECK (cost_price IS NULL OR cost_price >= 0)
+);
 
-ALTER TABLE public.products
-  DROP CONSTRAINT IF EXISTS products_cost_price_nonnegative;
+ALTER TABLE public.product_costs ENABLE ROW LEVEL SECURITY;
 
-ALTER TABLE public.products
-  ADD CONSTRAINT products_cost_price_nonnegative
-  CHECK (cost_price IS NULL OR cost_price >= 0);
+DROP POLICY IF EXISTS product_costs_owner_select ON public.product_costs;
+CREATE POLICY product_costs_owner_select
+  ON public.product_costs
+  FOR SELECT TO authenticated
+  USING (public.owns_store(store_id));
 
-COMMENT ON COLUMN public.products.cost_price IS
-  'Coût d''achat unitaire saisi par le vendeur. NULL = inconnu, donc marge non calculée.';
+DROP POLICY IF EXISTS product_costs_owner_insert ON public.product_costs;
+CREATE POLICY product_costs_owner_insert
+  ON public.product_costs
+  FOR INSERT TO authenticated
+  WITH CHECK (public.owns_store(store_id));
 
--- 2. Visites produit (base du taux de conversion) ------------------------------
--- Aucune visite n'est fabriquée: tant qu'aucune vitrine publique n'appelle
--- record_product_view, la carte conversion affiche « — ».
+DROP POLICY IF EXISTS product_costs_owner_update ON public.product_costs;
+CREATE POLICY product_costs_owner_update
+  ON public.product_costs
+  FOR UPDATE TO authenticated
+  USING (public.owns_store(store_id))
+  WITH CHECK (public.owns_store(store_id));
+
+DROP POLICY IF EXISTS product_costs_owner_delete ON public.product_costs;
+CREATE POLICY product_costs_owner_delete
+  ON public.product_costs
+  FOR DELETE TO authenticated
+  USING (public.owns_store(store_id));
+
+DROP POLICY IF EXISTS product_costs_mfa_assurance_guard ON public.product_costs;
+CREATE POLICY product_costs_mfa_assurance_guard
+  ON public.product_costs
+  AS RESTRICTIVE
+  FOR ALL TO authenticated
+  USING (public.authenticated_mfa_requirement_met())
+  WITH CHECK (public.authenticated_mfa_requirement_met());
+
+REVOKE ALL ON TABLE public.product_costs FROM PUBLIC, anon, authenticated, service_role;
+GRANT SELECT ON TABLE public.product_costs TO authenticated;
+
+COMMENT ON TABLE public.product_costs IS
+  'Coût d''achat actuel privé par produit; les marges historiques utilisent ce coût courant.';
+
+CREATE INDEX IF NOT EXISTS product_costs_store_id_idx
+  ON public.product_costs (store_id);
+
+-- 2. Compteur horaire de vues produit ----------------------------------------
+-- Plafond: au plus 200 vues par produit et par heure afin de limiter les abus.
+-- Aucun identifiant visiteur, adresse IP ni en-tête n'est conservé.
 
 CREATE TABLE IF NOT EXISTS public.store_product_views (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   store_id uuid NOT NULL REFERENCES public.stores (id) ON DELETE CASCADE,
   product_id uuid NOT NULL REFERENCES public.products (id) ON DELETE CASCADE,
-  visitor_key text NOT NULL,
-  viewed_hour timestamp with time zone NOT NULL DEFAULT date_trunc('hour', now()),
-  viewed_at timestamp with time zone NOT NULL DEFAULT now()
+  hour timestamp with time zone NOT NULL DEFAULT date_trunc('hour', now()),
+  views integer NOT NULL DEFAULT 0,
+  CONSTRAINT store_product_views_pkey PRIMARY KEY (store_id, product_id, hour),
+  CONSTRAINT store_product_views_count_check CHECK (views BETWEEN 0 AND 200)
 );
 
 ALTER TABLE public.store_product_views ENABLE ROW LEVEL SECURITY;
@@ -36,15 +81,11 @@ ALTER TABLE public.store_product_views ENABLE ROW LEVEL SECURITY;
 -- Aucune policy: la table n'est écrite que par la fonction ci-dessous.
 REVOKE ALL ON TABLE public.store_product_views FROM PUBLIC, anon, authenticated, service_role;
 
--- Une même visite (même visiteur, même heure) n'est comptée qu'une fois.
-CREATE UNIQUE INDEX IF NOT EXISTS store_product_views_dedupe_key
-  ON public.store_product_views (product_id, visitor_key, viewed_hour);
-
-CREATE INDEX IF NOT EXISTS store_product_views_store_time_idx
-  ON public.store_product_views (store_id, viewed_at DESC);
+CREATE INDEX IF NOT EXISTS store_product_views_store_hour_idx
+  ON public.store_product_views (store_id, hour DESC);
 
 COMMENT ON TABLE public.store_product_views IS
-  'Vues de fiche produit, dédupliquées par visiteur et par heure. Alimente le taux de conversion.';
+  'Compteur horaire de vues par produit, plafonné à 200. Aucune donnée visiteur ou réseau.';
 
 -- 3. Index de lecture pour les agrégats ---------------------------------------
 
@@ -79,7 +120,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION public.finance_is_collected(text, text)
-  FROM PUBLIC, anon, authenticated;
+  FROM PUBLIC, anon, authenticated, service_role;
 
 -- 5. Saisie du coût d'achat ---------------------------------------------------
 
@@ -96,6 +137,10 @@ DECLARE
   v_store_id uuid;
   v_cost numeric(12, 2);
 BEGIN
+  IF NOT public.authenticated_mfa_requirement_met() THEN
+    RAISE EXCEPTION 'Authentification multifacteur requise' USING ERRCODE = '42501';
+  END IF;
+
   SELECT p.store_id INTO v_store_id
   FROM public.products p
   WHERE p.id = p_product_id;
@@ -108,10 +153,12 @@ BEGIN
     RAISE EXCEPTION 'Coût d''achat invalide' USING ERRCODE = '22023';
   END IF;
 
-  UPDATE public.products
-  SET cost_price = p_cost_price,
-      updated_at = now()
-  WHERE id = p_product_id
+  INSERT INTO public.product_costs (product_id, store_id, cost_price, updated_at)
+  VALUES (p_product_id, v_store_id, p_cost_price, now())
+  ON CONFLICT (product_id) DO UPDATE
+  SET store_id = EXCLUDED.store_id,
+      cost_price = EXCLUDED.cost_price,
+      updated_at = EXCLUDED.updated_at
   RETURNING cost_price INTO v_cost;
 
   RETURN v_cost;
@@ -119,7 +166,7 @@ END;
 $$;
 
 REVOKE ALL ON FUNCTION public.set_product_cost_price(uuid, numeric)
-  FROM PUBLIC, anon, authenticated;
+  FROM PUBLIC, anon, authenticated, service_role;
 
 GRANT EXECUTE ON FUNCTION public.set_product_cost_price(uuid, numeric)
   TO authenticated;
@@ -134,8 +181,7 @@ SET search_path = ''
 AS $$
 DECLARE
   v_store_id uuid;
-  v_headers jsonb;
-  v_visitor text;
+  v_hour timestamp with time zone := date_trunc('hour', now());
 BEGIN
   SELECT p.store_id INTO v_store_id
   FROM public.products p
@@ -148,27 +194,20 @@ BEGIN
     RETURN;
   END IF;
 
-  BEGIN
-    v_headers := nullif(current_setting('request.headers', true), '')::jsonb;
-  EXCEPTION
-    WHEN OTHERS THEN
-      v_headers := NULL;
-  END;
+  INSERT INTO public.store_product_views AS existing (store_id, product_id, hour, views)
+  VALUES (v_store_id, p_product_id, v_hour, 1)
+  ON CONFLICT (store_id, product_id, hour) DO UPDATE
+  SET views = LEAST(existing.views + 1, 200);
 
-  v_visitor := md5(
-    coalesce(auth.uid()::text, '')
-    || '|' || coalesce(v_headers ->> 'x-forwarded-for', v_headers ->> 'cf-connecting-ip', '')
-    || '|' || coalesce(v_headers ->> 'user-agent', '')
-  );
-
-  INSERT INTO public.store_product_views (store_id, product_id, visitor_key)
-  VALUES (v_store_id, p_product_id, v_visitor)
-  ON CONFLICT (product_id, visitor_key, viewed_hour) DO NOTHING;
+  IF pg_catalog.random() < 0.01 THEN
+    DELETE FROM public.store_product_views
+    WHERE hour < now() - interval '120 days';
+  END IF;
 END;
 $$;
 
 REVOKE ALL ON FUNCTION public.record_product_view(uuid)
-  FROM PUBLIC, anon, authenticated;
+  FROM PUBLIC, anon, authenticated, service_role;
 
 GRANT EXECUTE ON FUNCTION public.record_product_view(uuid)
   TO anon, authenticated;
@@ -196,6 +235,10 @@ DECLARE
   v_currency text := 'XOF';
   v_result jsonb;
 BEGIN
+  IF NOT public.authenticated_mfa_requirement_met() THEN
+    RAISE EXCEPTION 'Authentification multifacteur requise' USING ERRCODE = '42501';
+  END IF;
+
   IF NOT public.owns_store(p_store_id) THEN
     RAISE EXCEPTION 'Accès refusé aux finances de cette boutique' USING ERRCODE = '42501';
   END IF;
@@ -250,10 +293,10 @@ BEGIN
         FROM scoped
       ),
       views AS (
-        SELECT count(*) AS views_month
-        FROM public.store_product_views
-        WHERE store_id = p_store_id
-          AND viewed_at >= v_month_start
+        SELECT coalesce(sum(hourly_view.views), 0) AS views_month
+        FROM public.store_product_views AS hourly_view
+        WHERE hourly_view.store_id = p_store_id
+          AND hourly_view.hour >= v_month_start
       )
       SELECT jsonb_build_object(
         'revenue_month', a.revenue_month,
@@ -306,10 +349,10 @@ BEGIN
             GROUP BY 1
           ),
           views AS (
-            SELECT date_trunc('day', v.viewed_at) AS day, count(*) AS views
-            FROM public.store_product_views v
+            SELECT date_trunc('day', v.hour) AS day, sum(v.views) AS views
+            FROM public.store_product_views AS v
             WHERE v.store_id = p_store_id
-              AND v.viewed_at >= date_trunc('day', v_now) - interval '29 days'
+              AND v.hour >= date_trunc('day', v_now) - interval '29 days'
             GROUP BY 1
           )
           SELECT jsonb_build_object(
@@ -375,7 +418,7 @@ BEGIN
       WITH sold AS (
         SELECT p.id,
                p.name,
-               p.cost_price,
+               costs.cost_price,
                p.stock_quantity,
                p.track_inventory,
                sum(oi.quantity)::integer AS quantity,
@@ -385,11 +428,13 @@ BEGIN
           ON so.order_id = oi.order_id AND so.store_id = oi.store_id
         JOIN public.orders o ON o.id = so.order_id
         JOIN public.products p ON p.id = oi.product_id
+        LEFT JOIN public.product_costs AS costs
+          ON costs.product_id = p.id AND costs.store_id = p.store_id
         WHERE so.store_id = p_store_id
           AND so.created_at >= v_now - interval '30 days'
           AND oi.product_id IS NOT NULL
           AND public.finance_is_collected(so.order_status, o.payment_status)
-        GROUP BY p.id, p.name, p.cost_price, p.stock_quantity, p.track_inventory
+        GROUP BY p.id, p.name, costs.cost_price, p.stock_quantity, p.track_inventory
       )
       SELECT jsonb_build_object(
         'by_revenue', (
@@ -707,7 +752,7 @@ END;
 $$;
 
 REVOKE ALL ON FUNCTION public.finance_overview(uuid, integer)
-  FROM PUBLIC, anon, authenticated;
+  FROM PUBLIC, anon, authenticated, service_role;
 
 GRANT EXECUTE ON FUNCTION public.finance_overview(uuid, integer)
   TO authenticated;

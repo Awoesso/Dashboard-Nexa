@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.create_order_notification()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, pg_catalog
+SET search_path = ''
 AS $$
 DECLARE
   recipient_user_id uuid;
@@ -28,7 +28,7 @@ BEGIN
       'Une nouvelle commande a été reçue.',
       'order',
       false,
-      jsonb_build_object(
+      pg_catalog.jsonb_build_object(
         'order_id', NEW.order_id,
         'store_order_id', NEW.id,
         'store_id', NEW.store_id
@@ -49,14 +49,14 @@ CREATE OR REPLACE FUNCTION public.create_order_status_notification()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, pg_catalog
+SET search_path = ''
 AS $$
 DECLARE
   target_order_id uuid;
   target_store_order_id uuid;
   target_store_id uuid;
   recipient_user_id uuid;
-  store_order record;
+  v_store_order record;
   event_key text;
 BEGIN
   IF OLD.order_status IS NOT DISTINCT FROM NEW.order_status THEN
@@ -76,8 +76,8 @@ BEGIN
 
     IF recipient_user_id IS NOT NULL THEN
       event_key := 'store_order_status:' || target_store_order_id::text
-        || ':' || txid_current()::text
-        || ':' || to_char(statement_timestamp() AT TIME ZONE 'UTC', 'YYYYMMDDHH24MISSUS');
+        || ':' || NEW.order_status
+        || ':' || pg_catalog.txid_current()::text;
 
       INSERT INTO public.notifications (
         title,
@@ -93,7 +93,7 @@ BEGIN
         'Le statut d’une commande a été mis à jour.',
         'order_status',
         false,
-        jsonb_build_object(
+        pg_catalog.jsonb_build_object(
           'order_id', target_order_id,
           'store_order_id', target_store_order_id,
           'store_id', target_store_id,
@@ -106,19 +106,19 @@ BEGIN
       ON CONFLICT DO NOTHING;
     END IF;
   ELSE
-    FOR store_order IN
+    FOR v_store_order IN
       SELECT
-        store_order.id AS store_order_id,
-        store_order.store_id,
+        child.id AS store_order_id,
+        child.store_id,
         store.owner_id
-      FROM public.store_orders AS store_order
-      JOIN public.stores AS store ON store.id = store_order.store_id
-      WHERE store_order.order_id = NEW.id
+      FROM public.store_orders AS child
+      JOIN public.stores AS store ON store.id = child.store_id
+      WHERE child.order_id = NEW.id
         AND store.owner_id IS NOT NULL
     LOOP
-      event_key := 'order_status:' || store_order.store_order_id::text
-        || ':' || txid_current()::text
-        || ':' || to_char(statement_timestamp() AT TIME ZONE 'UTC', 'YYYYMMDDHH24MISSUS');
+      event_key := 'store_order_status:' || v_store_order.store_order_id::text
+        || ':' || NEW.order_status
+        || ':' || pg_catalog.txid_current()::text;
 
       INSERT INTO public.notifications (
         title,
@@ -134,14 +134,14 @@ BEGIN
         'Le statut d’une commande a été mis à jour.',
         'order_status',
         false,
-        jsonb_build_object(
+        pg_catalog.jsonb_build_object(
           'order_id', NEW.id,
-          'store_order_id', store_order.store_order_id,
-          'store_id', store_order.store_id,
+          'store_order_id', v_store_order.store_order_id,
+          'store_id', v_store_order.store_id,
           'old_status', OLD.order_status,
           'new_status', NEW.order_status
         ),
-        store_order.owner_id,
+        v_store_order.owner_id,
         event_key
       )
       ON CONFLICT DO NOTHING;
@@ -158,17 +158,17 @@ CREATE OR REPLACE FUNCTION public.create_payment_notification()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, pg_catalog
+SET search_path = ''
 AS $$
 DECLARE
-  store_order record;
+  v_store_order record;
   event_key text;
 BEGIN
   IF OLD.payment_status IS NOT DISTINCT FROM NEW.payment_status THEN
     RETURN NEW;
   END IF;
 
-  FOR store_order IN
+  FOR v_store_order IN
     SELECT
       child.id AS store_order_id,
       child.store_id,
@@ -178,9 +178,9 @@ BEGIN
     WHERE child.order_id = NEW.id
       AND store.owner_id IS NOT NULL
   LOOP
-    event_key := 'payment_status:' || store_order.store_order_id::text
-      || ':' || txid_current()::text
-      || ':' || to_char(statement_timestamp() AT TIME ZONE 'UTC', 'YYYYMMDDHH24MISSUS');
+    event_key := 'payment_status:' || v_store_order.store_order_id::text
+      || ':' || NEW.payment_status
+      || ':' || pg_catalog.txid_current()::text;
 
     INSERT INTO public.notifications (
       title,
@@ -196,14 +196,14 @@ BEGIN
       'Le statut du paiement d’une commande a été mis à jour.',
       'payment',
       false,
-      jsonb_build_object(
+      pg_catalog.jsonb_build_object(
         'order_id', NEW.id,
-        'store_order_id', store_order.store_order_id,
-        'store_id', store_order.store_id,
+        'store_order_id', v_store_order.store_order_id,
+        'store_id', v_store_order.store_id,
         'old_status', OLD.payment_status,
         'new_status', NEW.payment_status
       ),
-      store_order.owner_id,
+      v_store_order.owner_id,
       event_key
     )
     ON CONFLICT DO NOTHING;
@@ -215,15 +215,39 @@ $$;
 
 ALTER FUNCTION public.create_payment_notification() OWNER TO postgres;
 
-DROP TRIGGER IF EXISTS order_created_notification ON public.orders;
-DROP TRIGGER IF EXISTS store_order_created_notification ON public.store_orders;
+DO $$
+DECLARE
+  v_trigger record;
+BEGIN
+  FOR v_trigger IN
+    SELECT namespace.nspname, relation.relname, existing_trigger.tgname
+    FROM pg_catalog.pg_trigger AS existing_trigger
+    JOIN pg_catalog.pg_class AS relation ON relation.oid = existing_trigger.tgrelid
+    JOIN pg_catalog.pg_namespace AS namespace ON namespace.oid = relation.relnamespace
+    WHERE namespace.nspname = 'public'
+      AND relation.relname IN ('orders', 'store_orders', 'order_items')
+      AND NOT existing_trigger.tgisinternal
+      AND existing_trigger.tgfoid IN (
+        'public.create_order_notification()'::regprocedure,
+        'public.create_order_status_notification()'::regprocedure,
+        'public.create_payment_notification()'::regprocedure
+      )
+  LOOP
+    EXECUTE pg_catalog.format(
+      'DROP TRIGGER %I ON %I.%I',
+      v_trigger.tgname,
+      v_trigger.nspname,
+      v_trigger.relname
+    );
+  END LOOP;
+END;
+$$;
+
 CREATE TRIGGER store_order_created_notification
 AFTER INSERT ON public.store_orders
 FOR EACH ROW
 EXECUTE FUNCTION public.create_order_notification();
 
-DROP TRIGGER IF EXISTS order_status_notification ON public.orders;
-DROP TRIGGER IF EXISTS store_order_status_notification ON public.store_orders;
 CREATE TRIGGER store_order_status_notification
 AFTER UPDATE OF order_status ON public.store_orders
 FOR EACH ROW
@@ -233,7 +257,6 @@ AFTER UPDATE OF order_status ON public.orders
 FOR EACH ROW
 EXECUTE FUNCTION public.create_order_status_notification();
 
-DROP TRIGGER IF EXISTS payment_status_notification ON public.orders;
 CREATE TRIGGER payment_status_notification
 AFTER UPDATE OF payment_status ON public.orders
 FOR EACH ROW

@@ -216,13 +216,13 @@ Le graphique (`DashChart` + `charts-vendor`, ~100 Ko gzip) n'est plus chargé qu
 
 **Requêtes.** Une seule RPC, `finance_overview(p_store_id, p_days)`, répond aux six sections en un aller-retour : KPI du mois + comparaison M-1, série journalière (7/30/90 j), top 5 par revenu et par marge, répartition des canaux, 30 dernières transactions, panneau d'alertes. Les tableaux renvoyés sont bornés (5 ou 30 lignes), tout le calcul est en SQL.
 
-**Sécurité.** `SECURITY DEFINER` avec `search_path = ''`, refus si `owns_store(p_store_id)` est faux (`42501`). `REVOKE ALL` puis `GRANT EXECUTE` au seul rôle `authenticated`. `store_product_views` n'a aucune policy : écriture uniquement via `record_product_view`.
+**Sécurité.** `SECURITY DEFINER` avec `search_path = ''`, refus si `owns_store(p_store_id)` est faux (`42501`) ou si l'exigence MFA échoue. `REVOKE ALL` puis `GRANT EXECUTE` au seul rôle `authenticated` pour les RPC financières. `product_costs` est séparée de `products`, sous RLS propriétaire et garde MFA ; `store_product_views` n'a aucune policy et ne conserve aucun identifiant visiteur ni en-tête réseau.
 
 **Définition de l'encaissement.** `finance_is_collected()` : commande livrée ou paiement `paid`, et jamais `cancelled`/`returned`. C'est la seule définition utilisée pour les revenus ; le CA affiché est présenté séparément avec l'attente et les annulations.
 
 **Index ajoutés.** `store_orders(store_id, created_at DESC)`, `order_items(store_id, order_id)`, `order_items(product_id, store_id)`, index partiel `products(store_id, stock_quantity) WHERE status='published'`. Chacun couvre un filtre ou un tri réel des agrégats.
 
-**Deux données qui n'existaient pas.** `products.cost_price` (coût d'achat unitaire, nullable) rend la marge calculable ; sans coût, le produit est exclu du classement marge et l'interface propose la saisie. `store_product_views` (dédupliquée par visiteur et par heure) rend la conversion visites→commandes mesurable ; tant qu'aucune vitrine ne l'alimente, la carte affiche « — » au lieu d'un chiffre inventé.
+**Deux données qui n'existaient pas.** `product_costs` (coût d'achat unitaire, nullable) rend la marge calculable ; sans coût, le produit est exclu du classement marge et l'interface propose la saisie. La marge utilise le coût actuel, pas un coût historique. `store_product_views` compte les vues par produit et par heure (maximum 200 par heure, purge après 120 jours), sans visitor key, adresse IP ni en-tête ; tant qu'aucune vitrine ne l'alimente, la carte affiche « — » au lieu d'un chiffre inventé.
 
 **Bundle.** `FinancePage` pèse 10 Ko gzip, `FinanceRevenueChart` 1 Ko, et recharts (103 Ko gzip) reste dans `charts-vendor`, absent du chunk d'entrée. Premier chargement inchangé : 182 Ko gzip.
 

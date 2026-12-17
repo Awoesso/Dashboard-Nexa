@@ -60,7 +60,7 @@ BEGIN
   BEGIN
     v_headers := nullif(current_setting('request.headers', true), '')::jsonb;
   EXCEPTION
-    WHEN OTHERS THEN
+    WHEN invalid_text_representation THEN
       v_headers := NULL;
   END;
 
@@ -94,11 +94,10 @@ BEGIN
   DO UPDATE SET count = limit_row.count + 1
   RETURNING count INTO v_count;
 
-  -- Purge opportuniste: uniquement au premier appel de la fenêtre.
-  IF v_count = 1 THEN
+  -- Purge opportuniste des fenêtres expirées, y compris les identités inactives.
+  IF v_count = 1 AND pg_catalog.random() < 0.01 THEN
     DELETE FROM public.checkout_rate_limit
-    WHERE ip_hash = v_ip_hash
-      AND window_start < now() - interval '1 day';
+    WHERE window_start < now() - interval '1 day';
   END IF;
 
   IF v_count > p_limit THEN
