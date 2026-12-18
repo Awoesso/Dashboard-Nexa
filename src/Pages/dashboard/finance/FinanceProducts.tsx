@@ -25,7 +25,7 @@ const ProductRanking = ({
   subtitle: string;
   rows: { id: string; name: string; amount: string; meta: string }[];
 }) => (
-  <section className="min-w-0 border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
+  <section className="min-w-0 rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
     <header>
       <h3 className="app-section-title">{title}</h3>
       <p className="app-section-description mt-0.5 text-[color:var(--vs-color-text-secondary)]">
@@ -146,7 +146,7 @@ const FinanceProducts = ({
           rows={revenueRows}
         />
 
-        <div className="min-w-0 border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
+        <div className="min-w-0 rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
           <header className="flex min-w-0 items-start justify-between gap-[var(--vs-space-2)]">
             <div className="min-w-0">
               <h3 className="app-section-title">Top 5 par marge</h3>
@@ -292,7 +292,7 @@ const FinanceProducts = ({
       </div>
 
       {products.dead_stock.length > 0 && (
-        <section className="mt-[var(--vs-space-4)] border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
+        <section className="mt-[var(--vs-space-4)] rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
           <header className="flex items-center gap-[var(--vs-space-2)]">
             <PackageX
               aria-hidden="true"

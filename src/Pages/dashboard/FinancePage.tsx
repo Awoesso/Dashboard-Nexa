@@ -209,7 +209,7 @@ const FinancePage = () => {
 
       {data && (
         <>
-          <section className="min-w-0 border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
+          <section className="min-w-0 rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
             <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
               <div className="flex min-w-0 items-center gap-[var(--vs-space-2)]">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-surface-inverse)] text-[color:var(--vs-color-text-inverse)]">
@@ -272,7 +272,7 @@ const FinancePage = () => {
 
           <section
             aria-labelledby="finance-revenue-title"
-            className="min-w-0 border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]"
+            className="min-w-0 rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]"
           >
             <header className="flex flex-col gap-[var(--vs-space-2)] sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
@@ -309,7 +309,7 @@ const FinancePage = () => {
             <div className="mt-[var(--vs-space-2)]">
               <Suspense
                 fallback={
-                  <div className="relative h-[200px] overflow-hidden rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-subtle)]/40 sm:h-[260px]">
+                  <div className="relative h-[200px] overflow-hidden rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-subtle)]/40 sm:h-[260px]">
                     <div className="absolute inset-x-3 bottom-3 top-3 flex flex-col justify-between">
                       {[0, 1, 2, 3].map((line) => (
                         <div key={line} className="skeleton h-px w-full" />
@@ -369,7 +369,7 @@ const FinancePage = () => {
       )}
 
       {!data && !displayError && (
-        <div className="border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-6)] text-center">
+        <div className="rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-6)] text-center">
           <p className="app-section-title">Aucune donnée financière</p>
           <p className="app-body-copy mt-[var(--vs-space-1)] text-[color:var(--vs-color-text-secondary)]">
             Publiez vos premiers produits pour voir vos revenus ici.

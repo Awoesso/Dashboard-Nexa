@@ -63,7 +63,7 @@ const FinanceChannels = ({ channels, currency }: FinanceChannelsProps) => {
   return (
     <section
       aria-labelledby="finance-channels-title"
-      className="min-w-0 border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]"
+      className="min-w-0 rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]"
     >
       <header>
         <h2 id="finance-channels-title" className="app-section-title">

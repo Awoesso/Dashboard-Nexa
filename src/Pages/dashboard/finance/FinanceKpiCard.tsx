@@ -97,7 +97,8 @@ const FinanceKpiCard = ({
     <div
       className="
         flex min-w-0 flex-col justify-between
-        border border-[color:var(--vs-color-border-subtle)]
+        rounded-[var(--vs-radius-xl)]
+        border border-[color:var(--vs-color-border-default)]
         bg-[color:var(--vs-color-surface-card)]
         p-[var(--vs-space-4)]
         transition-colors duration-150

@@ -2,14 +2,14 @@
  * Skeleton de la page Finances.
  *
  * Reprend exactement le langage du skeleton du tableau de bord :
- * même conteneur racine, mêmes cartes `rounded-2xl` avec
+ * même conteneur racine, mêmes cartes arrondies avec
  * `p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]`, mêmes barres `.skeleton`.
  */
 
 import type { ReactNode } from "react";
 
 const Card = ({ children }: { children: ReactNode }) => (
-  <section className="min-w-0 border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
+  <section className="min-w-0 rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]">
     {children}
   </section>
 );
@@ -47,7 +47,7 @@ const FinanceSkeleton = () => (
           {[0, 1, 2, 3].map((index) => (
             <div
               key={index}
-              className="border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]"
+              className="rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)] p-[var(--vs-space-4)] sm:p-[var(--vs-space-6)]"
             >
               <div className="flex items-center justify-between gap-[var(--vs-space-2)]">
                 <div className="skeleton h-2.5 w-20 rounded-[var(--vs-radius-md)]" />
@@ -65,7 +65,7 @@ const FinanceSkeleton = () => (
       <Card>
         <CardTitle width="w-36" />
         <div className="mt-[var(--vs-space-5)]">
-          <div className="relative h-56 overflow-hidden rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-subtle)]/40">
+          <div className="relative h-56 overflow-hidden rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-subtle)]/40">
             <div className="absolute inset-x-3 bottom-3 top-3 flex flex-col justify-between">
               {[...Array(4)].map((_, index) => (
                 <div key={index} className="skeleton h-px w-full" />

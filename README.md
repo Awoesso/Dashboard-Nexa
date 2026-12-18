@@ -1,131 +1,141 @@
-# React + TypeScript + Vite
+# VendorShell
 
-## Supabase local development
+Plateforme de boutique en ligne pour marchands africains : catalogue, commandes, paiement à la livraison, notifications, tableau de bord et éditeur de vitrine. Conçue pour des connexions lentes et des téléphones d'entrée de gamme.
 
-Only migrations in `supabase/migrations/` are active; `supabase/migrations_archive/`
-is historical and is not applied. Start the local stack with `npx supabase start`
-and rebuild its local database with `npx supabase db reset`. In CLI 3.4.0,
-database commands target the local stack by default; remote access requires an
-explicit `--remote` flag. The reset deletes local database data.
+## Stack
 
-Local Auth emails are delivered to Inbucket and use the versioned confirmation
-template at `supabase/templates/confirmation.html`. No Resend SMTP configuration
-is used by local Auth. Configure SMTP separately in the hosted project's Auth
-settings; never put SMTP credentials in this repository or a `VITE_` variable.
+- **Frontend** : React 19, TypeScript, Vite, React Router
+- **Backend** : Supabase (PostgreSQL, Auth, Storage, Realtime, Edge Functions)
+- **Emails transactionnels** : Resend (via Edge Function)
+- **Notifications push** : Web Push (VAPID, via Edge Function)
 
-Run `npm run typecheck` to check both TypeScript projects and `npm run lint` for
-ESLint.
+## Prérequis
 
-## Staging and production
+- Node.js 20 ou plus récent
+- Docker (uniquement pour la base locale Supabase)
+- Un compte Supabase et la CLI : `npx supabase`
 
-Keep local, staging, and production Supabase projects separate. Review each
-forward-only migration and its local tests before preparing a staging release;
-apply it to staging only through the approved release process, then verify the
-application and database there. Promote the same reviewed migration set to
-production only after staging sign-off and backup/rollback review. Never use a
-local reset against staging or production.
-
-### Transactional and custom emails (Resend API)
-
-The `notifications_resend_email_trigger` queues an Edge Function call for each new `order` or `payment` notification. `send-notification-email` resolves the notification recipient from Supabase Auth and sends the notification using Resend; the existing account-deletion function also sends its farewell email through Resend.
-
-Configure these Edge Function secrets in the Supabase Dashboard (or with `supabase secrets set`):
-
-- `RESEND_API_KEY`: Resend API key with permission to send from your verified domain.
-- `RESEND_FROM_EMAIL`: verified sender, for example `VendorShell <notifications@example.com>`.
-- `RESEND_WEBHOOK_SECRET`: long random secret used to authenticate database-triggered Edge Function calls.
-
-The notification migration also reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `RESEND_WEBHOOK_SECRET` from Supabase Vault. Store the project URL, publishable key, and the same webhook secret there; retain the existing URL and publishable-key secrets used by Push notifications. Edge Functions receive `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from Supabase automatically. Do not expose the Resend API key, webhook secret, or service-role key to the browser.
-
-Configure the Edge Function secrets and Vault values in the target hosted
-project first. These commands are only for an explicitly selected hosted release,
-not local Auth/database setup. Deploy the function before applying its migration
-so the database trigger never points at a missing endpoint:
+## Installation
 
 ```sh
-# Staging, after review and approval
-supabase functions deploy send-notification-email --remote=STAGING_PROJECT_REF
-supabase functions deploy delete-account --remote=STAGING_PROJECT_REF
-supabase db push --remote=STAGING_PROJECT_REF
-
-# Production, only after staging sign-off
-supabase functions deploy send-notification-email --remote=PRODUCTION_PROJECT_REF
-supabase functions deploy delete-account --remote=PRODUCTION_PROJECT_REF
-supabase db push --remote=PRODUCTION_PROJECT_REF
+git clone <url-du-depot>
+cd <dossier>
+npm ci
+cp .env.example .env.local   # puis renseigner les valeurs
+npm run dev
 ```
 
-Order-email delivery is asynchronous and does not roll back an order or its in-app notification if Resend is unavailable. The account-deletion email is best-effort; deletion still succeeds if Resend is not configured.
+## Variables d'environnement
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Côté navigateur, seules les variables `VITE_` sont lues. Elles sont **publiques** : ne jamais y placer de secret.
 
-Currently, two official plugins are available:
+| Variable | Rôle |
+|---|---|
+| `VITE_SUPABASE_URL` | URL du projet Supabase |
+| `VITE_SUPABASE_ANON_KEY` ou `VITE_SUPABASE_PUBLISHABLE_KEY` | Clé publique du projet |
+| `VITE_VAPID_PUBLIC_KEY` | Clé publique Web Push |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Les secrets (clé `service_role`, clé API Resend, secrets de webhook, clés VAPID privées) ne vivent que dans les secrets des Edge Functions ou dans Supabase Vault. Ils ne sont jamais versionnés.
 
-## React Compiler
+## Base de données locale
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Seules les migrations de `supabase/migrations/` sont actives. `supabase/migrations_archive/` est historique et n'est pas appliquée.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npx supabase start        # démarre la pile locale (Docker requis)
+npx supabase db reset     # reconstruit la base locale depuis les migrations
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`db reset` efface les données **locales** uniquement. Ne jamais l'exécuter contre un projet distant.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Les emails d'authentification locaux arrivent dans Inbucket (`http://127.0.0.1:54324`) et utilisent le gabarit `supabase/templates/confirmation.html`. Le SMTP Resend n'est jamais utilisé en local.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Scripts
 
+| Commande | Usage |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Compilation de production |
+| `npm run typecheck` | Vérification TypeScript (applications et configuration) |
+| `npm run lint` | ESLint |
+| `npm run test:products-new-render` | Rendu de la page produit |
+| `npm run test:realtime-strictmode` | Abonnements temps réel |
+| `npm run test:navbar-avatar` | Avatar de la barre de navigation |
+| `npm run test:product-image-access` | Accès et replis des images |
+| `npm run test:product-images` | Limite et compression des images |
+
+Les tests de sécurité Supabase (RLS, Storage, Auth, MFA) se trouvent dans `supabase/tests/` et se lancent contre la base locale ; voir le README de ce dossier.
+
+## Fonctionnalités
+
+- Inscription par code à 6 chiffres, connexion, récupération de mot de passe, double authentification (TOTP)
+- Boutique, réglages, aperçu et publication
+- Produits physiques et numériques : prix, comparaison de prix, stock, options, dimensions
+- Images produit : 4 maximum par produit, compression dans le navigateur (WebP)
+- Commandes multi-boutiques, statuts, paiement à la livraison
+- Notifications dans l'application, temps réel, push et email
+- Tableau de bord, commandes, portefeuille
+- Avatar de profil avec repli sur les initiales
+
+Limites actuelles : le paiement en ligne (Mobile Money) et la livraison automatique des fichiers numériques ne sont pas encore implémentés.
+
+## Sécurité
+
+- Row Level Security activée sur toutes les tables publiques ; chaque marchand n'accède qu'à ses propres données.
+- Les fonctions privilégiées (`SECURITY DEFINER`) ont un `search_path` vide et des droits d'exécution restreints.
+- Les rôles `anon` et `authenticated` n'ont pas `TRUNCATE`, `REFERENCES` ni `TRIGGER`.
+- Garde MFA sur les tables sensibles et sur les fonctions financières.
+- Les coûts d'achat sont stockés dans une table privée, jamais dans le catalogue public.
+- Les rapports d'audit internes ne sont pas versionnés.
+
+Signaler une faille : contacter directement le mainteneur, ne pas ouvrir d'issue publique.
+
+## Environnements
+
+Trois projets Supabase distincts : **local** (Docker), **staging** et **production**.
+
+1. Chaque migration est relue, testée en local, puis appliquée en staging seulement après validation.
+2. La même migration, déjà validée, est ensuite promue en production après revue des sauvegardes et du plan de retour arrière.
+3. Les migrations sont **sans retour arrière** : une correction passe par une nouvelle migration.
+4. Ne jamais lancer `db reset` contre staging ou production.
+
+Commandes de déploiement distant (à exécuter uniquement pour le projet explicitement choisi) :
+
+```sh
+# Déployer d'abord la fonction, puis la migration qui l'appelle
+npx supabase functions deploy send-notification-email --remote=<REF_PROJET>
+npx supabase functions deploy delete-account --remote=<REF_PROJET>
+npx supabase db push --remote=<REF_PROJET> --dry-run   # vérifier avant
+npx supabase db push --remote=<REF_PROJET>
 ```
+
+## Configuration des emails (Resend)
+
+Secrets des Edge Functions, à définir dans le tableau de bord du projet ciblé :
+
+- `RESEND_API_KEY` : clé API Resend
+- `RESEND_FROM_EMAIL` : expéditeur vérifié, par exemple `VendorShell <notifications@votre-domaine.com>`
+- `RESEND_WEBHOOK_SECRET` : secret aléatoire long, authentifie l'appel du déclencheur
+
+Le déclencheur de base lit aussi l'URL du projet, la clé publique et le même secret webhook depuis Supabase Vault. L'envoi est asynchrone : une indisponibilité de Resend ne bloque ni la commande ni la notification dans l'application. L'email de suppression de compte est envoyé au mieux.
+
+## Déploiement
+
+Le déploiement est manuel et validé à chaque étape. Vérifier avant tout envoi :
+
+- la simulation `--dry-run` n'annonce que les migrations prévues ;
+- les fonctions et secrets sont en place ;
+- les tests locaux sont verts ;
+- une sauvegarde et un plan de retour arrière existent pour la production.
+
+## Feuille de route
+
+- Paiement Mobile Money (FedaPay ou CinetPay) avec confirmation par webhook serveur
+- Vitrine publique par boutique, panier conservé, paiement à la livraison
+- Livraison sécurisée des fichiers numériques (lien temporaire après paiement vérifié)
+- Éditeur de vitrine (thèmes et sections)
+- Notifications WhatsApp
+
+## Licence
+
+À définir avant toute publication. Tant que la licence n'est pas choisie, tous droits sont réservés.

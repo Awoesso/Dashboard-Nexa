@@ -12,7 +12,6 @@ const DashChart = lazy(() => import("./DashChart"));
 
 // ================= WELCOME MESSAGES =================
 
-
 interface WelcomeMessage {
   title: string;
 }
@@ -34,8 +33,8 @@ const WELCOME_MESSAGE_INTERVAL = 20 * 60 * 60 * 1000;
 // ================= DASHBOARD =================
 
 const Dashboard = () => {
-  const [messageIndex, setMessageIndex] = useState(
-    () => Math.floor(Math.random() * WELCOME_MESSAGES.length),
+  const [messageIndex, setMessageIndex] = useState(() =>
+    Math.floor(Math.random() * WELCOME_MESSAGES.length),
   );
   const currentMessage = WELCOME_MESSAGES[messageIndex];
 
@@ -99,7 +98,10 @@ const Dashboard = () => {
                 <div className="mt-[var(--vs-space-3)] min-w-0 overflow-hidden">
                   <div className="grid grid-cols-2 gap-[var(--vs-space-3)] sm:grid-cols-4">
                     {[...Array(4)].map((_, i) => (
-                      <div key={i} className="rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-subtle)] p-[var(--vs-space-3)]">
+                      <div
+                        key={i}
+                        className="rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-subtle)] p-[var(--vs-space-3)]"
+                      >
                         <div className="skeleton h-3 w-16 rounded-[var(--vs-radius-md)]" />
                         <div className="skeleton mt-[var(--vs-space-2)] h-6 w-20 rounded-[var(--vs-radius-md)]" />
                         <div className="skeleton mt-[var(--vs-space-2)] h-2.5 w-14 rounded-[var(--vs-radius-md)]" />
@@ -201,7 +203,10 @@ const Dashboard = () => {
                 </div>
                 <div className="mt-[var(--vs-space-4)] space-y-[var(--vs-space-3)]">
                   {[...Array(4)].map((_, i) => (
-                    <div key={i} className="flex items-center gap-[var(--vs-space-3)]">
+                    <div
+                      key={i}
+                      className="flex items-center gap-[var(--vs-space-3)]"
+                    >
                       <div className="skeleton h-8 w-8 shrink-0 rounded-[var(--vs-radius-full)]" />
                       <div className="min-w-0 flex-1">
                         <div className="skeleton h-2.5 w-24 rounded-[var(--vs-radius-md)]" />
@@ -256,18 +261,31 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen bg-[color:var(--vs-color-surface-canvas)] px-[var(--vs-spacing-page-inline)] py-[var(--vs-spacing-page-block)]">
       {/* Header */}
-      <section>
-        <h1 className="app-page-title text-[color:var(--vs-color-text-primary)]">
-          {firstName
-            ? t("dashboard.greeting", { name: firstName })
-            : t("dashboard.greetingFallback")}
-        </h1>
-        <div className="mt-[var(--vs-space-1)]">
-          <p className="app-page-description text-[color:var(--vs-color-text-secondary)]">
-            {currentMessage.title}
-          </p>
+      <section className=" flex gap-[var(--vs-space-2)] sm:gap-[var(--vs-space-3)] align-items-center ">
+        <div>
+          {" "}
+          <h1 className="app-page-title text-[color:var(--vs-color-text-primary)]">
+            {firstName
+              ? t("dashboard.greeting", { name: firstName })
+              : t("dashboard.greetingFallback")}
+          </h1>
+          <div className="mt-[var(--vs-space-1)]">
+            <p className="app-page-description text-[color:var(--vs-color-text-secondary)]">
+              {currentMessage.title}
+            </p>
+          </div>
+        </div>
+{/* milestone  */}
+        <div className=" rounded-full  bg-[color:var(--vs-color-surface-card)]  w-full flex justify-between align-items-center ">
+          <div className="flex align-items-center"> next milestone : nextMilestone </div>
+          <div>
+            <button>take action</button>
+          </div>
         </div>
       </section>
+
+
+
 
       {/* Grid */}
       <div className="mt-[var(--vs-space-4)] grid grid-cols-1 gap-[var(--vs-space-4)] sm:mt-[var(--vs-space-5)] lg:grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)]">
@@ -277,19 +295,18 @@ const Dashboard = () => {
             <div className="flex items-center justify-between gap-[var(--vs-space-3)]">
               <div className="flex min-w-0 items-center gap-[var(--vs-space-2)]">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--vs-radius-full)] bg-[color:var(--vs-color-surface-inverse)] text-[color:var(--vs-color-text-inverse)]">
-                  <span className="text-[length:var(--vs-font-size-10)]">✦</span>
+                  <span className="text-[length:var(--vs-font-size-10)]">
+                    ✦
+                  </span>
                 </div>
                 <span className="app-section-title truncate text-[color:var(--vs-color-text-primary)]">
                   {t("stats.sectionTitle")}
                 </span>
               </div>
-
             </div>
 
             <div className="mt-[var(--vs-space-3)] min-w-0 overflow-hidden">
-              <GlobalStatCard
-                stats={stats}
-              />
+              <GlobalStatCard stats={stats} />
             </div>
           </section>
 

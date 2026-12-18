@@ -81,7 +81,7 @@ const FinanceTransactions = ({
   return (
     <section
       aria-labelledby="finance-transactions-title"
-      className="min-w-0 border border-[color:var(--vs-color-border-subtle)] bg-[color:var(--vs-color-surface-card)]"
+      className="min-w-0 overflow-hidden rounded-[var(--vs-radius-xl)] border border-[color:var(--vs-color-border-default)] bg-[color:var(--vs-color-surface-card)]"
     >
       <header className="flex flex-col gap-[var(--vs-space-2)] border-b border-[color:var(--vs-color-border-subtle)] p-[var(--vs-space-4)] sm:flex-row sm:items-center sm:justify-between sm:p-[var(--vs-space-6)]">
         <div className="min-w-0">
