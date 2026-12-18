@@ -3,6 +3,18 @@
 \set ON_ERROR_STOP on
 BEGIN;
 
+INSERT INTO auth.users (
+  instance_id, id, aud, role, email, encrypted_password,
+  email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+  created_at, updated_at
+) VALUES (
+  '00000000-0000-0000-0000-000000000000',
+  '91000000-0000-0000-0000-000000000001',
+  'authenticated', 'authenticated', 'local-buyer-matrix@example.test',
+  '', now(), '{"provider":"email","providers":["email"]}'::jsonb,
+  '{}'::jsonb, now(), now()
+) ON CONFLICT (id) DO NOTHING;
+
 SELECT id::text AS buyer_id
 FROM auth.users
 WHERE email LIKE 'local-buyer-%@example.test'
@@ -43,7 +55,10 @@ INSERT INTO public.notifications (id,title,message,type,recipient_id)
 VALUES
 ('80000000-0000-0000-0000-000000000001','Matrice A','A','order','00000000-0000-0000-0000-000000000001'),
 ('80000000-0000-0000-0000-000000000002','Matrice B','B','order','00000000-0000-0000-0000-000000000002'),
-('80000000-0000-0000-0000-000000000003','Matrice acheteur','Buyer','order',:'buyer_id')
+('80000000-0000-0000-0000-000000000003','Matrice acheteur','Buyer','order',:'buyer_id'),
+('81000000-0000-0000-0000-000000000001','Suppression A','A','order','00000000-0000-0000-0000-000000000001'),
+('81000000-0000-0000-0000-000000000002','Suppression B','B','order','00000000-0000-0000-0000-000000000002'),
+('81000000-0000-0000-0000-000000000003','Suppression acheteur','Buyer','order',:'buyer_id')
 ON CONFLICT (id) DO NOTHING;
 
 CREATE FUNCTION pg_temp.try_stmt(statement text)
@@ -69,6 +84,12 @@ EXCEPTION WHEN OTHERS THEN
 END
 $$;
 GRANT EXECUTE ON FUNCTION pg_temp.try_stmt(text) TO anon, authenticated;
+
+CREATE TEMP TABLE notification_delete_results (
+  actor text NOT NULL,
+  case_name text NOT NULL,
+  outcome text NOT NULL
+) ON COMMIT DROP;
 
 CREATE TEMP TABLE matrix_cases (
   operation text NOT NULL,
@@ -121,10 +142,13 @@ INSERT INTO matrix_cases VALUES
 ('DELETE','notifications',$q$DELETE FROM public.notifications WHERE recipient_id IN ('00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-000000000003')$q$);
 GRANT SELECT ON matrix_cases TO anon, authenticated;
 GRANT SELECT, INSERT ON matrix_results TO anon, authenticated;
+GRANT INSERT ON notification_delete_results TO anon, authenticated;
 
 \echo 'CRUD matrix: anonymous'
 SET LOCAL ROLE anon;
 SET LOCAL request.jwt.claims='{"role":"anon"}';
+INSERT INTO notification_delete_results
+VALUES ('anon','recipient notification',pg_temp.try_stmt($q$DELETE FROM public.notifications WHERE id='81000000-0000-0000-0000-000000000001'$q$));
 INSERT INTO matrix_results SELECT 'anon',operation,entity,pg_temp.try_stmt(statement) FROM matrix_cases;
 SELECT operation,entity,outcome FROM matrix_results WHERE actor='anon'
 ORDER BY CASE operation WHEN 'SELECT' THEN 1 WHEN 'INSERT' THEN 2 WHEN 'UPDATE' THEN 3 ELSE 4 END,entity;
@@ -135,6 +159,9 @@ RESET ROLE;
 \echo 'CRUD matrix: merchant A'
 SET LOCAL ROLE authenticated;
 SET LOCAL request.jwt.claims='{"role":"authenticated","sub":"00000000-0000-0000-0000-000000000001","aal":"aal2"}';
+INSERT INTO notification_delete_results VALUES
+  ('merchant_a','own notification',pg_temp.try_stmt($q$DELETE FROM public.notifications WHERE id='81000000-0000-0000-0000-000000000001'$q$)),
+  ('merchant_a','other merchant notification',pg_temp.try_stmt($q$DELETE FROM public.notifications WHERE id='81000000-0000-0000-0000-000000000002'$q$));
 INSERT INTO matrix_results SELECT 'merchant_a',operation,entity,pg_temp.try_stmt(statement) FROM matrix_cases;
 SELECT operation,entity,outcome FROM matrix_results WHERE actor='merchant_a'
 ORDER BY CASE operation WHEN 'SELECT' THEN 1 WHEN 'INSERT' THEN 2 WHEN 'UPDATE' THEN 3 ELSE 4 END,entity;
@@ -149,6 +176,9 @@ RESET ROLE;
 \echo 'CRUD matrix: merchant B'
 SET LOCAL ROLE authenticated;
 SET LOCAL request.jwt.claims='{"role":"authenticated","sub":"00000000-0000-0000-0000-000000000002","aal":"aal2"}';
+INSERT INTO notification_delete_results VALUES
+  ('merchant_b','own notification',pg_temp.try_stmt($q$DELETE FROM public.notifications WHERE id='81000000-0000-0000-0000-000000000002'$q$)),
+  ('merchant_b','other merchant notification',pg_temp.try_stmt($q$DELETE FROM public.notifications WHERE id='81000000-0000-0000-0000-000000000001'$q$));
 INSERT INTO matrix_results SELECT 'merchant_b',operation,entity,pg_temp.try_stmt(statement) FROM matrix_cases;
 SELECT operation,entity,outcome FROM matrix_results WHERE actor='merchant_b'
 ORDER BY CASE operation WHEN 'SELECT' THEN 1 WHEN 'INSERT' THEN 2 WHEN 'UPDATE' THEN 3 ELSE 4 END,entity;
@@ -223,7 +253,8 @@ BEGIN
       SELECT 1 FROM matrix_results
       WHERE actor=actor_name AND operation='DELETE'
         AND ((entity IN ('product_files','product_images','products') AND outcome NOT LIKE 'ok:%')
-          OR (entity IN ('notifications','order_items','orders','store_orders','store_settings','stores') AND outcome<>'ok:0'))
+          OR (entity='notifications' AND outcome !~ '^ok:[1-9][0-9]*$')
+          OR (entity IN ('order_items','orders','store_orders','store_settings','stores') AND outcome<>'ok:0'))
     ) THEN RAISE EXCEPTION '% DELETE matrix differs from expected RLS', actor_name; END IF;
   END LOOP;
 
@@ -237,6 +268,13 @@ BEGIN
       OR (operation IN ('UPDATE','DELETE') AND outcome<>'ok:0')
     )
   ) THEN RAISE EXCEPTION 'buyer matrix differs from expected customer/owner scope'; END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM notification_delete_results
+    WHERE (actor IN ('merchant_a','merchant_b') AND case_name='own notification' AND outcome<>'ok:1')
+       OR (actor IN ('merchant_a','merchant_b') AND case_name='other merchant notification' AND outcome<>'ok:0')
+       OR (actor='anon' AND outcome<>'error:42501')
+  ) THEN RAISE EXCEPTION 'notification delete role matrix differs from expected recipient scope'; END IF;
 
   IF EXISTS (SELECT 1 FROM pg_constraint WHERE conname IN
     ('notifications_recipient_id_fkey','order_items_store_id_fkey','orders_customer_user_id_fkey','products_store_id_fkey')

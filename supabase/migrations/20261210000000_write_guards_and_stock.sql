@@ -70,6 +70,7 @@ BEFORE UPDATE ON public.notifications
 FOR EACH ROW
 EXECUTE FUNCTION public.guard_notification_immutable_content();
 
+-- Suppression limitée aux notifications dont le destinataire est l'utilisateur courant.
 DROP POLICY IF EXISTS "notifications_recipient_delete" ON public.notifications;
 CREATE POLICY "notifications_recipient_delete"
 ON public.notifications

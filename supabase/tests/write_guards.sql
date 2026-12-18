@@ -46,15 +46,45 @@ CREATE FUNCTION pg_temp.expect_failure(statement text)
 RETURNS text
 LANGUAGE plpgsql
 AS $$
+DECLARE
+  v_sqlstate text;
 BEGIN
   BEGIN
     EXECUTE statement;
   EXCEPTION WHEN OTHERS THEN
-    RETURN 'OK';
+    GET STACKED DIAGNOSTICS v_sqlstate = RETURNED_SQLSTATE;
+    IF v_sqlstate = '42501' THEN
+      RETURN 'OK';
+    END IF;
+    RETURN 'ÉCHEC (SQLSTATE attendu 42501, obtenu ' || v_sqlstate || ')';
   END;
   RETURN 'ÉCHEC (aucune erreur levée)';
 END;
 $$;
+
+GRANT EXECUTE ON FUNCTION pg_temp.expect_failure(text) TO authenticated;
+
+CREATE FUNCTION pg_temp.expect_sqlstate(statement text, expected_sqlstate text)
+RETURNS text
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_sqlstate text;
+BEGIN
+  BEGIN
+    EXECUTE statement;
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_sqlstate = RETURNED_SQLSTATE;
+    IF v_sqlstate = expected_sqlstate THEN
+      RETURN 'OK';
+    END IF;
+    RETURN 'ÉCHEC (SQLSTATE attendu ' || expected_sqlstate || ', obtenu ' || v_sqlstate || ')';
+  END;
+  RETURN 'ÉCHEC (aucune erreur levée)';
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION pg_temp.expect_sqlstate(text, text) TO authenticated;
 
 SELECT 'trigger : subtotal figé' AS test,
        pg_temp.expect_failure($sql$
@@ -74,11 +104,31 @@ SELECT 'trigger : contenu de notification figé' AS test,
          WHERE recipient_id = '00000000-0000-0000-0000-000000000001'
        $sql$) AS resultat;
 
+SELECT s.owner_id::text AS owner_id
+FROM public.products p
+JOIN public.stores s ON s.id = p.store_id
+WHERE p.id = '20000000-0000-0000-0000-000000000001'
+\gset
+
+SELECT set_config('test.owner_id', :'owner_id', true);
+
 SELECT 'trigger : compteurs produit figés pour le client' AS test,
        pg_temp.expect_failure($sql$
-         SET LOCAL ROLE authenticated;
-         UPDATE public.products SET sales_count = 999
-         WHERE store_id = (SELECT id FROM public.stores WHERE owner_id = '00000000-0000-0000-0000-000000000001')
+         DO $do$
+         BEGIN
+           SET LOCAL ROLE authenticated;
+           PERFORM set_config(
+             'request.jwt.claims',
+             json_build_object('sub', current_setting('test.owner_id'), 'role', 'authenticated')::text,
+             true
+           );
+           UPDATE public.products SET sales_count = 999
+           WHERE store_id = (
+             SELECT id FROM public.stores
+             WHERE owner_id = '00000000-0000-0000-0000-000000000001'
+           );
+         END
+         $do$;
        $sql$) AS resultat;
 
 -- Stock : un produit suivi ne peut pas être survendu.
@@ -87,20 +137,25 @@ SET track_inventory = true, stock_quantity = 1
 WHERE id = '20000000-0000-0000-0000-000000000001';
 
 SELECT 'stock : refus de la survente' AS test,
-       pg_temp.expect_failure($sql$
-         INSERT INTO public.order_items (order_id, product_id, store_id, quantity, unit_price)
+       pg_temp.expect_sqlstate($sql$
+         INSERT INTO public.order_items (order_id, product_id, product_name, store_id, quantity, unit_price)
          VALUES (
            '40000000-0000-0000-0000-000000000001',
            '20000000-0000-0000-0000-000000000001',
+           'Produit test',
            (SELECT store_id FROM public.products WHERE id = '20000000-0000-0000-0000-000000000001'),
            2,
            1500
          )
-       $sql$) AS resultat;
+       $sql$, '23514') AS resultat;
 
 -- 5. Checkout idempotent et rate limiting (migration 20261211000000) ---------
 
 -- Produit publié de la boutique A active, issu du seed local.
+UPDATE public.products
+SET stock_quantity = 100
+WHERE id = '20000000-0000-0000-0000-000000000001';
+
 SELECT public.create_multivendor_order(
   'Client test', '+22890000000', 'Rue du test',
   '[{"product_id":"20000000-0000-0000-0000-000000000001","quantity":1}]'::jsonb,
